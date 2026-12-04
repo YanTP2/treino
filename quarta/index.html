@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Quarta">
 <meta name="theme-color" content="#0f110f">
 <link rel="manifest" href="manifest.json">
@@ -24,8 +23,7 @@
   a { color:#bef264; }
 
   .top {
-    position:sticky; top:0; z-index:10; background:rgba(15,17,15,.93);
-    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    position:sticky; top:0; z-index:10; background:#0f110f;
     margin:0 -14px; padding:calc(10px + env(safe-area-inset-top)) 14px 0;
     border-bottom:1px solid #242a24;
   }
@@ -210,7 +208,7 @@
     font-size:16px; font-weight:700; padding:10px 8px; text-align:center;
   }
   .frow input[type=number] { width:74px; }
-  .frow input[type=text] { flex:1.2; text-align:left; font-weight:600; }
+  .frow input[type=text] { flex:1.2; min-width:0; text-align:left; font-weight:600; }
   .frm textarea {
     background:#0f110f; border:1px solid #2f362f; border-radius:8px; color:#e9ece7;
     font-size:16px; padding:10px; min-height:74px; width:100%; font-family:inherit;
@@ -573,7 +571,7 @@ var DATA_GYM = [
   chips:['3× 5','cada lado'], eq:'halter na altura do ombro · descanso 1:00', rest:60,
   cue:'<b>Mini-agachamento rápido e explode pra cima</b> — o drive vem do quadril e passa pro braço · velocidade caiu, acabou a série.',
   sets:[{t:'S1',k:'kg_ed'},{t:'S2',k:'kg_ed'},{t:'S3',k:'kg_ed'}],
-  desc:'Halter na altura do ombro, mini-agachamento rápido e explode pra cima — o mergulho de joelho é mínimo, custo irrelevante. É tão bom quanto o landmine press, e pro teu objetivo talvez melhor: o drive vem do quadril e passa pro braço, mesma cadeia da finalização com contato. Diferença pro desenvolvimento de segunda: lá é força estrita 6–8 controlado, aqui é leve e velocidade máxima. Mesma regra dos outros: velocidade caiu, acabou a série. Se preferir zero joelho: a mesma posição meio-ajoelhada do landmine, só que com halter, empurrando na máxima. Funciona, mas o push press entrega mais potência. <em>Substitui o landmine press meio-ajoelhado (a academia não tem landmine).</em>',
+  desc:'Halter na altura do ombro, mini-agachamento rápido e explode pra cima — o mergulho de joelho é mínimo, custo irrelevante. É tão bom quanto o landmine press, e pro teu objetivo talvez melhor: o drive vem do quadril e passa pro braço, mesma cadeia da finalização com contato. Diferença pro desenvolvimento do FB1 (sexta): lá é força estrita 6–8 controlado, aqui é leve e velocidade máxima. Mesma regra dos outros: velocidade caiu, acabou a série. Se preferir zero joelho: a mesma posição meio-ajoelhada do landmine, só que com halter, empurrando na máxima. Funciona, mas o push press entrega mais potência. <em>Substitui o landmine press meio-ajoelhado (a academia não tem landmine).</em>',
   links:[{t:'Single-Arm Push Press (Testosterone Nation)', u:YT('KJV_51JtwN4')}] },
 
 { id:'g18', b:'gE', num:'16', name:'Flexão explosiva', img:IMG('GR0ZL7f7u18'),

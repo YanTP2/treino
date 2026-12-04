@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mobilidade">
 <meta name="theme-color" content="#0d1117">
 <link rel="manifest" href="manifest.json">
@@ -24,8 +23,7 @@
   a { color:#58a6ff; }
 
   .top {
-    position:sticky; top:0; z-index:10; background:rgba(13,17,23,.93);
-    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    position:sticky; top:0; z-index:10; background:#0d1117;
     margin:0 -14px; padding:calc(10px + env(safe-area-inset-top)) 14px 0;
     border-bottom:1px solid #21283367;
   }
@@ -315,7 +313,7 @@
   · Copenhagen só TER · QUI · SÁB (o app esconde nos outros dias).<br>
   · Regra do Rio (sábado): se a extensora caiu no FB1 de sexta, o Spanish squat vira 5× 45 s de isometria (no lugar das 2 séries) — no sábado o card pergunta.<br>
   · Portão das 24 h (nota do joelho 0–10) segue no topo do app na QUA e no DOM.<br>
-  · Exercício novo = 2 semanas submáximo: eversão, SL RDL + airplane e chute com elástico.<br>
+  · Exercício novo = 2 semanas submáximo (eversão, SL RDL + airplane e chute: liberados desde 05/11).<br>
   · Entorse do tornozelo E (18/10): tudo que carrega o E (mobilização de tornozelo, eversão, SL RDL + airplane, apoio numa perna e o chute com apoio no E) vai só até onde não dói. O que a fisio disser sobre o tornozelo manda.<br>
   · Equilíbrio sempre no chão firme: nada de prancha instável, rolo ou bosu (joelho).<br>
   · Mobilização de tornozelo: beliscão na frente do tornozelo = diminui a amplitude ou afrouxa o elástico. Nunca forçar dor.<br>
@@ -377,7 +375,7 @@
   <button class="encerrar" id="encerrarBtn">Encerrar a sessão de hoje</button>
   <button class="reset" id="resetBtn">Zerar o dia (tirar marcações)</button>
   <div class="savemsg" id="saveMsg"></div>
-  <div>vD.4.1 — Mobilidade (ter · qua · qui · sáb · dom · ~46 min) · <a href="arquivo/vC12/completa/">arquivo vC.12</a></div>
+  <div>vD.4.2 — Mobilidade (ter · qua · qui · sáb · dom · ~46 min) · <a href="arquivo/vC12/completa/">arquivo vC.12</a></div>
   <div><a href="log/">Log semanal</a> · Basquete: <a href="basquete-sexta-a/">Treino A</a> (sex) · <a href="treino-b/">Treino B</a> (ter) · <a href="treino-c/">Treino C</a> (seg) · <a href="treino-d/">Treino D</a> (dom) · GYM: <a href="gym-fb2/">FB2</a> (seg) · <a href="quarta/">Quarta</a> · <a href="gym-fb1/">FB1</a> (sex)</div>
   <div>Fontes: Thomas 2018 · Harøy 2019 · Rancour 2009 · Muanjai 2017 · Rio 2019 · Visnes 2005 · Zhang 2018 · Mendonça 2018 · Moreside &amp; McGill 2013 · Vicenzino 2006 · Snook 1998 · Hupperets 2009 · Martin 2021 · Verhagen 2004 · Scattone Silva 2017 · Rathleff 2015 · McGill (Big 3) · Royal Berkshire NHS · Indiana Hand</div>
 </div>
@@ -714,12 +712,12 @@ var DATA = [
   b:"b3",
   name:"Eversão com mini band",
   img:"img/m25.jpg?v=d3",
-  bad:[NOVO],
+  bad:[],
   chips:["2 pés juntos 1× 15", "+ só o E 1× 15"],
   eq:"mini band nos dois antepés · sentado no chão",
   cue:"Mini band nos antepés, <b>rótula pro teto</b>: gira a ponta do pé pra fora — <b>quem mexe é só o tornozelo</b>.",
   steps:[{t:"Os dois pés · 15"},{t:"Só o E · 15 (o D segura parado)"}],
-  desc:"Sentado no chão, pernas esticadas (a mesma posição do lift-over), tronco alto. Mini band em volta dos dois antepés. <strong>Série 1:</strong> os dois pés giram a ponta pra fora ao mesmo tempo, contra a band — 15×, 1 s indo, 2 s voltando. <strong>Série 2:</strong> o D fica parado segurando a band e só o E gira — 15×. <strong>Rótula apontando pro teto o tempo todo: quem mexe é só o tornozelo</strong> (se o joelho gira junto, é o quadril trabalhando). O E (lado da entorse e lado pior) ganha a série extra, <strong>só até onde não dói</strong>. O 1º vídeo é na cadeira; aqui é no chão, logo depois do lift-over. <strong>Por quê:</strong> os fibulares (lado de fora da canela) freiam o pé virando pra dentro, o movimento da entorse, e nada na sessão dava carga específica pra eles. Progressão: 2 sessões fáceis → mini band mais forte (ou segura 2 s no fim). <strong>Exercício novo = 2 semanas submáximo.</strong>",
+  desc:"Sentado no chão, pernas esticadas (a mesma posição do lift-over), tronco alto. Mini band em volta dos dois antepés. <strong>Série 1:</strong> os dois pés giram a ponta pra fora ao mesmo tempo, contra a band — 15×, 1 s indo, 2 s voltando. <strong>Série 2:</strong> o D fica parado segurando a band e só o E gira — 15×. <strong>Rótula apontando pro teto o tempo todo: quem mexe é só o tornozelo</strong> (se o joelho gira junto, é o quadril trabalhando). O E (lado da entorse e lado pior) ganha a série extra, <strong>só até onde não dói</strong>. O 1º vídeo é na cadeira; aqui é no chão, logo depois do lift-over. <strong>Por quê:</strong> os fibulares (lado de fora da canela) freiam o pé virando pra dentro, o movimento da entorse, e nada na sessão dava carga específica pra eles. Progressão: 2 sessões fáceis → mini band mais forte (ou segura 2 s no fim).",
   links:[{"t": "Ankle Eversion Band Sitting (Rehab My Patient)", "u": "https://www.youtube.com/watch?v=YGPnqHVgohk"}, {"t": "Ankle Eversion with Resistive Band — no chão, rolo sob o tornozelo (Ask Doctor Jo)", "u": "https://www.youtube.com/watch?v=xfrncpP5ONQ"}, {"t": "Instagram · Harry — eversão e inversão com elástico 2-3× 12-15", "u": "https://www.instagram.com/reel/DbZNDGxInmD/"}] },
 
 { n:26,
@@ -777,12 +775,12 @@ var DATA = [
   b:"b4",
   name:"SL RDL + airplane",
   img:"img/m30.jpg?v=d3",
-  bad:[NOVO],
+  bad:[],
   chips:["E 2× 6 · D 1× 6", "abre e fecha o quadril embaixo"],
   eq:"chão firme · 1 dedo no poste nas 2 primeiras semanas · halter leve na academia",
   cue:"Desce no RDL de quadril nivelado; lá embaixo <b>abre o quadril</b> (pelve e tronco giram pro lado da perna livre), <b>fecha</b> e sobe.",
   steps:[{t:"E · série 1 · 6"},{t:"D · 6"},{t:"E · série 2 · 6"}],
-  desc:"Em pé numa perna, joelho de apoio levemente dobrado, mãos na cintura (ou braços abertos pra equilibrar). Desce no RDL: tronco à frente e a perna livre pra trás na mesma linha, <strong>quadril nivelado</strong>, até sentir o posterior. Lá embaixo, <strong>abre</strong>: gira a pelve e o tronco juntos pro lado da perna livre, sem mexer o pé de apoio; volta a <strong>fechar</strong> (quadril nivelado de novo) e sobe apertando o glúteo = 1. Joelho de apoio aponta pra frente o tempo todo. Perdeu o equilíbrio? Toca o pé livre no chão e segue. Nas 2 primeiras semanas pode encostar 1 dedo no poste. <strong>Carga:</strong> na academia do condomínio, halter leve na mão do lado da perna livre (apoio no E → halter na mão D); a outra mão fica na cintura ou no poste. Em casa, sem carga. Começa leve: é exercício novo e o E vem da entorse. Pinçou na virilha? Faz só a abertura. <strong>E → D → E:</strong> o E (lado pior e lado da entorse) ganha a série extra, só até onde não dói. <strong>Por quê:</strong> força de abdutor e rotador externo do quadril apoiado numa perna só — o que a avaliação achou fraco e o que segura o joelho na aterrissagem (Zhang 2018; Mendonça 2018). Progressão: 2 sessões fáceis sem tocar o poste → segura 2 s aberto. <strong>Exercício novo = 2 semanas submáximo.</strong>",
+  desc:"Em pé numa perna, joelho de apoio levemente dobrado, mãos na cintura (ou braços abertos pra equilibrar). Desce no RDL: tronco à frente e a perna livre pra trás na mesma linha, <strong>quadril nivelado</strong>, até sentir o posterior. Lá embaixo, <strong>abre</strong>: gira a pelve e o tronco juntos pro lado da perna livre, sem mexer o pé de apoio; volta a <strong>fechar</strong> (quadril nivelado de novo) e sobe apertando o glúteo = 1. Joelho de apoio aponta pra frente o tempo todo. Perdeu o equilíbrio? Toca o pé livre no chão e segue. Nas 2 primeiras semanas pode encostar 1 dedo no poste. <strong>Carga:</strong> na academia do condomínio, halter leve na mão do lado da perna livre (apoio no E → halter na mão D); a outra mão fica na cintura ou no poste. Em casa, sem carga. Começa leve: é exercício novo e o E vem da entorse. Pinçou na virilha? Faz só a abertura. <strong>E → D → E:</strong> o E (lado pior e lado da entorse) ganha a série extra, só até onde não dói. <strong>Por quê:</strong> força de abdutor e rotador externo do quadril apoiado numa perna só — o que a avaliação achou fraco e o que segura o joelho na aterrissagem (Zhang 2018; Mendonça 2018). Progressão: 2 sessões fáceis sem tocar o poste → segura 2 s aberto.",
   links:[{"t": "Single Leg Deadlift with Twist — airplane (Reimagym)", "u": "https://www.youtube.com/watch?v=gNAKiiFq9T0"}, {"t": "Hip airplane — regressão com a mão apoiada (Noregretspt)", "u": "https://www.youtube.com/watch?v=8PVc8tsT4VY"}, {"t": "Instagram · Harry — SL RDL 2-3× 6-10", "u": "https://www.instagram.com/reel/DYAHJ8uoNmf/"}, {"t": "Instagram · Harry — airplane RDL 3×10", "u": "https://www.instagram.com/reel/DaSTlLSo4OJ/"}, {"t": "Instagram · Harry — hip airplane com rolo 2-3× 5-8", "u": "https://www.instagram.com/reel/DcjDzywMlJC/"}, {"t": "Instagram · Garcia — hip airplane segurando numa barra", "u": "https://www.instagram.com/p/CHsiYjXjbO5/"}] },
 
 { n:31,
@@ -805,12 +803,12 @@ var DATA = [
   b:"b4",
   name:"Chute com elástico em 4 direções",
   img:"img/m32.jpg?v=d3",
-  bad:[NOVO],
+  bad:[],
   chips:["6 cada direção", "apoio E → D → E"],
   eq:"band longa presa baixo no poste · laço no tornozelo que chuta",
   cue:"Quem treina é a <b>perna de apoio</b>: joelho levemente dobrado, quadril parado — chuta frente, lado, trás e cruzando.",
   steps:[{t:"Apoio E · volta 1 · 4 direções × 6"},{t:"Apoio D · 4 direções × 6"},{t:"Apoio E · volta 2 · 4 direções × 6"}],
-  desc:"Band longa presa baixo no poste e com um laço no tornozelo da perna que <strong>chuta</strong>. A outra é a <strong>perna de apoio, e é ela que treina</strong>: joelho levemente dobrado, pé inteiro no chão, quadril e tronco parados. Chute curto e controlado, joelho do chute esticado, 6 em cada direção. Entre uma direção e outra, gira o corpo 90° pro elástico sempre puxar contra o chute: <strong>frente</strong> (costas pro poste) · <strong>lado pra fora</strong> (perna de apoio do lado do poste) · <strong>trás</strong> (de frente pro poste) · <strong>cruzando na frente</strong> (perna do chute do lado do poste). Volta 1 com apoio no E → volta com apoio no D → volta 2 com apoio no E (troca o laço de tornozelo a cada volta). Tensão leve: se a base balança demais, chega mais perto do poste. No chão firme, nunca em prancha instável. Com a entorse: apoio no E só até onde não dói; nas 2 primeiras semanas, chute pequeno e devagar. <strong>Por quê:</strong> é equilíbrio com perturbação: o tornozelo e o quadril de apoio corrigem a cada chute, que é o que falha quando o pé vira — e treino de equilíbrio depois de entorse reduz a próxima (Martin 2021; Hupperets 2009). Progressão: 2 sessões fáceis → +2 por direção (teto 10) → band mais forte. <strong>Exercício novo = 2 semanas submáximo.</strong>",
+  desc:"Band longa presa baixo no poste e com um laço no tornozelo da perna que <strong>chuta</strong>. A outra é a <strong>perna de apoio, e é ela que treina</strong>: joelho levemente dobrado, pé inteiro no chão, quadril e tronco parados. Chute curto e controlado, joelho do chute esticado, 6 em cada direção. Entre uma direção e outra, gira o corpo 90° pro elástico sempre puxar contra o chute: <strong>frente</strong> (costas pro poste) · <strong>lado pra fora</strong> (perna de apoio do lado do poste) · <strong>trás</strong> (de frente pro poste) · <strong>cruzando na frente</strong> (perna do chute do lado do poste). Volta 1 com apoio no E → volta com apoio no D → volta 2 com apoio no E (troca o laço de tornozelo a cada volta). Tensão leve: se a base balança demais, chega mais perto do poste. No chão firme, nunca em prancha instável. Com a entorse: apoio no E só até onde não dói; nas 2 primeiras semanas, chute pequeno e devagar. <strong>Por quê:</strong> é equilíbrio com perturbação: o tornozelo e o quadril de apoio corrigem a cada chute, que é o que falha quando o pé vira — e treino de equilíbrio depois de entorse reduz a próxima (Martin 2021; Hupperets 2009). Progressão: 2 sessões fáceis → +2 por direção (teto 10) → band mais forte.",
   links:[{"t": "Standing 4-Way Hip with Resistive Band (Ask Doctor Jo)", "u": "https://www.youtube.com/watch?v=AKbQRlzemP8"}, {"t": "Instagram · Harry — parecido: toques de pé em 3 direções numa perna com elástico, 2-3× 5-8 voltas", "u": "https://www.instagram.com/reel/DWq-4ytCAPt/"}] },
 
 { n:33,
