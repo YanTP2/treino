@@ -272,25 +272,209 @@
     background:#0d1117; border:1px solid #2b3442; color:#e6edf3; font-size:16px; box-sizing:border-box;
   }
   .hv-nota { font-size:12.5px; color:#8b949e; margin:12px 0 0; line-height:1.5; }
+  /* ===== vD.5: direção A (Refinado) ===== */
+  :root { --toph:190px; --rnd:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+  section.bloco, .bh, .ex { scroll-margin-top:calc(var(--toph) + 10px); }
+  /* cabeçalho: nome + dias à esquerda, feitos/total à direita; barra; Sessão · Histórico; abas */
+  .top { padding:calc(12px + env(safe-area-inset-top)) 16px 10px; margin:0 -14px; border-bottom:1px solid #2b3442; top:calc(-1 * var(--esc, 0px)); }
+  .top-row { align-items:center; gap:10px; min-height:40px; }
+  .tt { flex:1; min-width:0; }
+  .top h1 { font-size:22px; font-weight:800; letter-spacing:-.2px; line-height:1.15; }
+  .tsub { font-size:12px; color:#8b949e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tcnt { display:flex; flex-direction:column; align-items:flex-end; line-height:1.1; flex-shrink:0; }
+  .tcnt .prog-txt { font:800 22px var(--rnd); color:#e6edf3; }
+  .tcnt small { font-size:11px; color:#8b949e; }
+  .pbar { height:4px; border-radius:2px; background:#2b3442; margin:10px 0 0; overflow:hidden; }
+  .pbar i { background:#58a6ff; }
+  .pbar.ok i { background:#22c55e; }
+  .telas { display:flex; gap:3px; padding:3px; border-radius:12px; background:#1c2330; margin-top:10px; }
+  .telas button {
+    flex:1 1 0; height:38px; border:0; border-radius:9px; background:transparent; color:#8b949e;
+    font-size:15px; font-weight:600; cursor:pointer; font-family:inherit;
+  }
+  .telas button.on { background:#58a6ff; color:#0d1117; font-weight:700; }
+  .chips-nav { gap:8px; padding:10px 16px 0; margin:0 -16px; }
+  .chip {
+    display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 13px; border-radius:18px;
+    font-size:14px; font-weight:600; background:#1c2330; border:1px solid #2b3442; color:#e6edf3;
+  }
+  .chip .dot { width:8px; height:8px; border-radius:4px; background:var(--bc); flex-shrink:0; }
+  .chip .n { font-size:12px; opacity:.7; font-variant-numeric:tabular-nums; }
+  .chip .ck { display:flex; color:#22c55e; }
+  .chip .ck svg { width:15px; height:15px; }
+  .chip.feito { color:#8b949e; }
+  .chip.on { background:var(--bc); border-color:var(--bc); color:#0d1117; }
+  .chip.on .dot { display:none; }
+  .chip.on .ck { color:#0d1117; }
+  /* faixa do dia (sai do topo o que era texto corrido): data · tempo · Copenhagen + Inteira · Mínima */
+  .dia { display:flex; align-items:center; gap:10px; margin:14px 0 0; }
+  .dia-t { flex:1; min-width:0; font-size:13px; color:#8b949e; line-height:1.35; }
+  .dia-t b { color:#e6edf3; font-weight:700; }
+  .mseg { display:flex; padding:3px; border-radius:11px; background:#1c2330; flex-shrink:0; }
+  .mseg[hidden] { display:none; }
+  .mseg button {
+    height:36px; padding:0 13px; border:0; border-radius:8px; background:transparent; color:#8b949e;
+    font-size:14px; font-weight:600; cursor:pointer; font-family:inherit;
+  }
+  .mseg button.on { background:#58a6ff; color:#0d1117; font-weight:700; }
+  body.hv .dia { display:none !important; }
+  /* cabeça de grupo: barra da cor + nome + exercícios · tempo */
+  .bh { margin:24px 0 10px; justify-content:flex-start; }
+  .bh::before { content:""; width:4px; align-self:stretch; min-height:34px; border-radius:2px; background:var(--acc); flex-shrink:0; }
+  .bh h2 { flex:1; font-size:14px; letter-spacing:.08em; }
+  .bh h2 small { letter-spacing:0; font-size:12px; font-weight:500; color:#8b949e; margin-top:2px; }
+  /* card aberto */
+  .ex { border-radius:18px; padding:14px; }
+  .ex.atual, .ex.run { border-color:var(--acc); }
+  .ex.run { box-shadow:0 0 0 1px var(--acc); }
+  .ex-head { align-items:center; gap:10px; }
+  .num { width:30px; height:30px; margin-top:0; font:800 15px var(--rnd); }
+  .ttl { flex:1; min-width:0; }
+  .ex-head h3 { font-size:17px; font-weight:650; line-height:1.25; letter-spacing:-.1px; }
+  .bads { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  .bads .bpill { margin:0; vertical-align:0; }
+  .done-btn { margin:0; display:flex; align-items:center; justify-content:center; border-radius:12px; }
+  .media { display:grid; grid-template-columns:120px minmax(0, 1fr); column-gap:12px; row-gap:8px; margin:12px 0; align-items:start; }
+  .tbtn {
+    grid-row:1 / span 2; position:relative; width:120px; height:90px; border-radius:12px; overflow:hidden;
+    border:0; padding:0; background:#1c2330; cursor:pointer;
+  }
+  .thumb { width:120px; height:90px; border:0; border-radius:0; display:block; }
+  .selo {
+    position:absolute; left:6px; bottom:6px; display:flex; align-items:center; gap:4px; padding:3px 7px;
+    border-radius:7px; background:rgba(0,0,0,.66); color:#fff; font-size:11px; font-weight:600; line-height:1.2;
+  }
+  .selo svg { width:10px; height:10px; }
+  .dose { margin:0; gap:6px; }
+  .dose span { background:#1c2330; padding:5px 9px; font-size:14px; }
+  .dose span.eq { background:transparent; font-size:12px; line-height:1.35; padding:4px 8px; }
+  .cue { font-size:15px; color:#c9d1d9; line-height:1.4; }
+  /* passos: barras + «passo 2 de 3» · botão de 58 px com ícone, passo e o tempo grande */
+  .passos { display:flex; align-items:center; gap:8px; margin:12px 0 10px; }
+  .passos[hidden] { display:none; }
+  .pbars { flex:1; display:flex; gap:4px; }
+  .pbars i { flex:1 1 0; height:5px; border-radius:3px; background:#2b3442; }
+  .pbars i.f { background:#22c55e; }
+  .pbars i.c { background:var(--acc); }
+  .plab { font-size:12px; font-weight:600; color:#8b949e; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .go {
+    min-height:58px; border-radius:14px; border:2px solid var(--acc); display:flex; align-items:center; gap:10px;
+    padding:8px 16px; text-align:left; font-size:17px; font-weight:600; line-height:1.25; font-family:inherit;
+  }
+  .media + .go, .log-prog + .go, .log-hist + .go { margin-top:2px; }
+  .go.running { font-size:17px; }
+  .gi { display:flex; flex-shrink:0; }
+  .gl { flex:1; min-width:0; text-wrap:balance; }
+  .gt { font:800 26px var(--rnd); flex-shrink:0; font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
+  .is-done .go { font-size:15px; }
+  details.how { margin-top:12px; }
+  details.how summary { font-size:14px; gap:8px; }
+  details.how summary::before { content:none; }
+  details.how summary span { flex:1; }
+  details.how .chev { color:#8b949e; transition:transform .2s; }
+  details.how[open] .chev { transform:rotate(180deg); }
+  .log-row input, .gate input { height:44px; font-size:17px; }
+  /* card feito / fora de hoje = 1 linha (✓ ou –, miniatura, nome); toque abre o card de novo */
+  .drow { display:none; }
+  .ex.is-done:not(.aberto), .ex.is-skip:not(.aberto) { padding:0; opacity:1; border-radius:14px; margin-bottom:8px; }
+  .ex.is-done:not(.aberto) > :not(.drow), .ex.is-skip:not(.aberto) > :not(.drow) { display:none; }
+  .ex.is-done:not(.aberto) > .drow, .ex.is-skip:not(.aberto) > .drow { display:flex; }
+  .drow {
+    width:100%; min-height:52px; align-items:center; gap:10px; padding:6px 12px; background:transparent; border:0;
+    color:#8b949e; text-align:left; cursor:pointer; font-size:15px; font-family:inherit;
+  }
+  .dck {
+    width:28px; height:28px; border-radius:14px; background:#22c55e; color:#0d1117; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-weight:800;
+  }
+  .dck svg { width:16px; height:16px; }
+  .is-skip .dck { background:#2b3442; color:#8b949e; }
+  .dimg { width:44px; height:33px; object-fit:cover; border-radius:6px; flex-shrink:0; }
+  .is-skip .dimg { opacity:.5; }
+  .dnm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dnm b { font-weight:700; font-variant-numeric:tabular-nums; }
+  .dx { font-size:12.5px; white-space:nowrap; flex-shrink:0; max-width:42%; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+  .ex.is-done.aberto { opacity:.85; }
+  body.minima .ex.fmin, body.minima section.bloco.vazio-min, .chip.zero { display:none; }
+  .ex.is-skip.aberto { opacity:.6; }
+  .ex.aberto .ttl { cursor:pointer; }
+  /* fim da página: Encerrar · Zerar, depois Notas e Resumo, depois versão e links */
+  .foot { margin-top:24px; }
+  .foot .encerrar { max-width:none; min-height:52px; border-radius:14px; }
+  .foot-info { margin-top:18px; }
+  /* Histórico: semana em bolinhas, lista dos dias, medidas em cartões */
+  .hv-head { margin-bottom:12px; }
+  .hv-nav { border-radius:22px; }
+  .hv-tit { font-size:17px; }
+  .hv-tit small { font-size:12.5px; margin-top:1px; }
+  .hv-sem {
+    display:grid; grid-template-columns:repeat(7, 1fr); gap:2px; padding:12px 8px; margin-bottom:10px;
+    background:#161b22; border:1px solid #2b3442; border-radius:14px;
+  }
+  .hv-sd { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .hv-l { font-size:12px; font-weight:700; color:#8b949e; }
+  .hv-c {
+    width:38px; height:38px; border-radius:19px; display:flex; align-items:center; justify-content:center;
+    font:700 15px var(--rnd); color:#8b949e; border:1.5px solid #2b3442; font-variant-numeric:tabular-nums;
+  }
+  .hv-c.sem { border-style:dashed; color:#6e7681; }
+  .hv-c.ok { background:#22c55e; border-color:#22c55e; color:#0d1117; }
+  .hv-c.par { background:#eab308; border-color:#eab308; color:#0d1117; }
+  .hv-c.no { border-color:#ef4444; color:#ef4444; }
+  .hv-c.hoje { box-shadow:0 0 0 2px #0d1117, 0 0 0 4px #58a6ff; }
+  .hv-c.hoje.off { border-color:#58a6ff; color:#58a6ff; box-shadow:none; border-width:2px; }
+  .hv-dias { border-radius:14px; }
+  .hv-dia { grid-template-columns:84px 14px 1fr 14px; align-items:center; padding:12px; font-size:14.5px; }
+  .hv-m i { display:block; width:10px; height:10px; border-radius:5px; background:currentColor; margin:0 auto; }
+  .hv-m.sem i, .hv-dia.off .hv-m i { background:transparent; border:1.5px solid #6e7681; }
+  .hv-dia.hoje.off .hv-m { color:#58a6ff; }
+  .hv-dia.hoje.off .hv-m i { background:#58a6ff; border-color:#58a6ff; }
+  .hv-box { border-radius:14px; }
+  .hv-kmed { margin:18px 0 8px; letter-spacing:.08em; }
+  .hv-med { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .hv-mc {
+    display:flex; flex-direction:column; gap:4px; padding:12px; background:#161b22; border:1px solid #2b3442;
+    border-radius:14px; min-width:0;
+  }
+  .hv-ml { font-size:12.5px; color:#a8b3c1; }
+  .hv-mv { font:800 19px var(--rnd); color:#e6edf3; line-height:1.2; }
+  .hv-mc.vazio .hv-mv { color:#6e7681; }
+  .hv-ms { font-size:11.5px; color:#8b949e; line-height:1.3; }
+  .hv-copy { min-height:52px; border-radius:14px; }
 </style>
 </head>
 <body>
 
 <div class="top">
   <div class="top-row">
-    <h1>Mobilidade</h1>
-    <span class="top-r"><button type="button" class="hbtn" id="histBtn">Histórico</button><span class="prog-txt" id="progTxt">0/0</span></span>
+    <div class="tt"><h1>Mobilidade</h1><div class="tsub" id="topSub">ter · qua · qui · sáb · dom · ~46 min</div></div>
+    <div class="tcnt"><span class="prog-txt" id="progTxt">0/0</span><small>feitos</small></div>
   </div>
-  <nav class="chips-nav" id="chipsNav"></nav>
   <div class="pbar"><i id="pbar"></i></div>
+  <div class="telas"><button type="button" class="on" id="sessaoBtn" aria-pressed="true">Sessão</button><button type="button" id="histBtn" aria-pressed="false">Histórico</button></div>
+  <nav class="chips-nav" id="chipsNav"></nav>
 </div>
 
-<p class="sub">Roda em: <strong>TER · QUA · QUI · SÁB · DOM</strong> — seg e sex sem sessão</p>
-<p class="sub">~46 min · <span id="nEx">35</span> exercícios · Todos = a sessão inteira, na sequência · as abas mostram um grupo por vez</p>
+<div class="dia"><span class="dia-t" id="diaTxt"></span><span class="mseg" id="minSeg"><button type="button" data-m="0">Inteira</button><button type="button" data-m="1">Mínima</button></span></div>
 <p class="sub encerrada" id="encerradaTxt" hidden></p>
 <div class="semsessao" id="semSessao" hidden></div>
-<div class="toggle-row"><button type="button" class="tg" id="minimaBtn">Versão mínima</button></div>
 <div class="gate" id="gate" hidden><strong>Portão das 24 h (QUA e DOM):</strong> joelho de manhã, 0–10. <strong>&gt; 3 → saltos submáximos hoje.</strong><div class="grow"><label>Joelho hoje <input type="number" inputmode="numeric" min="0" max="10" data-log="joelho"></label><span class="log-hist always" id="gateHist"></span></div></div>
+
+<div id="app"></div>
+
+<div id="histView" hidden>
+  <div class="hv-head"><button type="button" class="hv-nav" id="hvPrev" aria-label="semana anterior">‹</button><div class="hv-tit" id="hvTit"></div><button type="button" class="hv-nav" id="hvNext" aria-label="próxima semana">›</button></div>
+  <div id="hvBody"></div>
+  <button type="button" class="hv-copy" id="copiarBtn">Copiar esta semana</button>
+  <textarea class="hv-text" id="histBox" readonly hidden></textarea>
+  <p class="hv-nota">Todo dia com pelo menos 1 card feito entra aqui sozinho: verde = inteira · amarelo = parcial (com os grupos feitos) · vermelho = dia de sessão sem nada feito · tracejado = seg e sex, sem sessão · contorno azul = hoje. Esqueceu de marcar? Toca num dia que já passou (✎) e anota: inteira, mínima ou só alguns grupos — fica «anotado». As medidas vêm do ANOTA. O histórico é deste ícone.</p>
+</div>
+
+<div class="foot">
+  <button class="encerrar" id="encerrarBtn">Encerrar a sessão de hoje</button>
+  <button class="reset" id="resetBtn">Zerar o dia (tirar marcações)</button>
+  <div class="savemsg" id="saveMsg"></div>
+</div>
 
 <details class="notas">
   <summary>Notas &amp; regras</summary>
@@ -320,7 +504,7 @@
   · Polegares (Mãos): trabalha na faixa do meio, sem dor; nunca forçar o polegar pra trás. O teste é o JOINHA, 1×/semana (sábado): quando o joinha não doer em 2 sábados seguidos, as Mãos saem do app.<br>
   · Fáscia: se a dor do 1º passo voltar 2 dias seguidos, o alongamento de fáscia volta a ser diário (2 min).<br>
   · Isometria no aquecimento da quadra (seg/ter/sex/sáb/dom): só se o joelho estiver sensível.</p>
-  <p><strong>Versão mínima (~12 min, dia ruim):</strong> ★ só no lado E + mobilização de tornozelo (só a 1ª série do E) + calf raise excêntrico + Spanish squat + prancha lateral com abdução + apoio numa perna (só o E). Toca em «Versão mínima» no topo: o app mostra só esses 9 cards; cada ★ vira um passo E de 45 s, a mobilização fica só com «E · série 1» e o apoio numa perna só com «Pé E» (40 s).</p>
+  <p><strong>Versão mínima (~12 min, dia ruim):</strong> ★ só no lado E + mobilização de tornozelo (só a 1ª série do E) + calf raise excêntrico + Spanish squat + prancha lateral com abdução + apoio numa perna (só o E). Toca em «Mínima» (logo abaixo do topo, ao lado da data): o app mostra só esses 9 cards; cada ★ vira um passo E de 45 s, a mobilização fica só com «E · série 1» e o apoio numa perna só com «Pé E» (40 s).</p>
   <p><strong>Log (só isso):</strong> knee-to-wall E/D (cm) — toda sessão · prancha lateral com abdução (s) · apoio numa perna (s) · rotação interna do quadril E/D (graus) — SÓ na 1ª sessão da vD.2 (linha de base) e nos retestes. Reteste com 4 e 8 semanas (~03/11 e ~01/12): tornozelo em graus (nível do iPhone encostado na canela) + rotação interna do quadril. <strong>Regra dos ★ (atualizada em 26/10):</strong> os ★ estão em 45 s (subiram em 26/10, quando a quinta saiu; com a volta da quinta, continuam em 45 s). Se o knee-to-wall E não andar em 4 semanas, leva pro chat pra decidir o próximo passo. As 4 semanas contam a partir do dia em que afundar o pé E parar de doer (entorse de 18/10). No reteste de ~03/11 a regra não vale: o cm do E caiu pela entorse, não por falta de alongamento. <strong>Como medir a rotação interna do quadril:</strong> sentado na beira do banco, coxas paralelas, joelho a 90°. Celular no app Medidas › Nível, de pé, encostado na parte de dentro da canela. Canela na vertical = 0°. Gira o PÉ pra FORA (o joelho e a coxa ficam parados, o quadril não sai do banco) até o fim → o ângulo é a rotação interna. E e D. No app: campo ANOTA nos cards <a class="xref" href="#ex9">#9</a>, <a class="xref" href="#ex22">#22</a>, <a class="xref" href="#ex23">#23</a> e <a class="xref" href="#ex31">#31</a> — guarda as últimas 40 entradas e mostra as 8 últimas (toca no campo); campo em branco não grava nada. O histórico é deste ícone: cada ícone tem memória própria no iPhone.</p>
   <p><strong>Progressão</strong><br>
   · Prancha lateral e Copenhagen: 2 sessões fáceis → +5 s (teto 40 s / 30 s) → versão mais difícil<br>
@@ -351,9 +535,10 @@
   · Aterrissar com mais flexão de tronco/quadril reduz força no tendão (Scattone Silva 2017).<br>
   · Pistola fora do pescoço: relato de dissecção vertebral (2022).<br>
   · Vídeos do Instagram: catálogo completo no doc 10 do projeto (varredura de 08/10).</p>
-  <p><strong>Progresso:</strong> as marcações valem por hoje — amanhã o app começa zerado sozinho (o histórico ANOTA fica). Terminou? <strong>«Encerrar a sessão de hoje»</strong> (no fim da página) guarda o dia no Histórico e limpa as marcações — se fizer mais coisa no mesmo dia, soma no mesmo registro. <strong>«Zerar o dia»</strong> é o contrário: apaga as marcações e o registro de hoje (pra quando marcou errado). O resumo de cada dia vai pro <strong>Histórico</strong> (botão no topo): a semana de segunda a domingo, com as medidas do ANOTA e «Copiar esta semana». Dia esquecido: toca nele no Histórico e anota.</p>
+  <p><strong>Progresso:</strong> as marcações valem por hoje — amanhã o app começa zerado sozinho (o histórico ANOTA fica). Terminou? <strong>«Encerrar a sessão de hoje»</strong> (no fim da página) guarda o dia no Histórico e limpa as marcações — se fizer mais coisa no mesmo dia, soma no mesmo registro. <strong>«Zerar o dia»</strong> é o contrário: apaga as marcações e o registro de hoje (pra quando marcou errado). O resumo de cada dia vai pro <strong>Histórico</strong> (no topo, ao lado de «Sessão»): a semana de segunda a domingo, com as medidas do ANOTA e «Copiar esta semana». Dia esquecido: toca nele no Histórico e anota.</p>
   <p><strong>Abas:</strong> «Todos» mostra a sessão inteira, na sequência; tocar num grupo (Libera, Abre, Alonga, Força, Equilíbrio, Mãos) mostra só os cards dele. Cada aba conta o progresso dela; o número do topo é o total do dia. A aba escolhida fica até o fim do dia; amanhã o app abre em «Todos».</p>
-  <p><strong>Errou um toque?</strong> Toca no <strong>número</strong> do exercício pra voltar um passo; o ✓ do canto desmarca o exercício inteiro. Num card já feito, o botão «✓ feito hoje — refazer» pergunta antes de zerar.</p>
+  <p><strong>Errou um toque?</strong> Toca no <strong>número</strong> do exercício pra voltar um passo; o ✓ do canto marca ou desmarca o exercício inteiro.</p>
+  <p><strong>Card feito encolhe numa linha</strong> (✓, miniatura e nome; nos cards com ANOTA, o que você anotou hoje). Toca na linha pra abrir o card de novo — ver o vídeo, anotar ou refazer (o botão «feito hoje — refazer» pergunta antes de zerar); toca no nome pra fechar. Card com ANOTA fica aberto logo depois de feito, pra dar tempo de anotar, e fecha quando você mexe no próximo. O card que não vale hoje (Copenhagen fora do dia, fora da versão mínima) também vira uma linha, com o motivo.</p>
 </details>
 
 <details class="notas">
@@ -361,21 +546,8 @@
   <div id="resumoBody"></div>
 </details>
 
-<div id="app"></div>
-
-<div id="histView" hidden>
-  <div class="hv-head"><button type="button" class="hv-nav" id="hvPrev" aria-label="semana anterior">‹</button><div class="hv-tit" id="hvTit"></div><button type="button" class="hv-nav" id="hvNext" aria-label="próxima semana">›</button></div>
-  <div id="hvBody"></div>
-  <button type="button" class="hv-copy" id="copiarBtn">Copiar esta semana</button>
-  <textarea class="hv-text" id="histBox" readonly hidden></textarea>
-  <p class="hv-nota">Todo dia com pelo menos 1 card feito entra aqui sozinho: ✓ inteira · ◐ parcial (com os grupos feitos) · ✗ dia de sessão sem nada feito · — seg e sex sem sessão. Esqueceu de marcar? Toca num dia que já passou (✎) e anota: inteira, mínima ou só alguns grupos — fica «anotado». As medidas vêm do ANOTA. O histórico é deste ícone.</p>
-</div>
-
-<div class="foot">
-  <button class="encerrar" id="encerrarBtn">Encerrar a sessão de hoje</button>
-  <button class="reset" id="resetBtn">Zerar o dia (tirar marcações)</button>
-  <div class="savemsg" id="saveMsg"></div>
-  <div>vD.4.2 — Mobilidade (ter · qua · qui · sáb · dom · ~46 min) · <a href="arquivo/vC12/completa/">arquivo vC.12</a></div>
+<div class="foot foot-info">
+  <div>vD.5 — Mobilidade (ter · qua · qui · sáb · dom · ~46 min) · <a href="arquivo/vC12/completa/">arquivo vC.12</a></div>
   <div><a href="log/">Log semanal</a> · Basquete: <a href="basquete-sexta-a/">Treino A</a> (sex) · <a href="treino-b/">Treino B</a> (ter) · <a href="treino-c/">Treino C</a> (seg) · <a href="treino-d/">Treino D</a> (dom) · GYM: <a href="gym-fb2/">FB2</a> (seg) · <a href="quarta/">Quarta</a> · <a href="gym-fb1/">FB1</a> (sex)</div>
   <div>Fontes: Thomas 2018 · Harøy 2019 · Rancour 2009 · Muanjai 2017 · Rio 2019 · Visnes 2005 · Zhang 2018 · Mendonça 2018 · Moreside &amp; McGill 2013 · Vicenzino 2006 · Snook 1998 · Hupperets 2009 · Martin 2021 · Verhagen 2004 · Scattone Silva 2017 · Rathleff 2015 · McGill (Big 3) · Royal Berkshire NHS · Indiana Hand</div>
 </div>
@@ -850,6 +1022,14 @@ var DATA = [
 
 (function () {
   var KEY = 'mobilidade_v1';
+  // vD.5: ícones em SVG com currentColor (o ⏸ em texto vira emoji no iOS)
+  var IC = {
+    play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.2-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    vid: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+  };
   var app = document.getElementById('app');
   var byId = {};
   DATA.forEach(function (e) { byId['ex' + e.n] = e; });
@@ -934,13 +1114,21 @@ var DATA = [
           }).join('') + '</div>';
       }
       art.innerHTML =
-        '<div class="ex-head"><span class="num">' + e.n + '</span><h3>' + e.name + badges + '</h3>' +
-        '<button class="done-btn" type="button" aria-label="marcar feito" aria-pressed="false">✓</button></div>' +
-        '<div class="media"><img class="thumb" src="' + e.img + '" alt="' + e.name.replace(/"/g, '&quot;') + '" loading="lazy" width="104" height="78">' +
-        '<div class="media-right"><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div></div>' +
+        // vD.5: a linha que aparece quando o card está feito (ou não vale hoje) — toque abre o card de novo
+        '<button class="drow" type="button" aria-label="abrir o exercício de novo"><span class="dck"></span>' +
+        '<img class="dimg" src="' + e.img + '" alt="" loading="lazy" width="44" height="33">' +
+        '<span class="dnm"><b>' + e.n + '</b> · ' + e.name + '</span><span class="dx"></span></button>' +
+        '<div class="ex-head"><span class="num">' + e.n + '</span><div class="ttl"><h3>' + e.name + '</h3>' +
+        (badges ? '<div class="bads">' + badges + '</div>' : '') + '</div>' +
+        '<button class="done-btn" type="button" aria-label="marcar feito" aria-pressed="false">' + IC.ok + '</button></div>' +
+        '<div class="media"><button type="button" class="tbtn" aria-label="abrir como fazer e os vídeos">' +
+        '<img class="thumb" src="' + e.img + '" alt="' + e.name.replace(/"/g, '&quot;') + '" loading="lazy" width="120" height="90">' +
+        '<span class="selo">' + IC.play + 'vídeo</span></button>' +
+        '<div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div>' +
         logHtml(e) + rioHtml(e) +
+        '<div class="passos" hidden><div class="pbars"></div><span class="plab"></span></div>' +
         '<button class="go" type="button"></button>' +
-        '<details class="how"><summary>Como fazer · vídeos</summary><div class="how-body">' +
+        '<details class="how"><summary>' + IC.vid + '<span>Como fazer · vídeos</span>' + IC.chev + '</summary><div class="how-body">' +
         '<p>' + e.desc + '</p>' + linksHtml + '</div></details>';
       sec.appendChild(art);
       if (e.tip) { var tip = document.createElement('div'); tip.className = 'tip'; tip.innerHTML = e.tip; sec.appendChild(tip); }
@@ -1093,24 +1281,62 @@ var DATA = [
     }
   }
 
+  // vD.5: botão de passo = ícone + passo + tempo grande; barras de passo em cima (feitos em verde, o atual na cor do grupo)
+  function gi(ic) { return '<span class="gi">' + ic + '</span>'; }
+  function gl(t) { return '<span class="gl">' + t + '</span>'; }
+  function gt(t) { return '<span class="gt">' + t + '</span>'; }
   function renderGo(id) {
-    var e = ex(id), s = st(id), b = goBtn(id);
+    var e = ex(id), s = st(id), b = goBtn(id), n = e.steps.length, pas = card(id).querySelector('.passos');
     b.classList.remove('running', 'paused');
-    if (!ativo(e)) { b.textContent = !diaOk(e) ? '— hoje não · ' + e.diasTxt : '— fora da versão mínima'; return; }
-    if (s.done) { b.textContent = '✓ feito hoje — refazer'; return; }
-    var step = e.steps[Math.min(s.i, e.steps.length - 1)];
+    pas.hidden = n < 2 || !ativo(e);
+    if (!pas.hidden) {
+      var f = s.done ? n : Math.min(s.i, n);
+      pas.querySelector('.pbars').innerHTML = e.steps.map(function (x, j) { return '<i class="' + (j < f ? 'f' : (j === f ? 'c' : '')) + '"></i>'; }).join('');
+      pas.querySelector('.plab').textContent = s.done ? 'feito' : 'passo ' + (f + 1) + ' de ' + n;
+    }
+    if (!ativo(e)) { b.innerHTML = gl(!diaOk(e) ? '— hoje não · ' + e.diasTxt : '— fora da versão mínima'); return; }
+    if (s.done) { b.innerHTML = gi(IC.ok) + gl('feito hoje — refazer'); return; }
+    var step = e.steps[Math.min(s.i, n - 1)];
     if (run && run.id === id) {
       var rem = run.remaining != null ? run.remaining : Math.max(0, Math.ceil((run.end - Date.now()) / 1000));
-      b.textContent = (run.remaining != null ? '▶ retomar · ' : '⏸ ') + fmt(rem) + ' · ' + step.t;
+      b.innerHTML = gi(run.remaining != null ? IC.play : IC.pause) + gl((run.remaining != null ? 'retomar · ' : '') + step.t) + gt(fmt(rem));
       b.classList.toggle('running', run.remaining == null);
       b.classList.toggle('paused', run.remaining != null);
       return;
     }
-    if (step.s) {
-      b.textContent = '▶ ' + step.t + ' — ' + fmt(step.s);
-    } else {
-      b.textContent = '✓ marcar · ' + step.t;
-    }
+    if (step.s) b.innerHTML = gi(IC.play) + gl(step.t) + gt(fmt(step.s));
+    else b.innerHTML = gi(IC.ok) + gl('marcar · ' + step.t);
+  }
+  // vD.5: linha do card feito (✓ + miniatura + nome + o que anotou hoje) e do card que não vale hoje (– + o motivo)
+  function linha(id) {
+    var e = ex(id), c = card(id), dx = c.querySelector('.dx'), ck = c.querySelector('.dck');
+    c.classList.toggle('fmin', diaOk(e) && !ativo(e));  // fora da mínima: some da lista na versão mínima (CSS)
+    if (!ativo(e)) { ck.textContent = '–'; dx.textContent = !diaOk(e) ? e.diasTxt : 'fora da mínima'; return; }
+    ck.innerHTML = IC.ok;
+    var v = (e.log || []).map(function (l) { var h = histHoje(l.k); return h ? l.t + ' ' + h.v + (l.u === '°' ? '°' : '') : ''; }).filter(function (x) { return x !== ''; });
+    dx.textContent = v.length ? v.join(' · ') + (e.log[0].u && e.log[0].u !== '°' ? ' ' + e.log[0].u : '') : '';
+  }
+  // card feito / fora de hoje aberto pra ver (toque na linha), ou recém-feito com ANOTA: fecha quando mexe em outro card.
+  // O card tocado (exceto) fica parado na tela: o que fecha em cima dele não empurra a lista.
+  function fechaAbertos(exceto) {
+    var ls = Array.prototype.filter.call(document.querySelectorAll('.ex.aberto'), function (c) { return c.id !== exceto; });
+    if (!ls.length) return;
+    var anc = exceto ? card(exceto) : null, y0 = anc ? anc.getBoundingClientRect().top : 0;
+    ls.forEach(function (c) { c.classList.remove('aberto'); linha(c.id); });
+    if (anc) window.scrollBy(0, anc.getBoundingClientRect().top - y0);
+  }
+  // o próximo exercício da sequência (dentro da aba aberta) ganha a borda da cor do grupo
+  function marcaAtual() {
+    var prox = DATA.filter(function (e) { return ativo(e) && !st('ex' + e.n).done && (!state.filtro || e.b === state.filtro); })[0];
+    document.querySelectorAll('.ex.atual').forEach(function (c) { c.classList.remove('atual'); });
+    if (prox) card('ex' + prox.n).classList.add('atual');
+  }
+  function recolhe(id) {
+    var c = card(id);
+    c.classList.remove('aberto');
+    linha(id);
+    var top = c.getBoundingClientRect().top;
+    if (top < topH() || top > window.innerHeight - 60) c.scrollIntoView({ block: 'center' });
   }
 
   function progress() {
@@ -1124,11 +1350,17 @@ var DATA = [
     });
     document.getElementById('progTxt').textContent = d + '/' + ativos.length;
     document.getElementById('pbar').style.width = (d / ativos.length * 100) + '%';
+    document.getElementById('pbar').parentNode.classList.toggle('ok', ativos.length > 0 && d >= ativos.length);
     BLOCOS.forEach(function (b) {
       var chip = document.getElementById('chip-' + b.id);
       var base = chip.dataset.base;
       var bd = blocoDone[b.id];
-      chip.textContent = (bd.total > 0 && bd.done >= bd.total) ? base + ' ✓' : (bd.done > 0 ? base + ' ' + bd.done + '/' + bd.total : base);
+      // vD.5: bolinha da cor + nome + feitos/total; grupo completo = ✓ verde e o nome apagado
+      var cheio = bd.total > 0 && bd.done >= bd.total;
+      chip.classList.toggle('feito', cheio);
+      chip.classList.toggle('zero', bd.total === 0);
+      chip.innerHTML = (cheio ? '<span class="ck">' + IC.ok + '</span>' : '<span class="dot"></span>') + '<span>' + base + '</span>' +
+        (!cheio && bd.total > 0 ? '<span class="n">' + bd.done + '/' + bd.total + '</span>' : '');
     });
     // histórico semanal: resumo do dia (feitos/total, por grupo, mínima, Rio); dia sem nenhum card feito não fica registrado.
     // Feito = marcado agora OU guardado num «Encerrar» de hoje (encerrar e continuar soma no mesmo dia).
@@ -1147,6 +1379,7 @@ var DATA = [
     // mudou o resumo (Zerar, versão mínima, Rio, carga da página): grava já — senão o dia velho fica no histórico
     if (JSON.stringify(state.dias[DIA_CARREGADO] || null) !== antes) { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
     mostraEncerrada();
+    marcaAtual();
   }
 
   function setDone(id, done) {
@@ -1154,6 +1387,9 @@ var DATA = [
     s.done = done;
     if (!done) s.i = 0;
     card(id).classList.toggle('is-done', done);
+    // vD.5: feito encolhe numa linha; o que tem ANOTA fica aberto até mexer em outro card (dá tempo de anotar)
+    card(id).classList.toggle('aberto', done && !!ex(id).log);
+    linha(id);
     var db = card(id).querySelector('.done-btn');
     db.setAttribute('aria-pressed', done ? 'true' : 'false');
     db.setAttribute('aria-label', done ? 'feito hoje — desmarcar' : 'marcar feito');
@@ -1208,6 +1444,7 @@ var DATA = [
 
   function onGo(id) {
     ensureAudio();
+    fechaAbertos(id);
     var e = ex(id), s = st(id);
     if (!ativo(e)) return;
     if (s.done) { if (confirm('Já feito hoje. Refazer do zero?')) setDone(id, false); return; }  // vD.3.1: não desmarca sem querer
@@ -1241,11 +1478,20 @@ var DATA = [
       if (!ativo(e)) return;
       ensureAudio();
       if (run && run.id === id) stopRun();
+      fechaAbertos(id);
       setDone(id, !st(id).done);
     });
-    var thumb = card(id).querySelector('.thumb');
+    var thumb = card(id).querySelector('.tbtn');
     var det = card(id).querySelector('details.how');
     thumb.addEventListener('click', function () { det.open = !det.open; });
+    // vD.5: a linha (feito / fora de hoje) abre o card pra ver; tocar no nome ou no número fecha de novo
+    card(id).querySelector('.drow').addEventListener('click', function () {
+      fechaAbertos(id);
+      card(id).classList.add('aberto');
+    });
+    card(id).querySelector('.ttl').addEventListener('click', function () {
+      if (card(id).classList.contains('aberto') && (st(id).done || !ativo(e))) recolhe(id);
+    });
     det.querySelectorAll('.how-body a').forEach(function (a) {
       a.addEventListener('click', function () {
         setTimeout(function () { det.open = false; }, 250);
@@ -1253,6 +1499,7 @@ var DATA = [
     });
     card(id).querySelector('.num').addEventListener('click', function () {
       var s = st(id);
+      if (card(id).classList.contains('aberto') && (s.done || !ativo(e))) { recolhe(id); return; }
       if (!ativo(e) || s.done || s.i <= 0) return;
       if (run && run.id === id) stopRun();
       s.i--;
@@ -1262,6 +1509,7 @@ var DATA = [
     });
     card(id).classList.toggle('is-done', st(id).done);
     renderGo(id);
+    linha(id);
   });
   progress();
 
@@ -1330,19 +1578,37 @@ var DATA = [
   }
   // versão mínima: escolha do dia (zera na virada), aplicada com reload (wiring congelado)
   var MIN_N = DATA.filter(function (e) { return e.minima && diaOk(e); }).length;
-  var minimaBtn = document.getElementById('minimaBtn');
-  if (!MIN_N) minimaBtn.parentNode.hidden = true;
-  minimaBtn.classList.toggle('on', state.minima);
-  minimaBtn.textContent = state.minima
-    ? '✓ Versão mínima (' + MIN_N + ' cards) — tocar pra voltar à sessão inteira'
-    : 'Versão mínima (' + MIN_N + ' cards · ~12 min)';
-  minimaBtn.addEventListener('click', function () {
-    if (hoje() !== DIA_CARREGADO) { location.reload(); return; }
-    stopRun();
-    state.minima = !state.minima;
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-    location.reload();
+  // vD.5: Inteira · Mínima num seletor na faixa do dia (a mesma escolha do dia, aplicada com reload)
+  var minSeg = document.getElementById('minSeg');
+  if (!MIN_N) minSeg.hidden = true;
+  minSeg.querySelectorAll('button').forEach(function (b) {
+    var m = b.dataset.m === '1';
+    b.classList.toggle('on', m === state.minima);
+    b.setAttribute('aria-pressed', m === state.minima ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      if (m === state.minima) return;
+      if (hoje() !== DIA_CARREGADO) { location.reload(); return; }
+      stopRun();
+      state.minima = m;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      location.reload();
+    });
   });
+  // faixa do dia: data · tempo · Copenhagen (o card com `dias`)
+  var DS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'], cop = DATA.filter(function (e) { return e.dias; })[0];
+  document.getElementById('diaTxt').innerHTML = '<b>' + DS[DIA_SEMANA] + ' ' + DIA_CARREGADO.slice(8, 10) + '/' + DIA_CARREGADO.slice(5, 7) + '</b>' +
+    ([1, 5].indexOf(DIA_SEMANA) >= 0 ? ' · sem sessão hoje' : state.minima ? ' · ~12 min' : (cop ? (diaOk(cop) ? ' · Copenhagen hoje' : ' · sem Copenhagen') : ''));
+  // versão mínima: só os 9 cards dela na lista (os outros e os grupos sem nenhum somem); a aba de um grupo vazio volta pra «Todos»
+  if (state.minima) {
+    document.getElementById('topSub').textContent = 'versão mínima · ' + MIN_N + ' exercícios · ~12 min';
+    document.body.classList.add('minima');
+    BLOCOS.forEach(function (b) {
+      var n = DATA.filter(function (e) { return e.b === b.id && ativo(e); }).length, sec = document.getElementById(b.id);
+      sec.classList.toggle('vazio-min', !n);
+      if (n) sec.querySelector('.bh small').textContent = n + (n === 1 ? ' exercício' : ' exercícios') + ' na mínima';
+      if (!n && state.filtro === b.id) state.filtro = null;
+    });
+  }
   // regra do Rio: a pergunta só aparece no sábado; a escolha é do dia e zera o progresso do card (passos trocam)
   DATA.forEach(function (e) {
     if (!e.stepsRio) return;
@@ -1414,6 +1680,7 @@ var DATA = [
   // ===================== ABAS = FILTRO (vD.3.1) =====================
   // «Todos» = a sessão inteira na sequência; um grupo = só os cards dele. Escolha do dia (state.filtro), zera na virada.
   function aplicaFiltro() {
+    marcaAtual();
     BLOCOS.forEach(function (b) { document.getElementById(b.id).hidden = !!state.filtro && state.filtro !== b.id; });
     nav.querySelectorAll('.chip').forEach(function (chip) {
       var on = chip.dataset.f === (state.filtro || '');
@@ -1544,20 +1811,41 @@ var DATA = [
   }
   function renderHist() {
     var s = semana(hvSeg), atual = segundaDe(DIA_CARREGADO);
-    document.getElementById('hvTit').innerHTML = 'Semana ' + ddmm(hvSeg) + ' – ' + ddmm(s.dias[6]) + (hvSeg === atual ? '<small>esta semana</small>' : '');
+    // vD.5: a semana em bolinhas (cor = como foi o dia) · lista dos dias · resumo · medidas do ANOTA em cartões
+    var fim = s.dias[6], feitas = s.dias.filter(function (iso) { return state.dias[iso]; }).length;
+    var plan = s.dias.filter(function (iso) { return diasSessaoDe(iso).indexOf(dataDe(iso).getDay()) >= 0 && (iso >= state.diasDesde || state.dias[iso]); }).length;
+    document.getElementById('hvTit').innerHTML = 'Semana ' + ddmm(hvSeg) + ' – ' + ddmm(fim) +
+      '<small>' + (hvSeg === atual ? 'esta semana · ' : '') + feitas + '/' + plan + (plan === 1 ? ' sessão' : ' sessões') + '</small>';
     document.getElementById('hvPrev').disabled = hvSeg <= primeiraSemana();
     document.getElementById('hvNext').disabled = hvSeg >= atual;
+    var ant0 = somaDias(hvSeg, -7), ant1 = somaDias(hvSeg, -1);
+    function ultDe(k, a, b) { var v = (state.hist[k] || []).filter(function (x) { return x.d >= a && x.d <= b; }); return v.length ? v[v.length - 1].v : null; }
+    function lados(k, a, b) { return ['e', 'd'].map(function (l) { var v = ultDe(k + '_' + l, a, b); return v == null ? '' : l.toUpperCase() + ' ' + v; }).filter(function (x) { return x !== ''; }); }
+    var cards = MEDIDAS.map(function (m) {
+      var u = m[2] === '°' ? '°' : ' ' + m[2], cur = lados(m[0], hvSeg, fim), ant = lados(m[0], ant0, ant1);
+      return '<div class="hv-mc' + (cur.length ? '' : ' vazio') + '"><span class="hv-ml">' + m[1] + '</span>' +
+        '<span class="hv-mv">' + (cur.length ? esc(cur.join(' · ')) + u : '—') + '</span>' +
+        '<span class="hv-ms">' + (ant.length ? 'sem. passada ' + esc(ant.join(' · ')) + u : (cur.length ? 'sem medida na semana passada' : '')) + '</span></div>';
+    });
+    var jo = (state.hist.joelho || []).filter(function (x) { return x.d >= hvSeg && x.d <= fim; });
+    if (jo.length) cards.push('<div class="hv-mc"><span class="hv-ml">Joelho (portão)</span><span class="hv-mv">' +
+      esc(jo.map(function (x) { return NOMES[dataDe(x.d).getDay()] + ' ' + x.v; }).join(' · ')) + '</span><span class="hv-ms">0–10, de manhã</span></div>');
+    var LET = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
     document.getElementById('hvBody').innerHTML =
+      '<div class="hv-sem">' + s.dias.map(function (iso, i) {
+        var x = diaTxt(iso);
+        return '<div class="hv-sd"><span class="hv-l">' + LET[i] + '</span><span class="hv-c ' + x.c + (x.m === '—' ? ' sem' : '') +
+          (iso === DIA_CARREGADO ? ' hoje' : '') + '">' + iso.slice(8, 10) + '</span></div>';
+      }).join('') + '</div>' +
       '<div class="hv-dias">' + s.dias.map(function (iso) {
         var x = diaTxt(iso), ed = iso < DIA_CARREGADO;  // hoje = marcar os cards; só dia que já passou se anota à mão
         return '<div class="hv-dia ' + x.c + (iso === DIA_CARREGADO ? ' hoje' : '') + (ed ? ' ed' : '') + (iso === hvEdit ? ' aberto' : '') + '"' +
           (ed ? ' data-iso="' + iso + '"' : '') + '><span class="hv-d">' + fmtRef(iso) +
-          '</span><span class="hv-m">' + x.m + '</span><span class="hv-t">' + esc(x.t) + '</span><span class="hv-e">' + (ed ? '✎' : '') + '</span></div>' +
+          '</span><span class="hv-m' + (x.m === '—' ? ' sem' : '') + '"><i></i></span><span class="hv-t">' + esc(x.t) + '</span><span class="hv-e">' + (ed ? '✎' : '') + '</span></div>' +
           (iso === hvEdit ? editorHtml(iso) : '');
       }).join('') + '</div>' +
       '<div class="hv-box">' + s.linhas.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') + '</div>' +
-      '<div class="hv-box"><div class="hv-k">Medidas da semana (ANOTA)</div>' +
-      (s.med.length ? s.med.map(function (l) { return '<div>' + esc(l) + '</div>'; }).join('') : '<div>sem medidas nesta semana</div>') + '</div>';
+      '<div class="hv-k hv-kmed">Medidas da semana · ANOTA</div><div class="hv-med">' + cards.join('') + '</div>';
     document.getElementById('histBox').hidden = true;
   }
   function abreHist() {
@@ -1565,15 +1853,23 @@ var DATA = [
     stopRun();  // os cards somem da tela
     voltaY = window.scrollY;
     hvSeg = segundaDe(DIA_CARREGADO); hvEdit = null;
-    document.body.classList.add('hv'); hv.hidden = false; histBtn.textContent = '← Sessão';
+    document.body.classList.add('hv'); hv.hidden = false; telas(true);
     renderHist();
     window.scrollTo(0, 0);
   }
   function fechaHist() {
-    document.body.classList.remove('hv'); hv.hidden = true; histBtn.textContent = 'Histórico';
+    document.body.classList.remove('hv'); hv.hidden = true; telas(false);
     window.scrollTo(0, voltaY);
   }
-  histBtn.addEventListener('click', function () { if (hv.hidden) abreHist(); else fechaHist(); });
+  // vD.5: Sessão · Histórico num seletor
+  var sessaoBtn = document.getElementById('sessaoBtn');
+  function telas(h) {
+    histBtn.classList.toggle('on', h); histBtn.setAttribute('aria-pressed', h ? 'true' : 'false');
+    sessaoBtn.classList.toggle('on', !h); sessaoBtn.setAttribute('aria-pressed', h ? 'false' : 'true');
+    marcaTopo();
+  }
+  histBtn.addEventListener('click', function () { if (hv.hidden) abreHist(); });
+  sessaoBtn.addEventListener('click', function () { if (!hv.hidden) fechaHist(); });
   document.getElementById('hvPrev').addEventListener('click', function () { hvSeg = somaDias(hvSeg, -7); hvEdit = null; renderHist(); });
   document.getElementById('hvNext').addEventListener('click', function () { hvSeg = somaDias(hvSeg, 7); hvEdit = null; renderHist(); });
   document.getElementById('hvBody').addEventListener('click', function (ev) {
@@ -1665,6 +1961,20 @@ var DATA = [
     msg('sessão guardada no Histórico');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+
+  // vD.5: ao rolar, a linha do título sai da tela (como o título grande dos apps do iPhone) e ficam fixos a barra,
+  // Sessão · Histórico e as abas: o topo fixo é a .top com top = −(linha do título). --toph = o que fica fixo na tela:
+  // as âncoras (abas, #exN do Resumo, «próximo») param logo abaixo dele.
+  var ESC = 0;
+  function topH() { return document.querySelector('.top').offsetHeight - ESC; }
+  function marcaTopo() {
+    var t = document.querySelector('.top'), tr = t.querySelector('.top-row');
+    ESC = Math.max(0, Math.round(tr.getBoundingClientRect().bottom - t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).paddingTop) - 12)));
+    document.documentElement.style.setProperty('--esc', ESC + 'px');
+    document.documentElement.style.setProperty('--toph', topH() + 'px');
+  }
+  marcaTopo();
+  window.addEventListener('resize', marcaTopo);
 })();
 
 // ---- comum a todos os apps (patch_geral 2026-09-14): número dentro de min/max · botão Copiar confirma no lugar ----
