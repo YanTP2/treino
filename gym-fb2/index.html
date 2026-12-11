@@ -309,9 +309,11 @@
   .shint { display:none; font-size:12.5px; color:#8e8e96; line-height:1.4; margin:0 0 6px; }
   .ex.atual .shint { display:block; }
   .srows { margin:2px 0; display:flex; flex-direction:column; gap:4px; }
-  .srow { gap:7px; padding:3px 6px; margin:0 -7px; border-radius:12px; border:1.5px solid transparent; }
-  .srow.prox { border-color:var(--acc); }
+  .srow { gap:7px; min-height:52px; padding:3px 6px; margin:0 -7px; border-radius:12px; border:1.5px solid transparent; }
+  /* a série da vez de cada exercício = barra com fundo e contorno da cor do bloco (como na prancheta) */
+  .srow.prox { border-color:var(--acc); background:#1e1e24; }
   .srow.prox .slab { color:var(--acc); }
+  .srow.ok input { background:transparent; }
   .slab { font-size:14px; }
   .srow input { height:44px; padding:0 4px; border-radius:10px; background:#1e1e24; font:600 17px var(--rnd); }
   .srow input::placeholder, .nota-row input::placeholder, .frm input::placeholder, .frm textarea::placeholder { color:#74747d; }
@@ -321,7 +323,9 @@
   .sdone { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; }
   .srow.ok .sdone { background:#4ade80; border-color:#4ade80; color:#101014; }
   .srow.ok .slab { color:#8e8e96; }
-  .nota-row input { height:44px; background:#1e1e24; border-radius:10px; }
+  .nota-row { flex-direction:column; align-items:stretch; gap:6px; padding:8px 0 2px; }
+  .nota-row label { font-size:14px; color:#c4c4cc; }
+  .nota-row input { height:48px; background:#1e1e24; border-radius:10px; width:100%; }
   /* sequência (aquecimento, extensora): barras + «passo n de N» · botão de 58 px com ícone, passo e tempo grande */
   .passos { display:flex; align-items:center; gap:8px; margin:12px 0 10px; }
   .pbars { flex:1; display:flex; gap:4px; }
@@ -458,7 +462,7 @@
   <div class="rmain">
     <div class="rtime"><span class="rk">DESCANSO</span><span class="rtl"><span class="rt" id="restT">1:30</span><span class="rde" id="restDe"></span></span></div>
     <button type="button" class="rmais" id="restMais">+15 s</button>
-    <button type="button" class="rpula" id="restPula">Pular</button>
+    <button type="button" class="rpula" id="restPula"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.8v12.4a.8.8 0 0 0 1.2.7l9.3-6.2a.8.8 0 0 0 0-1.4L6.2 5.1A.8.8 0 0 0 5 5.8z" fill="currentColor"/><rect x="16.6" y="5" width="2.6" height="14" rx="1" fill="currentColor"/></svg>Pular</button>
   </div>
   <div class="rl" id="restL"></div>
 </div>
@@ -802,7 +806,7 @@ var FORM = [
         }).join('') + '</div>';
         if (e.nota) {
           var nk = e.id + '_nota';
-          rows += '<div class="nota-row"><label>' + (e.notaLabel || 'nota') + '</label><input type="text" id="' + nk + '" placeholder="' + esc(antVal(nk, '')) + '" value="' + (state.vals[nk] != null ? esc(state.vals[nk]) : '') + '"></div>';
+          rows += '<div class="nota-row"><label>' + (e.notaLabel || 'nota') + '</label><input type="text" id="' + nk + '" placeholder="' + esc(antVal(nk, e.notaLabel === 'profundidade' ? 'ex.: paralelo · −2 cm' : 'altura, sensação…')) + '" value="' + (state.vals[nk] != null ? esc(state.vals[nk]) : '') + '"></div>';
         }
       }
       var go = e.steps ? '<div class="passos" hidden><div class="pbars"></div><span class="plab"></span></div><button class="go" type="button"></button>' : '';
@@ -1299,18 +1303,27 @@ var FORM = [
   // próximo exercício (1º não feito; no superset, o par quando o líder está na frente) ganha a borda do bloco, e a
   // próxima série dele também
   function nOk(id) { return stSets(id).filter(function (v) { return v; }).length; }
+  function mexeu(e) { return exDone(e.id) || (e.sets && nOk(e.id) > 0) || (e.steps && stSteps(e.id).i > 0); }
   function marcaAtual() {
-    var e = null;
-    for (var k = 0; k < DATA.length; k++) if (!exDone(DATA[k].id)) { e = DATA[k]; break; }
-    if (e && e.sets && e.pair && e.pairLead) { var p = byId[e.pair]; if (!exDone(p.id) && nOk(e.id) > nOk(p.id)) e = p; }
+    // atual = o exercício depois do último que você mexeu (pular o aquecimento não trava o destaque); sem nada mexido, o 1º
+    var ult = -1, e = null;
+    for (var k = 0; k < DATA.length; k++) if (mexeu(DATA[k])) ult = k;
+    if (ult >= 0 && !exDone(DATA[ult].id)) e = DATA[ult];
+    else for (var j = 1; j <= DATA.length; j++) { var x = DATA[(ult + j) % DATA.length]; if (!exDone(x.id)) { e = x; break; } }
+    // superset alternado: depois do 1a vem o 1b, depois do 1b volta o 1a
+    if (e && e.sets && e.pair) {
+      var p = byId[e.pair];
+      if (!exDone(p.id) && (e.pairLead ? nOk(e.id) > nOk(p.id) : nOk(p.id) <= nOk(e.id))) e = p;
+    }
     document.querySelectorAll('.ex.atual').forEach(function (c) { c.classList.remove('atual'); });
     document.querySelectorAll('.srow.prox').forEach(function (r) { r.classList.remove('prox'); });
-    if (!e) return;
-    card(e.id).classList.add('atual');
-    if (e.sets) {
-      var rows = stSets(e.id);
-      for (var i = 0; i < rows.length; i++) if (!rows[i]) { card(e.id).querySelector('.srow[data-i="' + i + '"]').classList.add('prox'); break; }
-    }
+    if (e) card(e.id).classList.add('atual');
+    // a série da vez de cada exercício ganha a barra (fundo + contorno da cor do bloco)
+    DATA.forEach(function (x) {
+      if (!x.sets) return;
+      var rows = stSets(x.id);
+      for (var i = 0; i < rows.length; i++) if (!rows[i]) { card(x.id).querySelector('.srow[data-i="' + i + '"]').classList.add('prox'); break; }
+    });
   }
   // exercício feito aberto (recém-feito, ou aberto pela linha): fecha quando mexe em outro card. O card tocado (exceto)
   // fica parado na tela: o que fecha em cima dele não empurra a lista.

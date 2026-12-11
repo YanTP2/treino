@@ -395,6 +395,8 @@
   .dnm b { font-weight:700; font-variant-numeric:tabular-nums; }
   .dx { font-size:12.5px; white-space:nowrap; flex-shrink:0; max-width:42%; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
   .ex.is-done.aberto { opacity:.85; }
+  .bcnt { font:700 13px var(--rnd); color:#8b949e; flex-shrink:0; }
+  .bh button { padding-left:10px; }
   body.minima .ex.fmin, body.minima section.bloco.vazio-min, .chip.zero { display:none; }
   .ex.is-skip.aberto { opacity:.6; }
   .ex.aberto .ttl { cursor:pointer; }
@@ -1094,7 +1096,7 @@ var DATA = [
     sec.style.setProperty('--acc', b.cor);
     var head = document.createElement('div');
     head.className = 'bh';
-    head.innerHTML = '<h2>' + b.titulo + '<small>' + nEx(b.id) + ' · ' + b.sub + '</small></h2><button type="button" data-exp="' + b.id + '">abrir tudo</button>';
+    head.innerHTML = '<h2>' + b.titulo + '<small>' + nEx(b.id) + ' · ' + b.sub + '</small></h2><span class="bcnt" id="bcnt-' + b.id + '"></span><button type="button" data-exp="' + b.id + '">abrir tudo</button>';
     sec.appendChild(head);
     DATA.filter(function (e) { return e.b === b.id; }).forEach(function (e) {
       var art = document.createElement('article');
@@ -1314,7 +1316,7 @@ var DATA = [
     if (!ativo(e)) { ck.textContent = '–'; dx.textContent = !diaOk(e) ? e.diasTxt : 'fora da mínima'; return; }
     ck.innerHTML = IC.ok;
     var v = (e.log || []).map(function (l) { var h = histHoje(l.k); return h ? l.t + ' ' + h.v + (l.u === '°' ? '°' : '') : ''; }).filter(function (x) { return x !== ''; });
-    dx.textContent = v.length ? v.join(' · ') + (e.log[0].u && e.log[0].u !== '°' ? ' ' + e.log[0].u : '') : '';
+    dx.textContent = v.length ? v.join(' · ') + (e.log[0].u && e.log[0].u !== '°' ? ' ' + e.log[0].u : '') : (e.chips[0] || '');
   }
   // card feito / fora de hoje aberto pra ver (toque na linha), ou recém-feito com ANOTA: fecha quando mexe em outro card.
   // O card tocado (exceto) fica parado na tela: o que fecha em cima dele não empurra a lista.
@@ -1327,7 +1329,11 @@ var DATA = [
   }
   // o próximo exercício da sequência (dentro da aba aberta) ganha a borda da cor do grupo
   function marcaAtual() {
-    var prox = DATA.filter(function (e) { return ativo(e) && !st('ex' + e.n).done && (!state.filtro || e.b === state.filtro); })[0];
+    // o próximo = o card seguinte ao mexido por último (pular um card não trava o destaque); sem nada mexido, o 1º da aba
+    var vis = DATA.filter(function (e) { return ativo(e) && (!state.filtro || e.b === state.filtro); }), ult = -1, prox = null;
+    vis.forEach(function (e, k) { var s = st('ex' + e.n); if (s.done || s.i > 0) ult = k; });
+    if (ult >= 0 && !st('ex' + vis[ult].n).done) prox = vis[ult];
+    else for (var j = 1; j <= vis.length; j++) { var x = vis[(ult + j) % vis.length]; if (!st('ex' + x.n).done) { prox = x; break; } }
     document.querySelectorAll('.ex.atual').forEach(function (c) { c.classList.remove('atual'); });
     if (prox) card('ex' + prox.n).classList.add('atual');
   }
@@ -1359,6 +1365,8 @@ var DATA = [
       var cheio = bd.total > 0 && bd.done >= bd.total;
       chip.classList.toggle('feito', cheio);
       chip.classList.toggle('zero', bd.total === 0);
+      var bc = document.getElementById('bcnt-' + b.id);
+      if (bc) bc.textContent = bd.total ? bd.done + '/' + bd.total : '';
       chip.innerHTML = (cheio ? '<span class="ck">' + IC.ok + '</span>' : '<span class="dot"></span>') + '<span>' + base + '</span>' +
         (!cheio && bd.total > 0 ? '<span class="n">' + bd.done + '/' + bd.total + '</span>' : '');
     });
