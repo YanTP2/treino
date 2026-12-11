@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<title>GYM FB1 — Sexta</title>
+<title>GYM FB1</title>
 <style>
   * { touch-action:manipulation; }  /* patch_touch 2026-09-15: sem zoom no toque duplo; pinça continua */
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -209,21 +209,219 @@
   .sub.ref { margin-top:6px; color:#8e8e96; }
   .fora { background:#3a2a10; color:#fbbf24; font-size:12.5px; line-height:1.4; text-align:center; padding:8px 12px; border-radius:8px; margin:10px 0 0; }
   .antes { color:#8e8e96; font-size:12px; font-weight:600; white-space:nowrap; }
+
+  /* ===== vD.5 / direção A (10/12/2026): por cima do CSS acima — cores do app: fundo #101014 · cartão #1b1b21 ·
+     campo #1e1e24 · linha #35353d · texto #e8e8ec · apagado #8e8e96 · âmbar #f59e0b · verde de feito #4ade80 ===== */
+  :root { --toph:190px; --rnd:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+  [hidden] { display:none !important; }
+  section.bloco, .bh, .ex { scroll-margin-top:calc(var(--toph) + 10px); }
+  /* topo: nome + linha do treino | séries; barra; Treino · Como foi hoje; abas — ao rolar a linha do título sai */
+  .top { padding:calc(12px + env(safe-area-inset-top)) 16px 10px; margin:0 -14px; border-bottom:1px solid #35353d; top:calc(-1 * var(--esc, 0px)); }
+  .top-row { align-items:center; gap:10px; min-height:40px; }
+  .tt { flex:1; min-width:0; }
+  .top h1 { font-size:21px; font-weight:800; letter-spacing:-.2px; line-height:1.15; color:#e8e8ec; }
+  .tsub { font-size:12px; color:#8e8e96; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tcnt { display:flex; flex-direction:column; align-items:flex-end; line-height:1.1; flex-shrink:0; }
+  .tcnt .prog-txt { font:800 22px var(--rnd); color:#e8e8ec; }
+  .tcnt small { font-size:11px; color:#8e8e96; }
+  .pbar { height:4px; border-radius:2px; background:#35353d; margin:10px 0 0; overflow:hidden; }
+  .pbar i { background:#f59e0b; }
+  .pbar.ok i { background:#4ade80; }
+  .telas { display:flex; gap:3px; padding:3px; border-radius:12px; background:#1e1e24; margin-top:10px; }
+  .telas button {
+    flex:1 1 0; height:38px; border:0; border-radius:9px; background:transparent; color:#8e8e96;
+    font-size:15px; font-weight:600; font-family:inherit; cursor:pointer;
+  }
+  .telas button.on { background:#f59e0b; color:#101014; font-weight:700; }
+  .chips-nav { gap:8px; padding:10px 16px 0; margin:0 -16px; }
+  .chip {
+    display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 13px; border-radius:18px;
+    font-size:14px; font-weight:600; background:#1e1e24; border:1px solid #35353d; color:#e8e8ec;
+  }
+  .chip .dot { width:8px; height:8px; border-radius:4px; background:var(--bc); flex-shrink:0; }
+  .chip .n { font-size:12px; opacity:.7; font-variant-numeric:tabular-nums; }
+  .chip .ck { display:flex; color:#4ade80; }
+  .chip .ck svg { width:15px; height:15px; }
+  .chip.feito { color:#8e8e96; }
+  .chip.on { background:var(--bc); border-color:var(--bc); color:#101014; }
+  .chip.on .dot { display:none; }
+  .chip.on .ck { color:#101014; }
+  #chip-hj { display:none; }
+  /* faixa: última sessão · depois do treino de quadra */
+  .dia { margin:14px 0 0; font-size:13px; color:#8e8e96; line-height:1.35; }
+  .dia b { color:#e8e8ec; font-weight:700; }
+  /* telas: Treino = os blocos; Como foi hoje = o questionário + Encerrar e Copiar resumo */
+  body:not(.hjv) #hj, body:not(.hjv) .foot-btns, body.hjv #app > section.bloco:not(#hj), body.hjv .irhoje,
+  body.hjv details.notas, body.hjv .dia, body.hjv .chips-nav { display:none; }
+  .irhoje {
+    display:flex; align-items:center; gap:12px; width:100%; margin:18px 0 0; padding:12px 16px; min-height:62px;
+    background:#1b1b21; border:1px solid #35353d; border-radius:14px; color:#e8e8ec; text-align:left;
+    font-family:inherit; cursor:pointer;
+  }
+  .irhoje span { flex:1; display:flex; flex-direction:column; gap:2px; }
+  .irhoje b { font-size:15.5px; font-weight:700; }
+  .irhoje small { font-size:12.5px; color:#8e8e96; }
+  .irhoje .chev { transform:rotate(-90deg); color:#f59e0b; flex-shrink:0; }
+  /* cabeça de bloco: barra da cor + nome + resumo, séries do bloco à direita */
+  .bh { margin:24px 0 10px; padding:0; background:none; border-left:0; border-radius:0; justify-content:flex-start; }
+  .bh::before { content:""; width:4px; align-self:stretch; min-height:34px; border-radius:2px; background:var(--acc); flex-shrink:0; }
+  .bh h2 { flex:1; font-size:14px; letter-spacing:.06em; }
+  .bh h2 small { letter-spacing:0; font-size:12px; font-weight:500; color:#8e8e96; margin-top:2px; }
+  .bcnt { font:700 13px var(--rnd); color:#8e8e96; flex-shrink:0; }
+  /* card aberto */
+  .ex { border-radius:18px; padding:14px; }
+  .ex.atual, .ex.run { border-color:var(--acc); }
+  .ex.run { box-shadow:0 0 0 1px var(--acc); }
+  .ex-head { align-items:center; gap:10px; }
+  .num { min-width:30px; height:30px; padding:0 7px; border-radius:15px; margin-top:0; font:800 13px var(--rnd); }
+  .ttl { flex:1; min-width:0; }
+  .ex-head h3 { font-size:17px; font-weight:650; line-height:1.25; letter-spacing:-.1px; }
+  .bads { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  .bads .bpill { margin:0; vertical-align:0; }
+  .done-btn { margin:0; display:flex; align-items:center; justify-content:center; border-radius:12px; }
+  .media { display:grid; grid-template-columns:120px minmax(0, 1fr); column-gap:12px; row-gap:8px; margin:12px 0; align-items:start; }
+  .media.sem-img { grid-template-columns:minmax(0, 1fr); }
+  .media > .dose, .media > .cue { grid-column:2; }
+  .media.sem-img > .dose, .media.sem-img > .cue { grid-column:1; }
+  .tbtn {
+    grid-row:1 / span 2; position:relative; width:120px; height:90px; border-radius:12px; overflow:hidden;
+    border:0; padding:0; background:#1e1e24; cursor:pointer;
+  }
+  .thumb { width:120px; height:90px; border:0; border-radius:0; display:block; }
+  .selo {
+    position:absolute; left:6px; bottom:6px; display:flex; align-items:center; gap:4px; padding:3px 7px;
+    border-radius:7px; background:rgba(0,0,0,.66); color:#fff; font-size:11px; font-weight:600; line-height:1.2;
+  }
+  .selo svg { width:10px; height:10px; }
+  .dose { margin:0; gap:6px; }
+  .dose span { background:#1e1e24; padding:5px 9px; font-size:14px; border-radius:8px; }
+  .dose span.eq { background:transparent; font-size:12px; line-height:1.35; padding:4px 8px; }
+  .cue { font-size:15px; color:#c4c4cc; line-height:1.4; }
+  /* séries: campos e ✓ de 44 px; feita = ✓ verde; a próxima do exercício atual ganha a borda do bloco */
+  .shint { display:none; font-size:12.5px; color:#8e8e96; line-height:1.4; margin:0 0 6px; }
+  .ex.atual .shint { display:block; }
+  .srows { margin:2px 0; display:flex; flex-direction:column; gap:4px; }
+  .srow { gap:7px; padding:3px 6px; margin:0 -7px; border-radius:12px; border:1.5px solid transparent; }
+  .srow.prox { border-color:var(--acc); }
+  .srow.prox .slab { color:var(--acc); }
+  .slab { font-size:14px; }
+  .srow input { height:44px; padding:0 4px; border-radius:10px; background:#1e1e24; font:600 17px var(--rnd); }
+  .srow input::placeholder, .nota-row input::placeholder, .frm input::placeholder, .frm textarea::placeholder { color:#74747d; }
+  .srow input.kg { width:72px; }
+  .srow input.rp { max-width:62px; }
+  .srow input.tx { height:44px; font:600 15px -apple-system,BlinkMacSystemFont,sans-serif; }
+  .sdone { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; }
+  .srow.ok .sdone { background:#4ade80; border-color:#4ade80; color:#101014; }
+  .srow.ok .slab { color:#8e8e96; }
+  .nota-row input { height:44px; background:#1e1e24; border-radius:10px; }
+  /* sequência (aquecimento, extensora): barras + «passo n de N» · botão de 58 px com ícone, passo e tempo grande */
+  .passos { display:flex; align-items:center; gap:8px; margin:12px 0 10px; }
+  .pbars { flex:1; display:flex; gap:4px; }
+  .pbars i { flex:1 1 0; height:5px; border-radius:3px; background:#35353d; }
+  .pbars i.f { background:#4ade80; }
+  .pbars i.c { background:var(--acc); }
+  .plab { font-size:12px; font-weight:600; color:#8e8e96; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .go {
+    min-height:58px; border-radius:14px; border:2px solid var(--acc); display:flex; align-items:center; gap:10px;
+    padding:8px 16px; text-align:left; font-size:17px; font-weight:600; line-height:1.25; font-family:inherit; margin-top:0;
+  }
+  .srows + .go, .media + .go { margin-top:10px; }
+  .go.running { font-size:17px; }
+  .gi { display:flex; flex-shrink:0; }
+  .gl { flex:1; min-width:0; text-wrap:balance; }
+  .gt { font:800 26px var(--rnd); flex-shrink:0; font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
+  .is-done .go { font-size:15px; }
+  details.how { margin-top:12px; }
+  details.how summary { font-size:14px; gap:8px; }
+  details.how summary::before { content:none; }
+  details.how summary span { flex:1; }
+  details.how .chev { color:#8e8e96; transition:transform .2s; }
+  details.how[open] .chev { transform:rotate(180deg); }
+  /* exercício feito = 1 linha (✓, miniatura, nome, dose); toque abre o card de novo */
+  .drow { display:none; }
+  .ex.is-done:not(.aberto) { padding:0; opacity:1; border-radius:14px; margin-bottom:8px; }
+  .ex.is-done:not(.aberto) > :not(.drow) { display:none; }
+  .ex.is-done:not(.aberto) > .drow { display:flex; }
+  .drow {
+    width:100%; min-height:52px; align-items:center; gap:10px; padding:6px 12px; background:transparent; border:0;
+    color:#8e8e96; text-align:left; cursor:pointer; font-size:15px; font-family:inherit;
+  }
+  .dck {
+    width:28px; height:28px; border-radius:14px; background:#4ade80; color:#101014; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .dck svg { width:16px; height:16px; }
+  .dimg { width:44px; height:33px; object-fit:cover; border-radius:6px; flex-shrink:0; }
+  .dnm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dnm b { font-weight:700; }
+  .dx { font-size:13px; white-space:nowrap; flex-shrink:0; max-width:34%; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+  .ex.is-done.aberto { opacity:.85; }
+  .ex.aberto .ttl { cursor:pointer; }
+  /* Como foi hoje: pergunta em cima, campo embaixo, sim/não em 2 botões largos */
+  #hj .frm { gap:14px; margin-top:0; }
+  .frm .frow { flex-direction:column; align-items:stretch; gap:6px; }
+  .frm .frow label { font-size:14px; color:#9d9da6; line-height:1.35; }
+  .frm .frow input[type=number] { width:120px; height:48px; background:#1e1e24; border-radius:10px; font:700 19px var(--rnd); }
+  .frm .frow input[type=text] { width:100%; flex:none; height:48px; background:#1e1e24; border-radius:10px; }
+  .frm textarea { background:#1e1e24; border-radius:10px; margin-top:6px; }
+  .frm .seg { width:100%; }
+  .frm .seg button { flex:1 1 0; height:46px; border-radius:12px; font-size:15px; }
+  /* descanso no rodapé: barra, tempo grande «de 1:30», +15 s, Pular, «Próximo: …» */
+  body.descansando { padding-bottom:calc(190px + env(safe-area-inset-bottom)); }
+  .restbar {
+    flex-direction:column; align-items:stretch; gap:8px; padding:0 16px calc(14px + env(safe-area-inset-bottom));
+    background:#1b1b21; color:#e8e8ec; border-top:1px solid #35353d; cursor:default; box-shadow:0 -8px 24px rgba(0,0,0,.45);
+  }
+  .rbar { height:5px; background:#35353d; margin:0 -16px 6px; }
+  .rbar i { display:block; height:100%; width:0; background:#f59e0b; }
+  .rmain { display:flex; align-items:center; gap:10px; }
+  .rtime { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .rk { font-size:12px; font-weight:800; letter-spacing:.12em; color:#f59e0b; }
+  .rtl { display:flex; align-items:baseline; gap:6px; }
+  .restbar .rt { font:800 34px var(--rnd); color:#e8e8ec; letter-spacing:-.5px; line-height:1.1; }
+  .rde { font-size:14px; color:#8e8e96; }
+  .rmais, .rpula {
+    height:46px; border-radius:14px; font-size:16px; font-weight:700; font-family:inherit; cursor:pointer;
+    padding:0 16px; display:flex; align-items:center; gap:6px; flex-shrink:0;
+  }
+  .rmais { background:#1e1e24; border:1px solid #35353d; color:#e8e8ec; }
+  .rpula { background:#f59e0b; border:0; color:#101014; }
+  .restbar .rl { flex:none; font-size:14px; font-weight:500; color:#9d9da6; line-height:1.35; }
+  .restbar .rl b { color:#e8e8ec; font-weight:700; }
+  /* fim: Encerrar (principal) e Copiar resumo na tela Como foi hoje; versão e links no fim */
+  .foot { margin-top:24px; }
+  .foot-btns { align-items:stretch; }
+  .foot .reset { min-height:52px; border-radius:14px; font-size:16px; background:#f59e0b; border:0; color:#101014; }
+  .foot .copiar { min-height:48px; border-radius:14px; font-size:15px; }
+  .foot-info { margin-top:18px; }
 </style>
 </head>
 <body>
 
 <div class="top">
   <div class="top-row">
-    <h1>GYM FB1 — Sexta</h1>
-    <span class="prog-txt" id="progTxt">0/38 séries</span>
+    <div class="tt"><h1>GYM FB1</h1><div class="tsub">upper pesado + lower terapêutico lento · ~80 min</div></div>
+    <div class="tcnt"><span class="prog-txt" id="progTxt">0/38</span><small>séries</small></div>
   </div>
-  <nav class="chips-nav" id="chipsNav"></nav>
   <div class="pbar"><i id="pbar"></i></div>
+  <div class="telas"><button type="button" class="on" id="telaTreino" aria-pressed="true">Treino</button><button type="button" id="telaHoje" aria-pressed="false">Como foi hoje</button></div>
+  <nav class="chips-nav" id="chipsNav"></nav>
 </div>
 
-<p class="sub"><strong>Upper pesado + lower terapêutico lento</strong> · ~80 min · depois do Treino A (~11h45)</p>
-<p class="sub ref" id="refTxt"></p>
+<div class="dia"><span id="refTxt"></span></div>
+
+<div id="app"></div>
+
+<button type="button" class="irhoje" id="irHoje"><span><b>Como foi hoje</b><small>questionário · Encerrar treino · Copiar resumo</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<div class="foot">
+  <div class="foot-btns">
+    <button class="reset" id="resetBtn" type="button">Encerrar treino de hoje</button>
+    <button class="copiar" id="copiarBtn" type="button">Copiar resumo</button>
+  </div>
+  <div class="savemsg" id="saveMsg"></div>
+  <textarea class="resumo-box" id="resumoBox" readonly hidden></textarea>
+</div>
 
 <details class="notas">
   <summary>Notas &amp; regras do treino</summary>
@@ -233,8 +431,8 @@
   <p><strong>CADÊNCIA:</strong> descida 3 s cronometrada no búlgaro. Conta “mil e um, mil e dois, mil e três”. <strong>Quebrou a cadência pra subir carga = não subiu.</strong></p>
   <p><strong>Por que essa ordem:</strong> panturrilha primeiro (ponto fraco treinado fresco) · core logo depois (Pallof em pé não cansa a pegada antes da barra fixa) · upper inteiro em bloco (dia de ênfase = ênfase primeiro) · lower no fim (moderado por desenho — quem precisa de frescor é o agacho do FB2, na segunda) · extensora por último (isometria pesada = alívio no tendão; sai do treino anestesiado).</p>
   <p><strong>Cortados no v3 (não voltar por conta):</strong> abdominal máquina (um core por FB, tempo) · extensora “3 s no topo + 20 s” virou isometria pura (Rio) · russian twist, flexões explosivas e esteira seguem fora.</p>
-  <p><strong>Registro:</strong> preenche kg × reps e toca no ✓ da série — o descanso conta sozinho na barra laranja. Os números de hoje ficam salvos a cada toque. Ao virar o dia, ou quando você toca em <strong>Encerrar treino de hoje</strong>, eles viram a referência cinza da próxima sessão (a data dela aparece sob o título) e as marcações voltam a zero. Campo em branco mantém a referência anterior. <strong>Copiar resumo</strong> gera o texto da sessão pra colar no Notes.</p>
-  <p><strong>Errou um toque?</strong> Toca no ✓ da série pra desmarcar; nos cards de sequência (aquecimento, extensora), o número do card volta um passo.</p>
+  <p><strong>Registro:</strong> preenche kg × reps e toca no ✓ da série — o descanso conta sozinho na barra do rodapé (+15 s estica, Pular encerra; embaixo, o próximo). Os números de hoje ficam salvos a cada toque. Ao virar o dia, ou quando você toca em <strong>Encerrar treino de hoje</strong> (na tela «Como foi hoje», no seletor do topo), eles viram a referência cinza da próxima sessão (a data dela aparece sob o título) e as marcações voltam a zero. Campo em branco mantém a referência anterior. <strong>Copiar resumo</strong> gera o texto da sessão pra colar no Notes.</p>
+  <p><strong>Errou um toque?</strong> Toca no ✓ da série pra desmarcar; nos cards de sequência (aquecimento, extensora), o número do card volta um passo. Exercício feito encolhe numa linha: toca nela pra abrir de novo e no nome pra fechar. O recém-feito fica aberto até você mexer no próximo, pra dar tempo de anotar kg × reps.</p>
 </details>
 
 <details class="notas">
@@ -242,29 +440,25 @@
   <div id="resumoBody"></div>
 </details>
 
-<div id="app"></div>
-
-<div class="foot">
-  <div class="foot-btns">
-    <button class="reset" id="resetBtn" type="button">Encerrar treino de hoje</button>
-    <button class="copiar" id="copiarBtn" type="button">Copiar resumo</button>
-  </div>
-  <div class="savemsg" id="saveMsg"></div>
-  <textarea class="resumo-box" id="resumoBox" readonly hidden></textarea>
-  <div>SEX · GYM FB1 v3 — véspera do Embaixadores, perna leve de propósito · SEG GYM FB2</div>
+<div class="foot foot-info">
+  <div>GYM FB1 v3 — perna leve de propósito · dupla com o FB2</div>
   <div><a href="../">Mobilidade</a></div>
 </div>
 
 <div class="restbar" id="restbar">
-  <span class="rt" id="restT">1:30</span>
-  <span class="rl" id="restL">DESCANSO</span>
-  <span class="rx">tocar pula</span>
+  <div class="rbar"><i id="restP"></i></div>
+  <div class="rmain">
+    <div class="rtime"><span class="rk">DESCANSO</span><span class="rtl"><span class="rt" id="restT">1:30</span><span class="rde" id="restDe"></span></span></div>
+    <button type="button" class="rmais" id="restMais">+15 s</button>
+    <button type="button" class="rpula" id="restPula">Pular</button>
+  </div>
+  <div class="rl" id="restL"></div>
 </div>
 
 <script>
 // ===================== DADOS =====================
 var BLOCOS = [
-  { id:'aq', cor:'#94a3b8', nav:'Aquec',      titulo:'AQUECIMENTO',                        sub:'~10 min · vindo do Treino A: pula a bike' },
+  { id:'aq', cor:'#94a3b8', nav:'Aquec',      titulo:'AQUECIMENTO',                        sub:'~10 min · vindo da quadra: pula a bike' },
   { id:'b1', cor:'#f59e0b', nav:'1 · Pant',   titulo:'BLOCO 1 — PANTURRILHA',              sub:'superset alternado: sentada → em pé → sentada → em pé · descanso 1:00' },
   { id:'b2', cor:'#22d3ee', nav:'2 · Core',   titulo:'BLOCO 2 — CORE',                     sub:'descanso 1:30' },
   { id:'b3', cor:'#ef4444', nav:'3 · Pesado', titulo:'BLOCO 3 — UPPER PESADO',             sub:'descanso 1:30' },
@@ -277,10 +471,10 @@ var BLOCOS = [
 // sets: 'br' = kg × reps · 'ud' = kg × reps E/D · 'rio' = kg + segundos E/D
 var DATA = [
 { id:'aq', b:'aq', num:'AQ', name:'Aquecimento', img:null,
-  chips:['~10 min','5 itens'], eq:'vindo do Treino A: pula a bike',
+  chips:['~10 min','5 itens'], eq:'vindo da quadra: pula a bike',
   cue:'Sobe a temperatura sem gastar: mobilidade + ativação, nada até a falha.',
   steps:[{t:'Bike leve · 3 min',s:180},{t:'Mobilidade torácica · 2× 8'},{t:'Band pull-apart · 2× 15'},{t:'Mobilidade quadril · 1× 8 cada lado'},{t:'Glute bridge · 2× 10'}],
-  desc:'Bike leve — 3 min (pula se já chegou aquecido do Treino A) · Mobilidade torácica — 2× 8 · Band pull-apart — 2× 15 · Mobilidade quadril — 1× 8 cada lado · Glute bridge — 2× 10.',
+  desc:'Bike leve — 3 min (pula se já chegou aquecido da quadra) · Mobilidade torácica — 2× 8 · Band pull-apart — 2× 15 · Mobilidade quadril — 1× 8 cada lado · Glute bridge — 2× 10.',
   links:[] },
 
 { id:'ex1a', b:'b1', num:'1a', name:'Panturrilha sentada unilateral (máquina)', img:'img/ex1a.jpg',
@@ -400,6 +594,15 @@ var FORM = [
 // ===================== APP =====================
 (function () {
   var KEY = 'gym_fb1_v1';
+  // vD.5 / direção A: ícones em SVG com currentColor (o ⏸ em texto vira emoji no iOS)
+  var IC = {
+    play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.2-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    vid: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+    pula: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.8v12.4a.8.8 0 0 0 1.2.7l9.3-6.2a.8.8 0 0 0 0-1.4L6.2 5.1A.8.8 0 0 0 5 5.8z" fill="currentColor"/><rect x="16.6" y="5" width="2.6" height="14" rx="1" fill="currentColor"/></svg>'
+  };
   var app = document.getElementById('app');
   var byId = {};
   DATA.forEach(function (e) { byId[e.id] = e; });
@@ -479,7 +682,7 @@ var FORM = [
   }
   function renderRef() {
     var el = document.getElementById('refTxt');
-    if (el) el.textContent = ant.d ? 'última sessão: ' + fmtRef(ant.d) : 'sem referência ainda';
+    if (el) el.innerHTML = ant.d ? 'última sessão: <b>' + fmtRef(ant.d) + '</b>' : 'sem referência ainda';
   }
   renderRef();
   // aviso: aberto fora do ícone (Safari, link de outro app, Mac) = outra memória, nada fica no app da tela de início
@@ -574,7 +777,7 @@ var FORM = [
     sec.style.setProperty('--acc', b.cor);
     var head = document.createElement('div');
     head.className = 'bh';
-    head.innerHTML = '<h2>' + b.titulo + '<small>' + b.sub + '</small></h2>';
+    head.innerHTML = '<h2>' + b.titulo + '<small>' + b.sub + '</small></h2><span class="bcnt" id="bcnt-' + b.id + '"></span>';
     sec.appendChild(head);
     DATA.filter(function (e) { return e.b === b.id; }).forEach(function (e) {
       var art = document.createElement('article');
@@ -583,12 +786,13 @@ var FORM = [
       var chips = e.chips.map(function (c) { return '<span>' + c + '</span>'; }).join('');
       if (e.eq) chips += '<span class="eq">' + e.eq + '</span>';
       var media = e.img
-        ? '<div class="media"><img class="thumb" src="' + e.img + '" alt="' + e.name.replace(/"/g, '&quot;') + '" loading="lazy" width="104" height="78">' +
-          '<div class="media-right"><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div></div>'
-        : '<div class="media"><div class="media-right"><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div></div>';
+        ? '<div class="media"><button type="button" class="tbtn" aria-label="abrir como fazer e o vídeo"><img class="thumb" src="' + e.img + '" alt="' + e.name.replace(/"/g, '&quot;') + '" loading="lazy" width="120" height="90">' +
+          '<span class="selo">' + IC.play + 'vídeo</span></button><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div>'
+        : '<div class="media sem-img"><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div>';
       var rows = '';
       if (e.sets) {
-        rows = '<div class="srows">' + e.sets.map(function (s, i) {
+        rows = (ant.d ? '<div class="shint">cinza = última sessão (' + fmtRef(ant.d) + ') · apagar o campo devolve o cinza</div>' : '') +
+          '<div class="srows">' + e.sets.map(function (s, i) {
           var base = e.id + '_' + i;
           var inner;
           if (s.k === 'br') {
@@ -599,20 +803,25 @@ var FORM = [
             inner = inputHtml(base + '_kg', 'kg', 'kg') + '<span class="x">E</span>' + inputHtml(base + '_e', 'rp', '45 s', 'numeric') + '<span class="x">D</span>' + inputHtml(base + '_d', 'rp', '45 s', 'numeric');
           }
           return '<div class="srow" data-ex="' + e.id + '" data-i="' + i + '"><span class="slab">' + s.t + '</span>' + inner +
-                 '<button class="sdone" type="button" aria-label="série feita">✓</button></div>';
+                 '<button class="sdone" type="button" aria-label="série feita">' + IC.ok + '</button></div>';
         }).join('') + '</div>';
       }
-      var go = e.steps ? '<button class="go" type="button"></button>' : '';
+      var go = e.steps ? '<div class="passos" hidden><div class="pbars"></div><span class="plab"></span></div><button class="go" type="button"></button>' : '';
       var linksHtml = '';
       if (e.links.length) {
         linksHtml = '<div class="links"><div class="lh">Vídeos</div>' +
           e.links.map(function (l) { return '<a href="' + l.u + '" target="_blank" rel="noopener">' + l.t + '</a>'; }).join('') + '</div>';
       }
       art.innerHTML =
-        '<div class="ex-head"><span class="num">' + e.num + '</span><h3>' + e.name + badge + '</h3>' +
-        '<button class="done-btn" type="button" aria-label="marcar exercício feito" aria-pressed="false">✓</button></div>' +
+        // vD.5: a linha que aparece quando o exercício está feito — toque abre o card de novo
+        '<button class="drow" type="button" aria-label="abrir o exercício de novo"><span class="dck">' + IC.ok + '</span>' +
+        (e.img ? '<img class="dimg" src="' + e.img + '" alt="" loading="lazy" width="44" height="33">' : '') +
+        '<span class="dnm"><b>' + e.num + '</b> · ' + e.name + '</span><span class="dx">' + (e.chips[0] || '') + '</span></button>' +
+        '<div class="ex-head"><span class="num">' + e.num + '</span><div class="ttl"><h3>' + e.name + '</h3>' +
+        (badge ? '<div class="bads">' + badge + '</div>' : '') + '</div>' +
+        '<button class="done-btn" type="button" aria-label="marcar exercício feito" aria-pressed="false">' + IC.ok + '</button></div>' +
         media + rows + go +
-        '<details class="how"><summary>Como fazer · vídeo</summary><div class="how-body">' +
+        '<details class="how"><summary>' + IC.vid + '<span>Como fazer · vídeo</span>' + IC.chev + '</summary><div class="how-body">' +
         '<p>' + e.desc + '</p>' + linksHtml + '</div></details>';
       sec.appendChild(art);
     });
@@ -656,30 +865,44 @@ var FORM = [
   var run = null;      // timer de passos (aquecimento / Rio)
   var rest = null;     // descanso pós-série
   function fmt(s) { return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
-  function card(id) { return document.getElementById(id); }
+  function card(id) { return app.querySelector('article[id="' + id + '"]'); }
   function goBtn(id) { return card(id).querySelector('.go'); }
 
   var restbar = document.getElementById('restbar');
   function stopRest() {
     if (rest) { clearInterval(rest.tick); rest = null; }
     restbar.classList.remove('show');
+    document.body.classList.remove('descansando');
     if (!run) wakeOff();
   }
-  function startRest(secs, label) {
+  function pintaRest() {
+    var remMs = Math.max(0, rest.end - Date.now());
+    document.getElementById('restT').textContent = fmt(Math.ceil(remMs / 1000));
+    document.getElementById('restP').style.width = Math.min(100, 100 * (1 - remMs / (rest.total * 1000))) + '%';
+  }
+  // alvo = o que vem depois do descanso («S2 · Búlgaro com halteres»)
+  function startRest(secs, alvo) {
     if (rest) { clearInterval(rest.tick); rest = null; }
-    rest = { end: Date.now() + secs * 1000 };
-    document.getElementById('restL').textContent = label;
-    document.getElementById('restT').textContent = fmt(secs);
+    rest = { end: Date.now() + secs * 1000, total: secs };
+    document.getElementById('restL').innerHTML = alvo ? 'Próximo: <b>' + esc(alvo) + '</b>' : '';
+    document.getElementById('restDe').textContent = 'de ' + fmt(secs);
     restbar.classList.add('show');
+    document.body.classList.add('descansando');
     wakeOn();
+    pintaRest();
     rest.tick = setInterval(function () {
       if (!rest) return;
-      var remMs = rest.end - Date.now();
-      if (remMs <= 0) { beep(2); stopRest(); return; }
-      document.getElementById('restT').textContent = fmt(Math.ceil(remMs / 1000));
+      if (rest.end - Date.now() <= 0) { beep(2); stopRest(); return; }
+      pintaRest();
     }, 250);
   }
-  restbar.addEventListener('click', function () { stopRest(); });
+  document.getElementById('restMais').addEventListener('click', function () {
+    if (!rest) return;
+    rest.end += 15000; rest.total += 15;
+    document.getElementById('restDe').textContent = 'de ' + fmt(rest.total);
+    pintaRest();
+  });
+  document.getElementById('restPula').addEventListener('click', function () { stopRest(); });
 
   function stopRun() {
     if (run) {
@@ -698,22 +921,32 @@ var FORM = [
     return stSteps(id).done;
   }
 
+  function gi(ic) { return '<span class="gi">' + ic + '</span>'; }
+  function gl(t) { return '<span class="gl">' + t + '</span>'; }
+  function gt(t) { return '<span class="gt">' + t + '</span>'; }
   function renderGo(id) {
     var e = byId[id];
     if (!e.steps) return;
-    var s = stSteps(id), b = goBtn(id);
+    var s = stSteps(id), b = goBtn(id), n = e.steps.length, pas = card(id).querySelector('.passos');
+    var feito = s.done || (e.sets && exDone(id));
     b.classList.remove('running', 'paused');
-    if (s.done || (e.sets && exDone(id))) { b.textContent = '✓ feito — refazer sequência'; return; }
-    var step = e.steps[Math.min(s.i, e.steps.length - 1)];
+    pas.hidden = n < 2;
+    if (!pas.hidden) {
+      var f = feito ? n : Math.min(s.i, n);
+      pas.querySelector('.pbars').innerHTML = e.steps.map(function (x, j) { return '<i class="' + (j < f ? 'f' : (j === f ? 'c' : '')) + '"></i>'; }).join('');
+      pas.querySelector('.plab').textContent = feito ? 'feito' : 'passo ' + (f + 1) + ' de ' + n;
+    }
+    if (feito) { b.innerHTML = gi(IC.ok) + gl('feito — refazer sequência'); return; }
+    var step = e.steps[Math.min(s.i, n - 1)];
     if (run && run.id === id) {
       var rem = run.remaining != null ? run.remaining : Math.max(0, Math.ceil((run.end - Date.now()) / 1000));
-      b.textContent = (run.remaining != null ? '▶ retomar · ' : '⏸ ') + fmt(rem) + ' · ' + step.t;
+      b.innerHTML = gi(run.remaining != null ? IC.play : IC.pause) + gl((run.remaining != null ? 'retomar · ' : '') + step.t) + gt(fmt(rem));
       b.classList.toggle('running', run.remaining == null);
       b.classList.toggle('paused', run.remaining != null);
       return;
     }
-    if (step.s) b.textContent = '▶ ' + step.t + ' — ' + fmt(step.s);
-    else b.textContent = '✓ marcar · ' + step.t;
+    if (step.s) b.innerHTML = gi(IC.play) + gl(step.t) + gt(fmt(step.s));
+    else b.innerHTML = gi(IC.ok) + gl('marcar · ' + step.t);
   }
 
   function renderCard(id) {
@@ -740,15 +973,20 @@ var FORM = [
         if (stSteps(e.id).done) blocoDone[e.b].done++;
       }
     });
-    document.getElementById('progTxt').textContent = d + '/' + total + ' séries';
+    document.getElementById('progTxt').textContent = d + '/' + total;
     document.getElementById('pbar').style.width = (d / total * 100) + '%';
+    document.getElementById('pbar').parentNode.classList.toggle('ok', total > 0 && d >= total);
     BLOCOS.forEach(function (b) {
       var chip = document.getElementById('chip-' + b.id);
       var base = chip.dataset.base;
       var bd = blocoDone[b.id];
-      if (!bd.total) { chip.textContent = base; return; }
-      chip.textContent = bd.done >= bd.total ? base + ' ✓' : (bd.done > 0 ? base + ' ' + bd.done + '/' + bd.total : base);
+      var cheio = bd.total > 0 && bd.done >= bd.total, bc = document.getElementById('bcnt-' + b.id);
+      chip.classList.toggle('feito', cheio);
+      chip.innerHTML = (cheio ? '<span class="ck">' + IC.ok + '</span>' : '<span class="dot"></span>') + '<span>' + base + '</span>' +
+        (!cheio && bd.total > 0 ? '<span class="n">' + bd.done + '/' + bd.total + '</span>' : '');
+      if (bc) bc.textContent = bd.total ? bd.done + '/' + bd.total : '';
     });
+    marcaAtual();
   }
 
   function advance(fromId) {
@@ -792,6 +1030,7 @@ var FORM = [
       if (ss.done || ss.i > i * 3) { ss.done = false; ss.i = Math.min(ss.i, i * 3); renderGo(exId); }
     }
     var completo = exDone(exId);
+    if (comDescanso) card(exId).classList.toggle('aberto', completo);  // vD.5: o recém-feito fica aberto pra anotar
     renderCard(exId);
     progress();
     save();
@@ -801,7 +1040,7 @@ var FORM = [
       if (completo) {
         flash(exId);
         if (par && e.rest) {
-          startRest(e.rest, 'DESCANSO · agora → ' + par.ex.num + ' ' + par.ex.name.split(' (')[0]);
+          startRest(e.rest, par.set + ' · ' + par.ex.num + ' ' + par.ex.name.split(' (')[0]);
         } else { stopRest(); advance(exId); }
       } else if (e.pairLead && par) {
         // superset: do primeiro vai DIRETO pro par, sem descanso — só desliza a tela
@@ -810,13 +1049,13 @@ var FORM = [
         }, 350);
       } else if (e.rest) {
         var alvo;
-        if (par) alvo = par.ex.num + ' ' + par.ex.name.split(' (')[0] + ' · ' + par.set;
+        if (par) alvo = par.set + ' · ' + par.ex.num + ' ' + par.ex.name.split(' (')[0];
         else {
           var nx = null;
           for (var k = i + 1; k < rows.length; k++) if (!rows[k]) { nx = e.sets[k].t; break; }
-          alvo = e.name.split(' (')[0] + (nx ? ' → ' + nx : '');
+          alvo = (nx ? nx + ' · ' : '') + e.name.split(' (')[0];
         }
-        startRest(e.rest, 'DESCANSO · ' + alvo);
+        startRest(e.rest, alvo);
       }
     }
   }
@@ -836,6 +1075,7 @@ var FORM = [
     }
     if (last) {
       s.done = true;
+      card(id).classList.toggle('aberto', !!e.sets);  // vD.5: sequência sem campos encolhe já; com campos (extensora) fica aberta
       renderCard(id);
       progress();
       save();
@@ -857,6 +1097,7 @@ var FORM = [
   }
   function onGo(id) {
     ensureAudio();
+    fechaAbertos(id);
     var e = byId[id], s = stSteps(id);
     if (s.done || (e.sets && exDone(id))) {
       s.done = false; s.i = 0;
@@ -899,6 +1140,7 @@ var FORM = [
         var i = +row.dataset.i;
         row.querySelector('.sdone').addEventListener('click', function () {
           ensureAudio();
+          fechaAbertos(id);
           setRow(id, i, !stSets(id)[i], true);
         });
         if (stSets(id)[i]) row.classList.add('ok');
@@ -906,6 +1148,8 @@ var FORM = [
     }
     card(id).querySelector('.done-btn').addEventListener('click', function () {
       ensureAudio();
+      fechaAbertos(id);
+      card(id).classList.remove('aberto');  // marcar o exercício inteiro encolhe na hora
       var done = exDone(id);
       if (run && run.id === id) stopRun();
       if (e.sets) {
@@ -921,9 +1165,17 @@ var FORM = [
       progress();
       save();
     });
-    var thumb = card(id).querySelector('.thumb');
+    var thumb = card(id).querySelector('.tbtn');
     var det = card(id).querySelector('details.how');
     if (thumb) thumb.addEventListener('click', function () { det.open = !det.open; });
+    // vD.5: a linha do feito abre o card; tocar no nome ou no número fecha de novo
+    card(id).querySelector('.drow').addEventListener('click', function () {
+      fechaAbertos(id);
+      card(id).classList.add('aberto');
+    });
+    [card(id).querySelector('.ttl'), card(id).querySelector('.num')].forEach(function (el) {
+      el.addEventListener('click', function () { if (card(id).classList.contains('aberto') && exDone(id)) recolhe(id); });
+    });
     det.querySelectorAll('.how-body a').forEach(function (a) {
       a.addEventListener('click', function () { setTimeout(function () { det.open = false; }, 250); });
     });
@@ -960,7 +1212,7 @@ var FORM = [
   // encerrar treino de hoje: arquiva (referência cinza) + zera marcações e campos + recarrega
   document.getElementById('resetBtn').addEventListener('click', function () {
     if (hoje() !== DIA_CARREGADO) { location.reload(); return; }  // o dia já virou: a virada arquiva sozinha
-    var prog = document.getElementById('progTxt').textContent;
+    var prog = document.getElementById('progTxt').textContent + ' séries';
     if (!confirm('Encerrar o treino de hoje (' + prog + ')?\n\nOs números viram a referência cinza do próximo treino e as marcações voltam a zero.')) return;
     stopRun(); stopRest();
     arquivar(state.vals, state.d);
@@ -1056,14 +1308,73 @@ var FORM = [
     if (hoje() !== DIA_CARREGADO && !runAtivo && !rest) location.reload();
   }, 30000);
 
+  // ===================== vD.5 / direção A =====================
+  // próximo exercício (1º não feito; no superset, o par quando o líder está na frente) ganha a borda do bloco, e a
+  // próxima série dele também
+  function nOk(id) { return stSets(id).filter(function (v) { return v; }).length; }
+  function marcaAtual() {
+    var e = null;
+    for (var k = 0; k < DATA.length; k++) if (!exDone(DATA[k].id)) { e = DATA[k]; break; }
+    if (e && e.sets && e.pair && e.pairLead) { var p = byId[e.pair]; if (!exDone(p.id) && nOk(e.id) > nOk(p.id)) e = p; }
+    document.querySelectorAll('.ex.atual').forEach(function (c) { c.classList.remove('atual'); });
+    document.querySelectorAll('.srow.prox').forEach(function (r) { r.classList.remove('prox'); });
+    if (!e) return;
+    card(e.id).classList.add('atual');
+    if (e.sets) {
+      var rows = stSets(e.id);
+      for (var i = 0; i < rows.length; i++) if (!rows[i]) { card(e.id).querySelector('.srow[data-i="' + i + '"]').classList.add('prox'); break; }
+    }
+  }
+  // exercício feito aberto (recém-feito, ou aberto pela linha): fecha quando mexe em outro card. O card tocado (exceto)
+  // fica parado na tela: o que fecha em cima dele não empurra a lista.
+  function fechaAbertos(exceto) {
+    var ls = Array.prototype.filter.call(document.querySelectorAll('.ex.aberto'), function (c) { return c.id !== exceto; });
+    if (!ls.length) return;
+    var anc = exceto ? card(exceto) : null, y0 = anc ? anc.getBoundingClientRect().top : 0;
+    ls.forEach(function (c) { c.classList.remove('aberto'); });
+    if (anc) window.scrollBy(0, anc.getBoundingClientRect().top - y0);
+  }
+  function recolhe(id) {
+    var c = card(id);
+    c.classList.remove('aberto');
+    var top = c.getBoundingClientRect().top;
+    if (top < topH() || top > window.innerHeight - 60) c.scrollIntoView({ block: 'center' });
+  }
+  // ao rolar, a linha do título sai da tela e ficam fixos a barra, Treino · Como foi hoje e as abas (.top com top =
+  // −linha do título). --toph = o que fica fixo: as âncoras (abas, Resumo, «próximo») param logo abaixo dele.
+  var ESC = 0;
+  function topH() { return document.querySelector('.top').offsetHeight - ESC; }
+  function marcaTopo() {
+    var t = document.querySelector('.top'), tr = t.querySelector('.top-row');
+    ESC = Math.max(0, Math.round(tr.getBoundingClientRect().bottom - t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).paddingTop) - 12)));
+    document.documentElement.style.setProperty('--esc', ESC + 'px');
+    document.documentElement.style.setProperty('--toph', topH() + 'px');
+  }
+  marcaTopo();
+  window.addEventListener('resize', marcaTopo);
+  // Treino · Como foi hoje (o questionário, Encerrar e Copiar resumo ficam na 2ª tela)
+  var telaTreino = document.getElementById('telaTreino'), telaHoje = document.getElementById('telaHoje'), voltaY = 0;
+  function mostraHoje(h) {
+    if (h === document.body.classList.contains('hjv')) return;
+    if (h) voltaY = window.scrollY;
+    document.body.classList.toggle('hjv', h);
+    telaTreino.classList.toggle('on', !h); telaTreino.setAttribute('aria-pressed', h ? 'false' : 'true');
+    telaHoje.classList.toggle('on', h); telaHoje.setAttribute('aria-pressed', h ? 'true' : 'false');
+    marcaTopo();
+    window.scrollTo(0, h ? 0 : voltaY);
+  }
+  telaTreino.addEventListener('click', function () { mostraHoje(false); });
+  telaHoje.addEventListener('click', function () { mostraHoje(true); });
+  document.getElementById('irHoje').addEventListener('click', function () { mostraHoje(true); });
+
   // scroll-spy
   var secs = BLOCOS.map(function (b) { return document.getElementById(b.id); });
   var topEl = document.querySelector('.top');
   function spy() {
-    var lim = topEl.offsetHeight + 24;
+    var lim = topH() + 24;
     var cur = null;
-    for (var i = 0; i < secs.length; i++) {
-      if (secs[i].getBoundingClientRect().top <= lim) cur = BLOCOS[i].id;
+    for (var i = 0; i < secs.length; i++) {  // seção escondida (Como foi hoje na tela Treino) não conta
+      if (secs[i].offsetParent !== null && secs[i].getBoundingClientRect().top <= lim) cur = BLOCOS[i].id;
     }
     BLOCOS.forEach(function (b) {
       var chip = document.getElementById('chip-' + b.id);
