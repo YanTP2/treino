@@ -549,8 +549,8 @@
 </details>
 
 <div class="foot foot-info">
-  <div>vD.5 — Mobilidade (ter · qua · qui · sáb · dom · ~46 min) · <a href="arquivo/vC12/completa/">arquivo vC.12</a></div>
-  <div><a href="log/">Log semanal</a> · Basquete: <a href="basquete-sexta-a/">Treino A</a> (sex) · <a href="treino-b/">Treino B</a> (ter) · <a href="treino-c/">Treino C</a> (seg) · <a href="treino-d/">Treino D</a> (dom) · GYM: <a href="gym-fb2/">FB2</a> (seg) · <a href="quarta/">Quarta</a> · <a href="gym-fb1/">FB1</a> (sex)</div>
+  <div>vD.5.1 — Mobilidade (ter · qua · qui · sáb · dom · ~46 min) · <a href="arquivo/vC12/completa/">arquivo vC.12</a></div>
+  <div><a href="log/">Log semanal</a> · Basquete: <a href="basquete-sexta-a/">Treino A</a> (sex) · <a href="treino-b/">Treino B</a> (ter) · <a href="treino-c/">Treino C</a> (seg) · <a href="treino-d/">Treino D</a> (dom) · GYM: <a href="gym-fb2/">FB2</a> · <a href="quarta/">Quarta</a> · <a href="gym-fb1/">FB1</a></div>
   <div>Fontes: Thomas 2018 · Harøy 2019 · Rancour 2009 · Muanjai 2017 · Rio 2019 · Visnes 2005 · Zhang 2018 · Mendonça 2018 · Moreside &amp; McGill 2013 · Vicenzino 2006 · Snook 1998 · Hupperets 2009 · Martin 2021 · Verhagen 2004 · Scattone Silva 2017 · Rathleff 2015 · McGill (Big 3) · Royal Berkshire NHS · Indiana Hand</div>
 </div>
 
@@ -822,7 +822,7 @@ var DATA = [
   bad:[],
   minima:true,
   chips:["2 séries", "3 descidas de 3 s + segura 30 s"],
-  eq:"band forte + poste · dor até 3/10 · sábado com extensora caída no FB1 (sexta): 5× 45 s iso",
+  eq:"band forte + poste · dor até 3/10 · sábado com extensora caída no FB1: 5× 45 s iso",
   cue:"Band <b>atrás dos joelhos</b>, tronco vertical, peso nos calcanhares — <b>dor até 3/10</b>.",
   steps:[{t:"Série 1 · 3 descidas de 3 s"},{t:"Série 1 · segura embaixo",s:30},{t:"Série 2 · 3 descidas de 3 s"},{t:"Série 2 · segura embaixo",s:30}],
   stepsRio:[{t:"Iso 1/5",s:45},{t:"Iso 2/5",s:45},{t:"Iso 3/5",s:45},{t:"Iso 4/5",s:45},{t:"Iso 5/5",s:45}],
@@ -1049,6 +1049,8 @@ var DATA = [
     return true;
   }
   function esc(v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // vD.5.1 (R1-09): «10.5» → «10,5» na hora de mostrar/copiar (só número puro)
+  function vir(v) { var s = String(v).trim(); return /^-?\d+\.\d+$/.test(s) ? s.replace('.', ',') : String(v); }
   function fmtRef(d) {
     var p = String(d || '').split('-');
     if (p.length !== 3) return String(d || '');
@@ -1070,7 +1072,7 @@ var DATA = [
   // regra do Rio (vD.1): pergunta no card que tem stepsRio; só aparece no sábado (vD.4; ligada mais abaixo)
   function rioHtml(e) {
     if (!e.stepsRio) return '';
-    return '<div class="rio-row" hidden><strong>Extensora caiu no FB1 ontem?</strong><span class="seg">' +
+    return '<div class="rio-row" hidden><strong>Extensora caiu no último FB1?</strong><span class="seg">' +
       '<button type="button" data-v="nao">não</button><button type="button" data-v="sim">sim — 5× 45 s iso</button></span></div>';
   }
   // exercícios do dia por bloco (o card com `dias` sai da conta fora dos dias dele)
@@ -1315,8 +1317,9 @@ var DATA = [
     c.classList.toggle('fmin', diaOk(e) && !ativo(e));  // fora da mínima: some da lista na versão mínima (CSS)
     if (!ativo(e)) { ck.textContent = '–'; dx.textContent = !diaOk(e) ? e.diasTxt : 'fora da mínima'; return; }
     ck.innerHTML = IC.ok;
-    var v = (e.log || []).map(function (l) { var h = histHoje(l.k); return h ? l.t + ' ' + h.v + (l.u === '°' ? '°' : '') : ''; }).filter(function (x) { return x !== ''; });
-    dx.textContent = v.length ? v.join(' · ') + (e.log[0].u && e.log[0].u !== '°' ? ' ' + e.log[0].u : '') : (e.chips[0] || '');
+    var v = (e.log || []).map(function (l) { var h = histHoje(l.k); return h ? l.t + ' ' + vir(h.v) + (l.u === '°' ? '°' : '') : ''; }).filter(function (x) { return x !== ''; });
+    var c0 = e.chips[0] || '', c1 = e.chips[1] || '', dose = /^cada \S+$/.test(c1) && (c0 + ' · ' + c1).length <= 16 ? c0 + ' · ' + c1 : c0;
+    dx.textContent = v.length ? v.join(' · ') + (e.log[0].u && e.log[0].u !== '°' ? ' ' + e.log[0].u : '') : dose;
   }
   // card feito / fora de hoje aberto pra ver (toque na linha), ou recém-feito com ANOTA: fecha quando mexe em outro card.
   // O card tocado (exceto) fica parado na tela: o que fecha em cima dele não empurra a lista.
@@ -1328,10 +1331,14 @@ var DATA = [
     if (anc) window.scrollBy(0, anc.getBoundingClientRect().top - y0);
   }
   // o próximo exercício da sequência (dentro da aba aberta) ganha a borda da cor do grupo
+  // vD.5.1 (R1-05): o próximo = o card que você tocou por último (botão de passo, ✓, voltar passo), se ainda falta; feito,
+  // o seguinte a ele que falta (volta pro começo da aba só no destaque — a tela não sobe). Ao abrir (nada tocado ainda) ou
+  // com o tocado fora da aba: a partir do mais adiantado que tem algo marcado. Sem nada mexido, o 1º da aba.
+  var ultToque = null;
   function marcaAtual() {
-    // o próximo = o card seguinte ao mexido por último (pular um card não trava o destaque); sem nada mexido, o 1º da aba
-    var vis = DATA.filter(function (e) { return ativo(e) && (!state.filtro || e.b === state.filtro); }), ult = -1, prox = null;
-    vis.forEach(function (e, k) { var s = st('ex' + e.n); if (s.done || s.i > 0) ult = k; });
+    var vis = DATA.filter(function (e) { return ativo(e) && (!state.filtro || e.b === state.filtro); }), ult = -1, prox = null, k0 = -1;
+    vis.forEach(function (e, k) { var s = st('ex' + e.n); if (s.done || s.i > 0) ult = k; if ('ex' + e.n === ultToque) k0 = k; });
+    if (k0 >= 0) ult = k0;
     if (ult >= 0 && !st('ex' + vis[ult].n).done) prox = vis[ult];
     else for (var j = 1; j <= vis.length; j++) { var x = vis[(ult + j) % vis.length]; if (!st('ex' + x.n).done) { prox = x; break; } }
     document.querySelectorAll('.ex.atual').forEach(function (c) { c.classList.remove('atual'); });
@@ -1406,7 +1413,7 @@ var DATA = [
     save();
   }
 
-  // próximo não-feito a partir do card atual (com volta ao início); pula os inativos do dia
+  // próximo não-feito DEPOIS do card atual (vD.5.1: sem volta ao início — acabou a aba, a tela fica); pula os inativos do dia
   function advance(fromId) {
     var start = 0;
     if (fromId) {
@@ -1415,8 +1422,8 @@ var DATA = [
       }
     }
     var next = null;
-    for (var k = 0; k < DATA.length; k++) {
-      var e = DATA[(start + k) % DATA.length];
+    for (var k = start; k < DATA.length; k++) {
+      var e = DATA[k];
       var id = 'ex' + e.n;
       if (ativo(e) && !st(id).done && (!state.filtro || e.b === state.filtro)) { next = id; break; }  // só dentro da aba aberta
     }
@@ -1453,6 +1460,7 @@ var DATA = [
   function onGo(id) {
     ensureAudio();
     fechaAbertos(id);
+    ultToque = id;
     var e = ex(id), s = st(id);
     if (!ativo(e)) return;
     if (s.done) { if (confirm('Já feito hoje. Refazer do zero?')) setDone(id, false); return; }  // vD.3.1: não desmarca sem querer
@@ -1487,6 +1495,7 @@ var DATA = [
       ensureAudio();
       if (run && run.id === id) stopRun();
       fechaAbertos(id);
+      ultToque = id;
       setDone(id, !st(id).done);
     });
     var thumb = card(id).querySelector('.tbtn');
@@ -1510,6 +1519,7 @@ var DATA = [
       if (card(id).classList.contains('aberto') && (s.done || !ativo(e))) { recolhe(id); return; }
       if (!ativo(e) || s.done || s.i <= 0) return;
       if (run && run.id === id) stopRun();
+      ultToque = id;
       s.i--;
       tick();
       renderGo(id);
@@ -1534,7 +1544,7 @@ var DATA = [
   }
   function histHtml(fields) {
     return fields.map(function (l) {
-      var items = histOf(l.k).slice(-8).reverse().map(function (x) { return fmtRef(x.d) + ' <b>' + esc(x.v) + (l.u ? ' ' + l.u : '') + '</b>'; });
+      var items = histOf(l.k).slice(-8).reverse().map(function (x) { return fmtRef(x.d) + ' <b>' + esc(vir(x.v)) + (l.u ? ' ' + l.u : '') + '</b>'; });
       return '<div><span class="hk">' + l.t + ':</span> ' + (items.length ? items.join(' · ') : 'sem histórico ainda') + '</div>';
     }).join('');
   }
@@ -1559,7 +1569,7 @@ var DATA = [
       } else {
         var inp = root.querySelector('[data-log="' + l.k + '"]');
         inp.value = hj ? hj.v : '';
-        inp.placeholder = ult ? ult.v : (l.u || '–');
+        inp.placeholder = ult ? vir(ult.v) : (l.u || '–');
         inp.addEventListener('focus', mostra);
         inp.addEventListener('blur', function () { if (histEl && !sempre) setTimeout(function () { histEl.classList.remove('show'); }, 400); });
         inp.addEventListener('input', function () { logSet(l.k, inp.value); if (histEl) histEl.innerHTML = histHtml(fields); });
@@ -1776,12 +1786,12 @@ var DATA = [
       var u = m[2] === '°' ? '°' : ' ' + m[2];
       var lados = [['E', daSemana(m[0] + '_e')], ['D', daSemana(m[0] + '_d')]].filter(function (l) { return l[1].length; }).map(function (l) {
         var v = l[1];
-        return l[0] + ' ' + v[0].v + (v.length > 1 ? ' → ' + v[v.length - 1].v : '') + u;
+        return l[0] + ' ' + vir(v[0].v) + (v.length > 1 ? ' → ' + vir(v[v.length - 1].v) : '') + u;
       });
       if (lados.length) med.push(m[1] + ': ' + lados.join(' · '));
     });
     var jo = daSemana('joelho');
-    if (jo.length) med.push('Joelho (portão): ' + jo.map(function (x) { return NOMES[dataDe(x.d).getDay()] + ' ' + x.v; }).join(' · '));
+    if (jo.length) med.push('Joelho (portão): ' + jo.map(function (x) { return NOMES[dataDe(x.d).getDay()] + ' ' + vir(x.v); }).join(' · '));
     return { dias: dias, linhas: linhas, med: med };
   }
   var hv = document.getElementById('histView'), histBtn = document.getElementById('histBtn'), hvSeg = null, voltaY = 0;
@@ -1828,7 +1838,7 @@ var DATA = [
     document.getElementById('hvNext').disabled = hvSeg >= atual;
     var ant0 = somaDias(hvSeg, -7), ant1 = somaDias(hvSeg, -1);
     function ultDe(k, a, b) { var v = (state.hist[k] || []).filter(function (x) { return x.d >= a && x.d <= b; }); return v.length ? v[v.length - 1].v : null; }
-    function lados(k, a, b) { return ['e', 'd'].map(function (l) { var v = ultDe(k + '_' + l, a, b); return v == null ? '' : l.toUpperCase() + ' ' + v; }).filter(function (x) { return x !== ''; }); }
+    function lados(k, a, b) { return ['e', 'd'].map(function (l) { var v = ultDe(k + '_' + l, a, b); return v == null ? '' : l.toUpperCase() + ' ' + vir(v); }).filter(function (x) { return x !== ''; }); }
     var cards = MEDIDAS.map(function (m) {
       var u = m[2] === '°' ? '°' : ' ' + m[2], cur = lados(m[0], hvSeg, fim), ant = lados(m[0], ant0, ant1);
       return '<div class="hv-mc' + (cur.length ? '' : ' vazio') + '"><span class="hv-ml">' + m[1] + '</span>' +
@@ -1837,7 +1847,7 @@ var DATA = [
     });
     var jo = (state.hist.joelho || []).filter(function (x) { return x.d >= hvSeg && x.d <= fim; });
     if (jo.length) cards.push('<div class="hv-mc"><span class="hv-ml">Joelho (portão)</span><span class="hv-mv">' +
-      esc(jo.map(function (x) { return NOMES[dataDe(x.d).getDay()] + ' ' + x.v; }).join(' · ')) + '</span><span class="hv-ms">0–10, de manhã</span></div>');
+      esc(jo.map(function (x) { return NOMES[dataDe(x.d).getDay()] + ' ' + vir(x.v); }).join(' · ')) + '</span><span class="hv-ms">0–10, de manhã</span></div>');
     var LET = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
     document.getElementById('hvBody').innerHTML =
       '<div class="hv-sem">' + s.dias.map(function (iso, i) {

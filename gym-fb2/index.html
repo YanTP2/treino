@@ -251,7 +251,7 @@
   .chip .ck { display:flex; color:#4ade80; }
   .chip .ck svg { width:15px; height:15px; }
   .chip.feito { color:#8e8e96; }
-  .chip.on { background:var(--bc); border-color:var(--bc); color:#101014; }
+  .chip.on { background:#f59e0b; border-color:#f59e0b; color:#101014; }  /* R1-16: aba ativa sempre âmbar, como na prancheta */
   .chip.on .dot { display:none; }
   .chip.on .ck { color:#101014; }
   #chip-hj { display:none; }
@@ -319,7 +319,7 @@
   .srow input::placeholder, .nota-row input::placeholder, .frm input::placeholder, .frm textarea::placeholder { color:#74747d; }
   .srow input.kg { width:72px; }
   .srow input.rp { max-width:62px; }
-  .srow input.tx { height:44px; font:600 15px -apple-system,BlinkMacSystemFont,sans-serif; }
+  .srow input.tx { height:44px; font:600 17px -apple-system,BlinkMacSystemFont,sans-serif; }  /* R1-18: < 16 px = zoom no iPhone */
   .sdone { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; }
   .srow.ok .sdone { background:#4ade80; border-color:#4ade80; color:#101014; }
   .srow.ok .slab { color:#8e8e96; }
@@ -406,6 +406,7 @@
   .foot .reset { min-height:52px; border-radius:14px; font-size:16px; background:#f59e0b; border:0; color:#101014; }
   .foot .copiar { min-height:48px; border-radius:14px; font-size:15px; }
   .foot-info { margin-top:18px; }
+  .resumo-box { font-size:16px; }  /* R1-18: caixa de reserva do Copiar resumo também sem zoom */
 </style>
 </head>
 <body>
@@ -444,7 +445,7 @@
   <p><strong>Por que essa ordem:</strong> panturrilha primeiro (ponto fraco fresco, mesmo esquema do FB1) · woodchop antes do lower (core ativado = melhor bracing no agacho) · agacho lento → RDL rápido → step-up misto → hip thrust (o tendão recebe a dose lenta fresco, o quadril recebe velocidade depois) · Nordic fecha o inferior (excêntrico pesado com o posterior já aquecido pelo RDL, sem nada depois competindo) · upper moderado no fim (frequência de manutenção, não precisa de frescor).</p>
   <p><strong>Cortados no v3 (não voltar por conta):</strong> single leg shoulder press (equilíbrio disfarçado de press — o landmine na quarta faz o trabalho de verdade) · bíceps martelo (rosca inclinada + African curl cobrem o braço) · flexora máquina (Nordic no lugar) · extensão lombar (RDL e hip thrust já cobrem) · abdominal máquina (um core por FB) · cardio 15 min (sprint da praça já foi o estímulo).</p>
   <p><strong>Registro:</strong> preenche kg × reps e toca no ✓ da série — o descanso conta sozinho na barra do rodapé (+15 s estica, Pular encerra; embaixo, o próximo). Os números de hoje ficam salvos a cada toque. Ao virar o dia, ou quando você toca em <strong>Encerrar treino de hoje</strong> (na tela «Como foi hoje», no seletor do topo), eles viram a referência cinza da próxima sessão (a data dela aparece sob o título) e as marcações voltam a zero. Campo em branco mantém a referência anterior. <strong>Copiar resumo</strong> gera o texto da sessão pra colar no Notes.</p>
-  <p><strong>Errou um toque?</strong> Toca no ✓ da série pra desmarcar; nos cards de sequência (aquecimento), o número do card volta um passo. Exercício feito encolhe numa linha: toca nela pra abrir de novo e no nome pra fechar. O recém-feito fica aberto até você mexer no próximo, pra dar tempo de anotar kg × reps.</p>
+  <p><strong>Errou um toque?</strong> Toca no ✓ da série pra desmarcar; nos cards de sequência (aquecimento), o número do card volta um passo. Exercício feito encolhe numa linha na hora (pelo ✓ da última série ou pelo ✓ do canto): toca nela pra abrir de novo e anotar kg × reps, e no nome pra fechar.</p>
 </details>
 
 <details class="notas">
@@ -756,8 +757,10 @@ var FORM = [
   function esc(v) {
     return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  // R1-09: «12.5» → «12,5» na hora de mostrar/copiar (só número puro; texto livre fica como foi digitado)
+  function vir(v) { var s = String(v).trim(); return /^-?\d+\.\d+$/.test(s) ? s.replace('.', ',') : String(v); }
   function antVal(fid, fallback) {
-    return (ant.vals && ant.vals[fid] != null && ant.vals[fid] !== '') ? String(ant.vals[fid]) : fallback;
+    return (ant.vals && ant.vals[fid] != null && ant.vals[fid] !== '') ? vir(ant.vals[fid]) : fallback;
   }
   function inputHtml(fid, cls, fallback, mode) {
     var tipo = cls === 'tx' ? 'text' : 'number';
@@ -884,10 +887,13 @@ var FORM = [
     document.getElementById('restP').style.width = Math.min(100, 100 * (1 - remMs / (rest.total * 1000))) + '%';
   }
   // alvo = o que vem depois do descanso («S2 · Búlgaro com halteres»)
-  function startRest(secs, alvo) {
+  function rotuloRest(alvo) { document.getElementById('restL').innerHTML = alvo ? 'Próximo: <b>' + esc(alvo) + '</b>' : ''; }
+  // de = 'exercício:série' que abriu o descanso — desmarcar essa série para o descanso (R1-06)
+  // alvo (no objeto) = id do exercício que o «Próximo» anuncia — fechar esse pelo ✓ do canto troca o rótulo (RT-01)
+  function startRest(secs, alvo, de) {
     if (rest) { clearInterval(rest.tick); rest = null; }
-    rest = { end: Date.now() + secs * 1000, total: secs };
-    document.getElementById('restL').innerHTML = alvo ? 'Próximo: <b>' + esc(alvo) + '</b>' : '';
+    rest = { end: Date.now() + secs * 1000, total: secs, de: de || null, alvo: null };
+    rotuloRest(alvo);
     document.getElementById('restDe').textContent = 'de ' + fmt(secs);
     restbar.classList.add('show');
     document.body.classList.add('descansando');
@@ -967,14 +973,10 @@ var FORM = [
     var blocoDone = {};
     BLOCOS.forEach(function (b) { blocoDone[b.id] = { done: 0, total: 0 }; });
     DATA.forEach(function (e) {
-      if (e.sets) {
-        var rows = stSets(e.id);
-        blocoDone[e.b].total += rows.length;
-        rows.forEach(function (v) { if (v) { d++; blocoDone[e.b].done++; } });
-      } else {
-        blocoDone[e.b].total += 1;
-        if (stSteps(e.id).done) blocoDone[e.b].done++;
-      }
+      // R1-08: abas e cabeça do bloco contam EXERCÍCIOS feitos/total (como na prancheta); as séries ficam no canto do topo
+      blocoDone[e.b].total++;
+      if (exDone(e.id)) blocoDone[e.b].done++;
+      if (e.sets) stSets(e.id).forEach(function (v) { if (v) d++; });
     });
     document.getElementById('progTxt').textContent = d + '/' + total;
     document.getElementById('pbar').style.width = (d / total * 100) + '%';
@@ -992,33 +994,18 @@ var FORM = [
     marcaAtual();
   }
 
-  function advance(fromId) {
-    var start = 0;
-    if (fromId) {
-      for (var j = 0; j < DATA.length; j++) if (DATA[j].id === fromId) { start = j + 1; break; }
-    }
-    var next = null;
-    for (var k = 0; k < DATA.length; k++) {
-      var e = DATA[(start + k) % DATA.length];
-      if (!exDone(e.id)) { next = e.id; break; }
-    }
-    if (next) setTimeout(function () {
-      card(next).scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 700);
-  }
-
   function flash(id) {
     var el = card(id);
     el.classList.add('flash');
     setTimeout(function () { el.classList.remove('flash'); }, 1000);
   }
 
-  // primeira série pendente do PAR de superset (se houver par)
-  function pendPar(e) {
-    if (!e.pair) return null;
-    var p = byId[e.pair], rows = stSets(e.pair);
-    for (var k = 0; k < rows.length; k++) if (!rows[k]) return { ex: p, set: p.sets[k].t };
-    return null;
+  // «S2 · Búlgaro com halteres» (o mesmo exercício) / «S1 · 4 RDL» (outro): a série é a 1ª que falta, a mesma da barra
+  // da série da vez (R1-11 — antes procurava depois da marcada e discordava da barra quando marcava fora de ordem)
+  function rotulo(x, mesmo) {
+    var s = '';
+    if (x.sets) { var rs = stSets(x.id); for (var k = 0; k < rs.length; k++) if (!rs[k]) { s = x.sets[k].t + ' · '; break; } }
+    return s + (mesmo ? '' : x.num + ' ') + x.name.split(' (')[0];
   }
 
   // série marcada: pinta a linha, salva, dispara o descanso (respeitando supersets)
@@ -1028,34 +1015,35 @@ var FORM = [
     var el = card(exId).querySelector('.srow[data-i="' + i + '"]');
     el.classList.toggle('ok', val);
     var completo = exDone(exId);
-    if (comDescanso) card(exId).classList.toggle('aberto', completo);  // vD.5: o recém-feito fica aberto pra anotar
+    if (comDescanso) {
+      ultToque = exId;
+      if (completo) card(exId).classList.remove('aberto');  // R1-01: ✓ da última série recolhe na hora, igual ao ✓ do topo
+    }
     renderCard(exId);
     progress();
     save();
-    if (val && comDescanso) {
-      tick();
-      var par = pendPar(e);
-      if (completo) {
-        flash(exId);
-        if (par && e.rest) {
-          startRest(e.rest, par.set + ' · ' + par.ex.num + ' ' + par.ex.name.split(' (')[0]);
-        } else { stopRest(); advance(exId); }
-      } else if (e.pairLead && par) {
-        // superset: do primeiro vai DIRETO pro par, sem descanso — só desliza a tela
-        setTimeout(function () {
-          card(par.ex.id).scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 350);
-      } else if (e.rest) {
-        var alvo;
-        if (par) alvo = par.set + ' · ' + par.ex.num + ' ' + par.ex.name.split(' (')[0];
-        else {
-          var nx = null;
-          for (var k = i + 1; k < rows.length; k++) if (!rows[k]) { nx = e.sets[k].t; break; }
-          alvo = (nx ? nx + ' · ' : '') + e.name.split(' (')[0];
-        }
-        startRest(e.rest, alvo);
-      }
+    if (!comDescanso) return;
+    if (!val) {  // R1-06: desmarcou a série que abriu o descanso → o descanso some
+      if (rest && rest.de === exId + ':' + i) stopRest();
+      return;
     }
+    tick();
+    if (completo) flash(exId);
+    var par = e.pair && !exDone(e.pair) ? byId[e.pair] : null;
+    if (e.pairLead && par) {
+      // superset: série do 1º nunca descansa — vai direto pro 2º
+      stopRest();
+      vaiPara(par.id);
+      return;
+    }
+    // R1-02: descanso depois de TODA série, inclusive a última de cada exercício. Depois dele vem: no superset, o 1º (a tela
+    // volta pra ele); senão a próxima série deste exercício; terminado, o próximo da ficha
+    var alvo = par || (completo ? depois(exId) : e);
+    if (alvo && e.rest) { startRest(e.rest, rotulo(alvo, alvo === e), exId + ':' + i); rest.alvo = alvo.id; }
+    else stopRest();
+    if (alvo === e) vaiPara(exId, true);
+    else if (par) vaiPara(par.id);
+    else { var px = proxEx(exId); vaiPara(px ? px.id : null); }  // acabou a ficha daqui pra baixo: «Como foi hoje» (R1-04)
   }
 
   // passos (aquecimento / Rio)
@@ -1067,13 +1055,19 @@ var FORM = [
     flash(id);
     if (last) {
       s.done = true;
-      card(id).classList.toggle('aberto', !!e.sets);  // vD.5: sequência sem campos encolhe já; com campos (extensora) fica aberta
+      card(id).classList.remove('aberto');  // R1-01: terminou a sequência, recolhe (a extensora também; a linha reabre pra anotar)
       renderCard(id);
       progress();
       save();
       renderGo(id);
-      advance(id);
-    } else { renderGo(id); save(); }
+      var px = proxEx(id);
+      vaiPara(px ? px.id : null);  // o próximo da ficha; acabou: «Como foi hoje» — nunca volta pro aquecimento (R1-04)
+    } else {
+      renderGo(id); save();
+      // R1-15: o descanso entre as rodadas do Rio começa sozinho; a perna seguinte espera o toque
+      var nx = e.steps[s.i];
+      if (isTimer && nx.s && /^Descanso/.test(nx.t)) startTimer(id, nx.s);
+    }
   }
   function startTimer(id, secs) {
     stopRun();
@@ -1090,6 +1084,7 @@ var FORM = [
   function onGo(id) {
     ensureAudio();
     fechaAbertos(id);
+    ultToque = id;
     var e = byId[id], s = stSteps(id);
     if (s.done || (e.sets && exDone(id))) {
       s.done = false; s.i = 0;
@@ -1132,7 +1127,12 @@ var FORM = [
         row.querySelector('.sdone').addEventListener('click', function () {
           ensureAudio();
           fechaAbertos(id);
+          // R1-14: o que muda em volta (a frase do cinza que aparece no card da vez, o card que sai de «atual») não mexe a
+          // série sob o dedo; o card que recolhe (R1-01) deixa a linha do feito onde estava a série tocada
+          var c = card(id), y0 = row.getBoundingClientRect().top;
           setRow(id, i, !stSets(id)[i], true);
+          var ref = c.classList.contains('is-done') && !c.classList.contains('aberto') ? c : row;
+          window.scrollBy(0, ref.getBoundingClientRect().top - y0);
         });
         if (stSets(id)[i]) row.classList.add('ok');
       });
@@ -1140,13 +1140,24 @@ var FORM = [
     card(id).querySelector('.done-btn').addEventListener('click', function () {
       ensureAudio();
       fechaAbertos(id);
+      ultToque = id;
       card(id).classList.remove('aberto');  // marcar o exercício inteiro encolhe na hora
       var done = exDone(id);
       if (run && run.id === id) stopRun();
       if (e.sets) {
         stSets(id).forEach(function (_, i) { setRow(id, i, !done, false); });
         if (e.steps) { var s = stSteps(id); s.done = !done; s.i = done ? 0 : e.steps.length; renderGo(id); }
-        if (!done) stopRest();
+        // o descanso que veio deste exercício: marcou tudo → segue contando e aponta pro que vem depois (R1-02); desmarcou → some
+        if (rest && rest.de && rest.de.split(':')[0] === id) {
+          var dp = done ? null : depois(id);
+          if (dp) { rotuloRest(rotulo(dp, false)); rest.alvo = dp.id; } else stopRest();
+        } else if (rest && !done && rest.alvo === id) {
+          // RT-01: fechou pelo ✓ do canto o exercício que o descanso anunciava → o «Próximo» passa pro seguinte pendente
+          // (ou some, se não sobrou nada); o tempo do descanso segue igual
+          var nx = depois(id);
+          rest.alvo = nx ? nx.id : null;
+          rotuloRest(nx ? rotulo(nx, false) : '');
+        }
       } else {
         var s2 = stSteps(id);
         s2.done = !done; if (done) s2.i = 0;
@@ -1198,7 +1209,7 @@ var FORM = [
     return exDone(e.id) || (e.sets && stSets(e.id).some(function (v) { return v; })) || (e.steps && stSteps(e.id).i > 0);
   });
   var allDone = DATA.every(function (e) { return exDone(e.id); });
-  if (started && !allDone) advance();
+  // (R1-12: abrir no meio do treino leva pro exercício da vez — no fim do código, depois de medir o topo fixo)
 
   // encerrar treino de hoje: arquiva (referência cinza) + zera marcações e campos + recarrega
   document.getElementById('resetBtn').addEventListener('click', function () {
@@ -1220,7 +1231,7 @@ var FORM = [
     var vals = usaHoje ? state.vals : ant.ult;  // referência antiga (sem ult) não vira resumo: seria mistura de sessões
     var d = usaHoje ? state.d : ant.d;
     if (!d || !vals) return null;
-    var v = function (k) { return temValor(vals[k]) ? String(vals[k]).trim() : null; };
+    var v = function (k) { return temValor(vals[k]) ? vir(String(vals[k]).trim()) : null; };
     var p = String(d).split('-');
     var titulo = document.querySelector('h1').textContent.trim();
     var linhas = [titulo + ' · ' + fmtRef(d) + (p.length === 3 ? '/' + p[0] : '')];
@@ -1304,12 +1315,20 @@ var FORM = [
   // próxima série dele também
   function nOk(id) { return stSets(id).filter(function (v) { return v; }).length; }
   function mexeu(e) { return exDone(e.id) || (e.sets && nOk(e.id) > 0) || (e.steps && stSteps(e.id).i > 0); }
+  // Rodada 1 (R1-05): «atual» = o último card que você tocou (✓ de série, ✓ do topo, botão de passo) se ainda falta; feito,
+  // o que vem depois dele (o par do superset, senão o próximo da ficha — nunca volta pro aquecimento, R1-04). Ao abrir o
+  // app (nada tocado ainda): a mesma regra a partir do mais adiantado que tem algo marcado. Nada marcado: o 1º.
+  var ultToque = null, atualId;
+  function idxEx(id) { for (var k = 0; k < DATA.length; k++) if (DATA[k].id === id) return k; return -1; }
+  function proxEx(id) { for (var k = idxEx(id) + 1; k < DATA.length; k++) if (!exDone(DATA[k].id)) return DATA[k]; return null; }
+  // exercício com séries que ficou pra trás: só pro «Próximo:» e o destaque — a tela não sobe pra ele
+  function pendAntes(id) { for (var k = 0, n = idxEx(id); k < n; k++) if (DATA[k].sets && !exDone(DATA[k].id)) return DATA[k]; return null; }
+  function depois(id) { var x = byId[id]; return (x.pair && !exDone(x.pair)) ? byId[x.pair] : (proxEx(id) || pendAntes(id)); }
   function marcaAtual() {
-    // atual = o exercício depois do último que você mexeu (pular o aquecimento não trava o destaque); sem nada mexido, o 1º
-    var ult = -1, e = null;
-    for (var k = 0; k < DATA.length; k++) if (mexeu(DATA[k])) ult = k;
-    if (ult >= 0 && !exDone(DATA[ult].id)) e = DATA[ult];
-    else for (var j = 1; j <= DATA.length; j++) { var x = DATA[(ult + j) % DATA.length]; if (!exDone(x.id)) { e = x; break; } }
+    var u = ultToque ? byId[ultToque] : null, e = null;
+    if (!u) DATA.forEach(function (x) { if (mexeu(x)) u = x; });
+    if (!u) { for (var j = 0; j < DATA.length; j++) if (!exDone(DATA[j].id)) { e = DATA[j]; break; } }
+    else e = exDone(u.id) ? depois(u.id) : u;
     // superset alternado: depois do 1a vem o 1b, depois do 1b volta o 1a
     if (e && e.sets && e.pair) {
       var p = byId[e.pair];
@@ -1324,8 +1343,9 @@ var FORM = [
       var rows = stSets(x.id);
       for (var i = 0; i < rows.length; i++) if (!rows[i]) { card(x.id).querySelector('.srow[data-i="' + i + '"]').classList.add('prox'); break; }
     });
+    atualId = e ? e.id : null;
   }
-  // exercício feito aberto (recém-feito, ou aberto pela linha): fecha quando mexe em outro card. O card tocado (exceto)
+  // exercício feito aberto pela linha (pra anotar depois): fecha quando mexe em outro card. O card tocado (exceto)
   // fica parado na tela: o que fecha em cima dele não empurra a lista.
   function fechaAbertos(exceto) {
     var ls = Array.prototype.filter.call(document.querySelectorAll('.ex.aberto'), function (c) { return c.id !== exceto; });
@@ -1366,6 +1386,35 @@ var FORM = [
   telaTreino.addEventListener('click', function () { mostraHoje(false); });
   telaHoje.addEventListener('click', function () { mostraHoje(true); });
   document.getElementById('irHoje').addEventListener('click', function () { mostraHoje(true); });
+  // leva a tela (depois de ver o ✓) pro próximo passo, na faixa livre entre o topo fixo e o descanso do rodapé: card no
+  // alto da faixa — com a cabeça do bloco ou a linha do recém-feito logo acima — e a série da vez dele inteira na faixa.
+  // linha = só garantir a série da vez do mesmo card. id null = o botão «Como foi hoje».
+  var vaiT = null;
+  function vaiPara(id, linha) {
+    clearTimeout(vaiT);
+    vaiT = setTimeout(function () { mostra(id, linha, true); }, 350);
+  }
+  function mostra(id, linha, suave) {
+    var c = id ? card(id) : document.getElementById('irHoje');
+    if (!c || c.offsetParent === null) return;  // escondido (tela «Como foi hoje»)
+    var cima = topH() + 8, baixo = window.innerHeight - (restbar.classList.contains('show') ? restbar.offsetHeight : 0) - 8;
+    var row = id ? c.querySelector('.srow.prox') : null, y = 0;
+    if (linha || !id) {
+      var el = linha ? row : c;
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      y = r.bottom > baixo ? r.bottom - baixo : (r.top < cima ? r.top - cima : 0);
+    } else {
+      y = c.getBoundingClientRect().top - cima;
+      var p = c.previousElementSibling;
+      if (p && (p.classList.contains('bh') || p.matches('.ex.is-done:not(.aberto)'))) y -= p.offsetHeight + 10;
+      if (row) { var rb = row.getBoundingClientRect().bottom; if (rb - y > baixo) y = rb - baixo; }
+    }
+    if (Math.abs(y) > 2) window.scrollBy({ top: y, behavior: suave ? 'smooth' : 'auto' });
+  }
+  // R1-12: abrir no meio do treino leva pro exercício da vez (antes subia pro aquecimento); recarregar (Encerrar) abre no topo
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (started && !allDone) { marcaAtual(); if (atualId) mostra(atualId, false, false); }
 
   // scroll-spy
   var secs = BLOCOS.map(function (b) { return document.getElementById(b.id); });
