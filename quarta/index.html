@@ -47,29 +47,6 @@
 
   .sub { font-size:12.5px; color:#8f978c; margin:12px 0 0; text-align:center; }
 
-  /* ---------- seletor de rota ---------- */
-  .chooser {
-    position:fixed; inset:0; z-index:40; background:#0f110f; display:none;
-    flex-direction:column; justify-content:center; padding:24px 20px calc(24px + env(safe-area-inset-bottom));
-    max-width:480px; margin:0 auto;
-  }
-  .chooser.show { display:flex; }
-  .chooser h2 { font-size:24px; font-weight:800; color:#a3e635; text-align:center; margin-bottom:6px; }
-  .chooser .csub { font-size:13.5px; color:#8f978c; text-align:center; margin-bottom:20px; }
-  .chooser .regra {
-    background:#191d19; border:1px solid #2f362f; border-left:3px solid #ef4444; border-radius:0 10px 10px 0;
-    padding:12px 14px; font-size:13.5px; color:#b9c0b4; line-height:1.55; margin-bottom:20px;
-  }
-  .chooser .regra strong { color:#e9ece7; }
-  .rota-btn {
-    display:block; width:100%; text-align:left; background:#191d19; border:1.5px solid #2f362f;
-    border-radius:14px; padding:18px 16px; margin-bottom:12px; cursor:pointer; color:#e9ece7;
-  }
-  .rota-btn .rt1 { font-size:18px; font-weight:800; }
-  .rota-btn .rt2 { font-size:13px; color:#8f978c; margin-top:3px; line-height:1.4; }
-  .rota-btn.casa { border-color:#a3e635; } .rota-btn.casa .rt1 { color:#a3e635; }
-  .rota-btn.gym { border-color:#22d3ee; } .rota-btn.gym .rt1 { color:#22d3ee; }
-
   details.notas {
     background:#191d19; border:1px solid #2f362f; border-radius:10px;
     padding:0 14px; margin:12px 0 4px;
@@ -246,55 +223,314 @@
   .sub.ref { margin-top:6px; color:#8f978c; }
   .fora { background:#3a2a10; color:#fbbf24; font-size:12.5px; line-height:1.4; text-align:center; padding:8px 12px; border-radius:8px; margin:10px 0 0; }
   .antes { color:#8f978c; font-size:12px; font-weight:600; white-space:nowrap; }
+
+  /* ===== direção A (12/12/2026): por cima do CSS acima — cores da Quarta: fundo #0f110f · cartão #191d19 · campo #222722 ·
+     linha #2f362f · texto #e9ece7 · apagado #8f978c · lima #a3e635 · verde de feito #34d399 (o das pranchetas: o #4ade80
+     do FB some perto do lima) ===== */
+  :root { --toph:190px; --rnd:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+  [hidden] { display:none !important; }
+  section.bloco, .bh, .ex { scroll-margin-top:calc(var(--toph) + 10px); }
+  /* topo: nome + linha do app | ⇄ rota | séries; barra; Treino · Como foi hoje; abas — ao rolar a linha do título sai */
+  .top { padding:calc(12px + env(safe-area-inset-top)) 16px 10px; margin:0 -14px; border-bottom:1px solid #2f362f; top:calc(-1 * var(--esc, 0px)); }
+  /* R2-08: gap 8 e «⇄» com 10 px dos lados — com 10/12 o subtítulo cortava na Casa a partir de 20/45; assim cabe em todas
+     as contagens das duas rotas (sobram 5 px em 390) */
+  .top-row { align-items:center; gap:8px; min-height:40px; }
+  .tt { flex:1; min-width:0; }
+  .top h1 { flex:none; font-size:21px; font-weight:800; letter-spacing:-.2px; line-height:1.15; color:#e9ece7; }
+  .tsub { font-size:12px; color:#8f978c; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tcnt { display:flex; flex-direction:column; align-items:flex-end; line-height:1.1; flex-shrink:0; }
+  .tcnt > span { display:flex; flex-direction:column; align-items:flex-end; }
+  .tcnt .prog-txt { font:800 22px var(--rnd); color:#e9ece7; }
+  .tcnt small { font-size:11px; color:#8f978c; }
+  body.escolha .tcnt .cnt, body:not(.escolha) .tcnt .esc { display:none; }
+  body.escolha .pbar i { visibility:hidden; }  /* no seletor a barra fica vazia, como na prancheta */
+  .swap-rota {
+    display:flex; align-items:center; gap:6px; height:36px; padding:0 10px; border-radius:18px; border:1px solid #2f362f;
+    background:#222722; color:#e9ece7; font-size:14px; font-weight:600; font-family:inherit; white-space:nowrap; flex-shrink:0;
+  }
+  .swap-rota svg { flex-shrink:0; }
+  .pbar { height:4px; border-radius:2px; background:#2f362f; margin:10px 0 0; overflow:hidden; }
+  .pbar.ok i { background:#34d399; }
+  .telas { display:flex; gap:3px; padding:3px; border-radius:12px; background:#222722; margin-top:10px; }
+  .telas button {
+    flex:1 1 0; height:38px; border:0; border-radius:9px; background:transparent; color:#8f978c;
+    font-size:15px; font-weight:600; font-family:inherit; cursor:pointer;
+  }
+  .telas button.on { background:#a3e635; color:#0f110f; font-weight:700; }
+  .chips-nav { gap:8px; padding:10px 16px 0; margin:0 -16px; }
+  .chip {
+    display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 13px; border-radius:18px;
+    font-size:14px; font-weight:600; background:#222722; border:1px solid #2f362f; color:#e9ece7;
+  }
+  .chip .dot { width:8px; height:8px; border-radius:4px; background:var(--bc); flex-shrink:0; }
+  .chip .n { font-size:12px; opacity:.7; font-variant-numeric:tabular-nums; }
+  .chip .ck { display:flex; color:#34d399; }
+  .chip .ck svg { width:15px; height:15px; }
+  .chip.feito { color:#8f978c; }
+  .chip.on { background:#a3e635; border-color:#a3e635; color:#0f110f; }  /* aba ativa sempre lima, como na prancheta */
+  .chip.on .dot { display:none; }
+  .chip.on .ck { color:#0f110f; }
+  #chip-chj, #chip-ghj { display:none; }
+  /* faixa: resumo da rota · última sessão */
+  .dia { margin:14px 0 0; font-size:13px; color:#8f978c; line-height:1.4; }
+  .dia span { display:block; }
+  .dia b { color:#e9ece7; font-weight:700; }
+  /* telas: Treino = os blocos da rota; Como foi hoje = o questionário da rota + Encerrar e Copiar resumo */
+  body:not(.hjv) #chj, body:not(.hjv) #ghj, body:not(.hjv) .foot-btns, body.hjv #app section.bloco:not(#chj):not(#ghj),
+  body.hjv .irhoje, body.hjv details.notas, body.hjv .dia, body.hjv .chips-nav { display:none; }
+  /* seletor de rota = a tela Treino enquanto não tem rota (e depois do «trocar»); na Como foi hoje, só o aviso + Copiar */
+  body.escolha #app, body.escolha .dia, body.escolha .chips-nav, body.escolha .irhoje, body.escolha .swap-rota,
+  body.escolha details.notas, body.escolha #resetBtn, body:not(.escolha) #chooser, body.hjv #chooser,
+  body:not(.escolha) .semrota, body:not(.hjv) .semrota { display:none; }
+  .chooser { display:flex; flex-direction:column; gap:14px; padding:20px 0 4px; }
+  .ch-tt { display:flex; flex-direction:column; gap:4px; }
+  .chooser h2 { font-size:28px; font-weight:800; color:#a3e635; line-height:1.15; letter-spacing:-.3px; }
+  .csub { font-size:15px; color:#8f978c; line-height:1.35; }
+  .portao { display:flex; flex-direction:column; gap:10px; padding:14px; border-radius:18px; background:#191d19; border:1px solid #2f362f; }
+  .portao .pt { font-size:15px; font-weight:700; color:#e9ece7; line-height:1.3; }
+  .pseg { display:flex; gap:4px; padding:3px; border-radius:13px; background:#222722; }
+  .pseg button {
+    flex:1 1 0; height:44px; border:0; border-radius:11px; background:transparent; color:#8f978c;
+    font-size:15px; font-weight:500; font-family:inherit; cursor:pointer;
+  }
+  .pseg button.on { background:#a3e635; color:#0f110f; font-weight:700; }
+  .portao .regra { font-size:13px; line-height:1.45; color:#8f978c; }
+  .rota-btn {
+    --rc:#a3e635; display:flex; flex-direction:column; gap:12px; width:100%; text-align:left; padding:18px;
+    border-radius:22px; border:2px solid var(--rc); background:#191d19; color:#e9ece7; font-family:inherit; cursor:pointer;
+  }
+  .rota-btn.gym { --rc:#22d3ee; }
+  .rhead { display:flex; align-items:center; gap:10px; width:100%; }
+  .rt1 { flex:1; min-width:0; font-size:21px; font-weight:800; line-height:1.2; color:var(--rc); }
+  .rec { font-size:11px; font-weight:800; letter-spacing:.06em; padding:4px 8px; border-radius:6px; background:#0f110f; color:var(--rc); flex-shrink:0; }
+  .rgo { width:40px; height:40px; border-radius:20px; display:flex; align-items:center; justify-content:center; background:var(--rc); color:#0f110f; flex-shrink:0; }
+  .rnums { display:flex; gap:18px; }
+  .rnums > span { display:flex; flex-direction:column; line-height:1.2; }
+  .rnums b { font:800 20px var(--rnd); color:#e9ece7; font-variant-numeric:tabular-nums; }
+  .rnums small { font-size:12px; color:#8f978c; }
+  .rt2 { font-size:14px; line-height:1.4; color:#8f978c; }
+  .rt2 b { font-weight:700; }
+  .cref { font-size:13px; color:#8f978c; }
+  .cref b { color:#e9ece7; }
+  .semrota {
+    text-align:left; font-size:14px; line-height:1.45; color:#b9c0b4; background:#191d19; border:1px solid #2f362f;
+    border-radius:14px; padding:14px; margin:6px 0 16px;
+  }
+  .irhoje {
+    display:flex; align-items:center; gap:12px; width:100%; margin:18px 0 0; padding:12px 16px; min-height:62px;
+    background:#191d19; border:1px solid #2f362f; border-radius:14px; color:#e9ece7; text-align:left;
+    font-family:inherit; cursor:pointer;
+  }
+  .irhoje span { flex:1; display:flex; flex-direction:column; gap:2px; }
+  .irhoje b { font-size:15.5px; font-weight:700; }
+  .irhoje small { font-size:12.5px; color:#8f978c; }
+  .irhoje .chev { transform:rotate(-90deg); color:#a3e635; flex-shrink:0; }
+  /* cabeça de bloco: barra da cor + nome + resumo, exercícios do bloco à direita */
+  .bh { margin:24px 0 10px; padding:0; background:none; border-left:0; border-radius:0; justify-content:flex-start; }
+  .bh::before { content:""; width:4px; align-self:stretch; min-height:34px; border-radius:2px; background:var(--acc); flex-shrink:0; }
+  .bh h2 { flex:1; font-size:14px; letter-spacing:.06em; }
+  .bh h2 small { letter-spacing:0; font-size:12px; font-weight:500; color:#8f978c; margin-top:2px; }
+  .bcnt { font:700 13px var(--rnd); color:#8f978c; flex-shrink:0; }
+  /* card aberto */
+  .ex { border-radius:18px; padding:14px; }
+  .ex.atual, .ex.run { border-color:var(--acc); }
+  .ex.run { box-shadow:0 0 0 1px var(--acc); }
+  .ex-head { align-items:center; gap:10px; }
+  .num { min-width:30px; height:30px; padding:0 7px; border-radius:15px; margin-top:0; font:800 13px var(--rnd); }
+  .ttl { flex:1; min-width:0; }
+  .ex-head h3 { font-size:17px; font-weight:650; line-height:1.25; letter-spacing:-.1px; }
+  .bads { display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; }
+  .bads .bpill { margin:0; vertical-align:0; font-size:11.5px; padding:2px 8px; border-radius:7px; }
+  .done-btn { margin:0; display:flex; align-items:center; justify-content:center; border-radius:12px; }
+  .is-done .done-btn { background:#34d399; border-color:#34d399; color:#0f110f; }
+  .media { display:grid; grid-template-columns:120px minmax(0, 1fr); column-gap:12px; row-gap:8px; margin:12px 0; align-items:start; }
+  .media.sem-img { grid-template-columns:minmax(0, 1fr); }
+  .media > .dose, .media > .cue { grid-column:2; }
+  .media.sem-img > .dose, .media.sem-img > .cue { grid-column:1; }
+  .tbtn {
+    grid-row:1 / span 2; position:relative; width:120px; height:90px; border-radius:12px; overflow:hidden;
+    border:0; padding:0; background:#222722; cursor:pointer;
+  }
+  .thumb { width:120px; height:90px; border:0; border-radius:0; display:block; }
+  .selo {
+    position:absolute; left:6px; bottom:6px; display:flex; align-items:center; gap:4px; padding:3px 7px;
+    border-radius:7px; background:rgba(0,0,0,.66); color:#fff; font-size:11px; font-weight:600; line-height:1.2;
+  }
+  .selo svg { width:10px; height:10px; }
+  .dose { margin:0; gap:6px; }
+  .dose span { background:#222722; padding:5px 9px; font-size:14px; border-radius:8px; }
+  .dose span.eq { background:transparent; font-size:12px; line-height:1.35; padding:4px 8px; }
+  .cue { font-size:15px; color:#c9cfc5; line-height:1.4; }
+  /* séries: campos e ✓ de 44 px; feita = ✓ verde; a série da vez de cada exercício = barra da cor do bloco */
+  .shint { display:none; font-size:12.5px; color:#8f978c; line-height:1.4; margin:0 0 6px; }
+  .ex.atual .shint { display:block; }
+  .srows { margin:2px 0; display:flex; flex-direction:column; gap:4px; }
+  .srow { gap:7px; min-height:52px; padding:3px 6px; margin:0 -7px; border-radius:12px; border:1.5px solid transparent; }
+  .srow.prox { border-color:var(--acc); background:#222722; }
+  .srow.prox .slab { color:var(--acc); }
+  .srow.ok input { background:transparent; }
+  .slab { font-size:14px; }
+  .srow input, .nota-row input { background:#222722; }
+  .srow input { height:44px; padding:0 4px; border-radius:10px; font:600 17px var(--rnd); }
+  .srow input::placeholder, .nota-row input::placeholder, .frm input::placeholder, .frm textarea::placeholder { color:#6f776b; }
+  .srow input.kg { width:72px; }
+  .srow input.rp { max-width:62px; }
+  .srow input.tx { height:44px; padding:0 8px; font:600 17px -apple-system,BlinkMacSystemFont,sans-serif; }  /* < 16 px = zoom no iPhone */
+  .srow .x { font-size:13px; }
+  .sdone { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; }
+  .srow.ok .sdone { background:#34d399; border-color:#34d399; color:#0f110f; }
+  .srow.ok .slab { color:#8f978c; }
+  .nota-row { flex-direction:column; align-items:stretch; gap:6px; padding:8px 0 2px; }
+  .nota-row label { font-size:14px; color:#c9cfc5; font-weight:600; }
+  .nota-row input { height:48px; border-radius:10px; width:100%; flex:none; font-size:17px; }
+  .tip { border-radius:0 12px 12px 0; margin:0 0 12px; }
+  /* sequência (aquecimento, Bloco C): barras + «passo n de N» · botão de 58 px com ícone, passo e tempo grande */
+  .passos { display:flex; align-items:center; gap:8px; margin:12px 0 10px; }
+  .pbars { flex:1; display:flex; gap:4px; }
+  .pbars i { flex:1 1 0; height:5px; border-radius:3px; background:#2f362f; }
+  .pbars i.f { background:#34d399; }
+  .pbars i.c { background:var(--acc); }
+  .plab { font-size:12px; font-weight:600; color:#8f978c; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .go {
+    min-height:58px; border-radius:14px; border:2px solid var(--acc); display:flex; align-items:center; gap:10px;
+    padding:8px 16px; text-align:left; font-size:17px; font-weight:600; line-height:1.25; font-family:inherit; margin-top:0;
+  }
+  .srows + .go, .nota-row + .go, .media + .go { margin-top:10px; }
+  .go.running { font-size:17px; }
+  .gi { display:flex; flex-shrink:0; }
+  .gl { flex:1; min-width:0; text-wrap:balance; }
+  .gt { font:800 26px var(--rnd); flex-shrink:0; font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
+  .is-done .go { font-size:15px; border-color:#34d399; color:#34d399; }
+  details.how { margin-top:12px; border-top-color:#2f362f; }
+  details.how summary { font-size:14px; gap:8px; }
+  details.how summary::before { content:none; }
+  details.how summary span { flex:1; }
+  details.how .chev { color:#8f978c; transition:transform .2s; }
+  details.how[open] .chev { transform:rotate(180deg); }
+  /* exercício feito = 1 linha (✓, miniatura, nome, dose); toque abre o card de novo */
+  .drow { display:none; }
+  .ex.is-done:not(.aberto) { padding:0; opacity:1; border-radius:14px; margin-bottom:8px; }
+  .ex.is-done:not(.aberto) > :not(.drow) { display:none; }
+  .ex.is-done:not(.aberto) > .drow { display:flex; }
+  .drow {
+    width:100%; min-height:52px; align-items:center; gap:10px; padding:6px 12px; background:transparent; border:0;
+    color:#8f978c; text-align:left; cursor:pointer; font-size:15px; font-family:inherit;
+  }
+  .dck {
+    width:28px; height:28px; border-radius:14px; background:#34d399; color:#0f110f; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .dck svg { width:16px; height:16px; }
+  .dimg { width:44px; height:33px; object-fit:cover; border-radius:6px; flex-shrink:0; }
+  .dnm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dnm b { font-weight:700; }
+  .dx { font-size:13px; white-space:nowrap; flex-shrink:0; max-width:34%; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+  .ex.is-done.aberto { opacity:.85; }
+  .ex.aberto .ttl { cursor:pointer; }
+  /* Como foi hoje: pergunta em cima, campo embaixo, sim/não em 2 botões largos */
+  #chj .frm, #ghj .frm { gap:14px; margin-top:0; }
+  .frm .frow { flex-direction:column; align-items:stretch; gap:6px; }
+  .frm .frow label { font-size:14px; color:#9aa295; line-height:1.35; }
+  .frm .frow label .antes { white-space:normal; }
+  .frm .frow input[type=number] { width:120px; height:48px; background:#222722; border-radius:10px; font:700 19px var(--rnd); }
+  .frm .frow input[type=text] { width:100%; flex:none; height:48px; background:#222722; border-radius:10px; }
+  .frm textarea { background:#222722; border-radius:10px; margin-top:6px; }
+  .frm .seg { width:100%; }
+  .frm .seg button { flex:1 1 0; height:46px; border-radius:12px; font-size:15px; }
+  /* descanso no rodapé: barra, tempo grande «de 1:30», +15 s, Pular, «Próximo: …» */
+  body.descansando { padding-bottom:calc(190px + env(safe-area-inset-bottom)); }
+  .restbar {
+    flex-direction:column; align-items:stretch; gap:8px; padding:0 16px calc(14px + env(safe-area-inset-bottom));
+    background:#191d19; color:#e9ece7; border-top:1px solid #2f362f; cursor:default; box-shadow:0 -8px 24px rgba(0,0,0,.45);
+  }
+  .rbar { height:5px; background:#2f362f; margin:0 -16px 6px; }
+  .rbar i { display:block; height:100%; width:0; background:#a3e635; }
+  .rmain { display:flex; align-items:center; gap:10px; }
+  .rtime { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .rk { font-size:12px; font-weight:800; letter-spacing:.12em; color:#a3e635; }
+  .rtl { display:flex; align-items:baseline; gap:6px; }
+  .restbar .rt { font:800 34px var(--rnd); color:#e9ece7; letter-spacing:-.5px; line-height:1.1; }
+  .rde { font-size:14px; color:#8f978c; }
+  .rmais, .rpula {
+    height:46px; border-radius:14px; font-size:16px; font-weight:700; font-family:inherit; cursor:pointer;
+    padding:0 16px; display:flex; align-items:center; gap:6px; flex-shrink:0;
+  }
+  .rmais { background:#222722; border:1px solid #2f362f; color:#e9ece7; }
+  .rpula { background:#a3e635; border:0; color:#0f110f; }
+  .restbar .rl { flex:none; font-size:14px; font-weight:500; color:#9aa295; line-height:1.35; }
+  .restbar .rl b { color:#e9ece7; font-weight:700; }
+  /* fim: Encerrar (principal) e Copiar resumo na tela Como foi hoje; Notas, versão e links no fim */
+  .foot { margin-top:24px; }
+  .foot-btns { align-items:stretch; }
+  .foot .reset { min-height:52px; border-radius:14px; font-size:16px; background:#a3e635; border:0; color:#0f110f; }
+  .foot .copiar { min-height:48px; border-radius:14px; font-size:15px; }
+  .foot-info { margin-top:18px; }
+  .resumo-box { font-size:16px; }  /* caixa de reserva do Copiar resumo também sem zoom (≥ 16 px) */
 </style>
 </head>
 <body>
 
 <div class="top">
   <div class="top-row">
-    <h1 id="h1t">Quarta</h1>
-    <span class="prog-txt" id="progTxt">0/0</span>
-    <button class="swap-rota" id="swapBtn" type="button">trocar</button>
+    <div class="tt"><h1 id="h1t">Quarta</h1><div class="tsub">plio &amp; atlético · 1 app, 2 rotas</div></div>
+    <button class="swap-rota" id="swapBtn" type="button" aria-label="trocar a rota"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L4 7l3 3M4 7h13M17 20l3-3-3-3M20 17H7"/></svg><span id="rotaNome">Plio Casa</span></button>
+    <div class="tcnt"><span class="cnt"><span class="prog-txt" id="progTxt">0/0</span><small>séries</small></span><span class="esc"><span class="prog-txt">–</span><small>escolha a rota</small></span></div>
   </div>
-  <nav class="chips-nav" id="chipsNav"></nav>
   <div class="pbar"><i id="pbar"></i></div>
+  <div class="telas"><button type="button" class="on" id="telaTreino" aria-pressed="true">Treino</button><button type="button" id="telaHoje" aria-pressed="false">Como foi hoje</button></div>
+  <nav class="chips-nav" id="chipsNav"></nav>
 </div>
 
-<p class="sub" id="subT">Explosão de perna mora aqui · qualidade &gt; quantidade</p>
-<p class="sub ref" id="refTxt"></p>
+<div class="dia"><span id="subT">Explosão de perna mora aqui · qualidade &gt; quantidade</span><span id="refTxt"></span></div>
+
+<div class="chooser" id="chooser">
+  <div class="ch-tt"><h2>Que quarta é hoje?</h2><div class="csub">uma missão, duas rotas — escolhe pela manhã</div></div>
+  <div class="portao">
+    <div class="pt">Portão das 24 h · o joelho passou de manhã?</div>
+    <div class="pseg" role="group" aria-label="portão das 24 horas"><button type="button" data-p="sim" aria-pressed="false">Passou</button><button type="button" data-p="nao" aria-pressed="false">Não passou</button></div>
+    <div class="regra">Passou → qualquer rota completa. Não passou → no Atlético: box jump fica, trap bar jump e Bloco B saem, o tempo vai pro Bloco D (+1 série em cada). Joelho reclamando ou semana pesada de quadra → o padrão é o Atlético.</div>
+  </div>
+  <button class="rota-btn casa" type="button" data-rota="casa">
+    <span class="rhead"><span class="rt1">Plio Casa</span><span class="rec" hidden>RECOMENDADA</span><span class="rgo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span>
+    <span class="rnums"><span><b>~60–65</b><small>min</small></span><span><b>~100</b><small>contatos</small></span><span><b id="nsCasa"></b><small>séries</small></span></span>
+    <span class="rt2"><b>bola · miniband · degrau</b> · single-leg primeiro</span>
+  </button>
+  <button class="rota-btn gym" type="button" data-rota="gym">
+    <span class="rhead"><span class="rt1">Atlético — Academia</span><span class="rec" hidden>RECOMENDADA</span><span class="rgo"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></span>
+    <span class="rnums"><span><b>~60</b><small>min</small></span><span><b>~40</b><small>contatos</small></span><span><b id="nsGym"></b><small>séries</small></span></span>
+    <span class="rt2"><b>rack · caixa · KB · med ball</b> · potência + absorção + remédio + intrínseco</span>
+  </button>
+  <div class="cref" id="chooserRef"></div>
+</div>
 
 <div id="app"></div>
 
+<button type="button" class="irhoje" id="irHoje"><span><b>Como foi hoje</b><small>questionário · Encerrar treino · Copiar resumo</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+
 <div class="foot">
+  <div class="semrota">O questionário é de cada rota: escolhe a rota no Treino pra preencher. O Copiar resumo pega o treino de hoje — ou o último, se hoje ainda está vazio.</div>
   <div class="foot-btns">
     <button class="reset" id="resetBtn" type="button">Encerrar treino de hoje</button>
     <button class="copiar" id="copiarBtn" type="button">Copiar resumo</button>
   </div>
   <div class="savemsg" id="saveMsg"></div>
   <textarea class="resumo-box" id="resumoBox" readonly hidden></textarea>
+</div>
+
+<div id="notasRota"></div>
+<div class="foot foot-info">
   <div>QUA · Plio Casa v3 / Atlético Academia v3 — se técnica cair, PARA</div>
-  <div><a href="../">Mobilidade</a> · GYM: <a href="../gym-fb1/">FB1</a></div>
+  <div><a href="../">Mobilidade</a> · GYM: <a href="../gym-fb1/">FB1</a> · <a href="../gym-fb2/">FB2</a></div>
 </div>
 
 <div class="restbar" id="restbar">
-  <span class="rt" id="restT">1:30</span>
-  <span class="rl" id="restL">DESCANSO</span>
-  <span class="rx">tocar pula</span>
-</div>
-
-<div class="chooser" id="chooser">
-  <h2>Que quarta é hoje?</h2>
-  <div class="csub">uma missão, duas rotas — escolhe pela manhã</div>
-  <div class="csub" id="chooserRef"></div>
-  <div class="regra"><strong>Portão das 24h (de manhã):</strong> passou → qualquer rota completa. Não passou → no Atlético: box jump fica, trap bar jump e Bloco B saem, o tempo vai pro Bloco D (+1 série em cada). Joelho reclamando ou semana pesada de quadra → o padrão é o Atlético.</div>
-  <button class="rota-btn casa" type="button" data-rota="casa">
-    <div class="rt1">PLIO CASA</div>
-    <div class="rt2">~60–65 min · bola, miniband, degrau · ~100 contatos · single-leg primeiro</div>
-  </button>
-  <button class="rota-btn gym" type="button" data-rota="gym">
-    <div class="rt1">ATLÉTICO — Academia</div>
-    <div class="rt2">~60 min · rack, caixa, KB, med ball · ~40 contatos · potência + absorção + remédio + intrínseco</div>
-  </button>
+  <div class="rbar"><i id="restP"></i></div>
+  <div class="rmain">
+    <div class="rtime"><span class="rk">DESCANSO</span><span class="rtl"><span class="rt" id="restT">1:30</span><span class="rde" id="restDe"></span></span></div>
+    <button type="button" class="rmais" id="restMais">+15 s</button>
+    <button type="button" class="rpula" id="restPula"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5.8v12.4a.8.8 0 0 0 1.2.7l9.3-6.2a.8.8 0 0 0 0-1.4L6.2 5.1A.8.8 0 0 0 5 5.8z" fill="currentColor"/><rect x="16.6" y="5" width="2.6" height="14" rx="1" fill="currentColor"/></svg>Pular</button>
+  </div>
+  <div class="rl" id="restL"></div>
 </div>
 
 <script>
@@ -571,7 +807,7 @@ var DATA_GYM = [
   chips:['3× 5','cada lado'], eq:'halter na altura do ombro · descanso 1:00', rest:60,
   cue:'<b>Mini-agachamento rápido e explode pra cima</b> — o drive vem do quadril e passa pro braço · velocidade caiu, acabou a série.',
   sets:[{t:'S1',k:'kg_ed'},{t:'S2',k:'kg_ed'},{t:'S3',k:'kg_ed'}],
-  desc:'Halter na altura do ombro, mini-agachamento rápido e explode pra cima — o mergulho de joelho é mínimo, custo irrelevante. É tão bom quanto o landmine press, e pro teu objetivo talvez melhor: o drive vem do quadril e passa pro braço, mesma cadeia da finalização com contato. Diferença pro desenvolvimento do FB1 (sexta): lá é força estrita 6–8 controlado, aqui é leve e velocidade máxima. Mesma regra dos outros: velocidade caiu, acabou a série. Se preferir zero joelho: a mesma posição meio-ajoelhada do landmine, só que com halter, empurrando na máxima. Funciona, mas o push press entrega mais potência. <em>Substitui o landmine press meio-ajoelhado (a academia não tem landmine).</em>',
+  desc:'Halter na altura do ombro, mini-agachamento rápido e explode pra cima — o mergulho de joelho é mínimo, custo irrelevante. É tão bom quanto o landmine press, e pro teu objetivo talvez melhor: o drive vem do quadril e passa pro braço, mesma cadeia da finalização com contato. Diferença pro desenvolvimento do FB1: lá é força estrita 6–8 controlado, aqui é leve e velocidade máxima. Mesma regra dos outros: velocidade caiu, acabou a série. Se preferir zero joelho: a mesma posição meio-ajoelhada do landmine, só que com halter, empurrando na máxima. Funciona, mas o push press entrega mais potência. <em>Substitui o landmine press meio-ajoelhado (a academia não tem landmine).</em>',
   links:[{t:'Single-Arm Push Press (Testosterone Nation)', u:YT('KJV_51JtwN4')}] },
 
 { id:'g18', b:'gE', num:'16', name:'Flexão explosiva', img:IMG('GR0ZL7f7u18'),
@@ -614,11 +850,19 @@ var NOTAS_GYM = '<p><strong>Quando usar:</strong> é o padrão quando o joelho r
 '<p><strong>Por que essa ordem:</strong> potência primeiro (neural fresco) · absorção depois (corpo aquecido, antes da fadiga) · Bloco C depois do explosivo (não compete com o estímulo neural e alivia o tendão) · intrínseco no fim do inferior (estabilizador cansado = 4º quarto) · upper explosivo por último (não rouba nada do inferior).</p>' +
 '<p><strong>Contatos:</strong> ~40 de média/alta intensidade + pogos leves.</p>';
 
-var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm) de cada série e toca no ✓ — o descanso conta na barra verde. Os números ficam salvos a cada toque. Ao virar o dia, ou quando você toca em <strong>Encerrar treino de hoje</strong>, eles viram a referência cinza da próxima quarta na mesma rota (a data e a rota aparecem sob o título), as marcações voltam a zero e o seletor de rota volta. O Bloco C é o mesmo nas duas rotas: o cinza dele vale nas duas. Campo em branco mantém a referência anterior. <strong>Copiar resumo</strong> gera o texto da sessão pra colar no Notes.</p>';
+var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm) de cada série e toca no ✓ — o descanso conta sozinho na barra do rodapé (+15 s estica, Pular encerra; embaixo, o próximo). Os números ficam salvos a cada toque. Ao virar o dia, ou quando você toca em <strong>Encerrar treino de hoje</strong> (na tela «Como foi hoje», no seletor do topo), eles viram a referência cinza da próxima quarta na mesma rota (a data e a rota aparecem sob o título), as marcações voltam a zero e o seletor de rota volta. O Bloco C é o mesmo nas duas rotas: o cinza dele vale nas duas. Campo em branco mantém a referência anterior. <strong>Copiar resumo</strong> gera o texto da sessão pra colar no Notes.</p>';
 
 // ===================== APP =====================
 (function () {
   var KEY = 'quarta_v1';
+  // direção A: ícones em SVG com currentColor (o ⏸ em texto vira emoji no iOS)
+  var IC = {
+    play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.2-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    vid: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+  };
   var DATA = DATA_CASA.concat(DATA_GYM);
   var byId = {};
   DATA.forEach(function (e) { byId[e.id] = e; });
@@ -691,10 +935,10 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
   function nomeRota(r) { return r === 'gym' ? 'Atlético' : 'Plio Casa'; }
   function renderRef() {
     var el = document.getElementById('refTxt'), ch = document.getElementById('chooserRef');
-    if (!ant.d) { if (el) el.textContent = 'sem referência ainda'; if (ch) ch.textContent = ''; return; }
-    var t = fmtRef(ant.d) + (ant.rota ? ' · ' + nomeRota(ant.rota) : '');
-    if (el) el.textContent = 'última sessão: ' + t;
-    if (ch) ch.textContent = 'última sessão: ' + t;
+    if (!ant.d) { if (el) el.textContent = 'sem referência ainda'; if (ch) ch.textContent = 'sem referência ainda'; return; }
+    var t = '<b>' + fmtRef(ant.d) + '</b>' + (ant.rota ? ' · ' + nomeRota(ant.rota) : '');
+    if (el) el.innerHTML = 'última sessão: ' + t;
+    if (ch) ch.innerHTML = 'última sessão: ' + t;
   }
   renderRef();
   // aviso: aberto fora do ícone (Safari, link de outro app, Mac) = outra memória, nada fica no app da tela de início
@@ -711,8 +955,21 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
   function esc(v) {
     return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  // «12.5» → «12,5» na hora de mostrar/copiar (só número puro; texto livre fica como foi digitado)
+  function vir(v) { var s = String(v).trim(); return /^-?\d+\.\d+$/.test(s) ? s.replace('.', ',') : String(v); }
   function antVal(k, fb) {
-    return (ant.vals && ant.vals[k] != null && ant.vals[k] !== '') ? String(ant.vals[k]) : fb;
+    return (ant.vals && ant.vals[k] != null && ant.vals[k] !== '') ? vir(ant.vals[k]) : fb;
+  }
+  // frase do cinza no card da vez: com a data quando a última sessão foi nesta rota; senão, genérica (o cinza de cada
+  // campo é a última vez que ele foi anotado) — e nada quando a rota ainda não tem cinza nenhum
+  function shintRota(dados, rota) {
+    if (!ant.d) return '';
+    if (!ant.rota || ant.rota === rota) return 'cinza = última sessão (' + fmtRef(ant.d) + ') · apagar o campo devolve o cinza';
+    var ks = Object.keys(ant.vals || {});
+    var tem = dados.some(function (e) {
+      return ks.some(function (k) { return k.indexOf(e.id + '_') === 0 || (e.fid && k.indexOf(e.fid + '_') === 0); });
+    });
+    return tem ? 'cinza = a última vez que você anotou · apagar o campo devolve o cinza' : '';
   }
 
   // ---------- som / wake lock ----------
@@ -787,7 +1044,7 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
     else if (s.k === 'alt_n') inner = inp('rp', base + '_alt', 'cm') + '<span class="x">nota</span>' + inp('rp', base + '_n', '1-10');
     else if (s.k === 'kg_tx') inner = inp('kg', base + '_kg', 'kg', 'decimal') + inp('tx', base + '_ok', 'salto ok?');
     return '<div class="srow" data-ex="' + e.id + '" data-i="' + i + '"><span class="slab">' + s.t + '</span>' + inner +
-           '<button class="sdone" type="button" aria-label="série feita">✓</button></div>';
+           '<button class="sdone" type="button" aria-label="série feita">' + IC.ok + '</button></div>';
   }
 
   function buildRota(blocos, dados, form, notasHtml, rotaCls, formId) {
@@ -796,8 +1053,10 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
     var det = document.createElement('details');
     det.className = 'notas';
     det.innerHTML = '<summary>Notas &amp; regras</summary>' + notasHtml + NOTAS_REGISTRO +
-      '<p><strong>Errou um toque?</strong> ✓ da série desmarca; o número do card volta um passo das sequências.</p>';
-    wrap.appendChild(det);
+      '<p><strong>Errou um toque?</strong> ✓ da série desmarca; o número do card volta um passo das sequências. Exercício feito encolhe numa linha na hora (pelo ✓ da última série ou pelo ✓ do canto): toca nela pra abrir de novo e anotar, e no nome pra fechar.</p>';
+    det.classList.add(rotaCls);  // direção A: Notas & regras no fim da página, depois do Encerrar · Copiar resumo
+    document.getElementById('notasRota').appendChild(det);
+    var shint = shintRota(dados, rotaCls.replace('rota-', ''));
     blocos.forEach(function (b) {
       if (b.id === 'chj' || b.id === 'ghj') return;
       var sec = document.createElement('section');
@@ -805,7 +1064,7 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
       sec.style.setProperty('--acc', b.cor);
       var head = document.createElement('div');
       head.className = 'bh';
-      head.innerHTML = '<h2>' + b.titulo + '<small>' + b.sub + '</small></h2>';
+      head.innerHTML = '<h2>' + b.titulo + '<small>' + b.sub + '</small></h2><span class="bcnt" id="bcnt-' + b.id + '"></span>';
       sec.appendChild(head);
       dados.filter(function (e) { return e.b === b.id; }).forEach(function (e) {
         var art = document.createElement('article');
@@ -816,28 +1075,34 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
         var chips = e.chips.map(function (c) { return '<span>' + c + '</span>'; }).join('');
         if (e.eq) chips += '<span class="eq">' + e.eq + '</span>';
         var media = e.img
-          ? '<div class="media"><img class="thumb" src="' + e.img + '" alt="' + e.name.replace(/"/g, '&quot;') + '" loading="lazy" width="104" height="78">' +
-            '<div class="media-right"><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div></div>'
-          : '<div class="media"><div class="media-right"><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div></div>';
+          ? '<div class="media"><button type="button" class="tbtn" aria-label="abrir como fazer e o vídeo"><img class="thumb" src="' + e.img + '" alt="' + e.name.replace(/"/g, '&quot;') + '" loading="lazy" width="120" height="90">' +
+            '<span class="selo">' + IC.play + 'vídeo</span></button><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div>'
+          : '<div class="media sem-img"><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div>';
         var rows = '';
         if (e.sets) {
-          rows = '<div class="srows">' + e.sets.map(function (s, i) { return rowHtml(e, s, i); }).join('') + '</div>';
+          rows = (shint ? '<div class="shint">' + shint + '</div>' : '') +
+            '<div class="srows">' + e.sets.map(function (s, i) { return rowHtml(e, s, i); }).join('') + '</div>';
           if (e.nota) {
             var nk = e.id + '_nota';
-            rows += '<div class="nota-row"><label>nota</label><input type="text" data-k="' + nk + '" placeholder="' + esc(antVal(nk, '')) + '" value="' + (state.vals[nk] != null ? esc(state.vals[nk]) : '') + '"></div>';
+            rows += '<div class="nota-row"><label>nota</label><input type="text" data-k="' + nk + '" placeholder="' + esc(antVal(nk, 'altura, sensação…')) + '" value="' + (state.vals[nk] != null ? esc(state.vals[nk]) : '') + '"></div>';
           }
         }
-        var go = e.steps ? '<button class="go" type="button"></button>' : '';
+        var go = e.steps ? '<div class="passos" hidden><div class="pbars"></div><span class="plab"></span></div><button class="go" type="button"></button>' : '';
         var linksHtml = '';
         if (e.links.length) {
           linksHtml = '<div class="links"><div class="lh">Vídeos</div>' +
             e.links.map(function (l) { return '<a href="' + l.u + '" target="_blank" rel="noopener">' + l.t + '</a>'; }).join('') + '</div>';
         }
         art.innerHTML =
-          '<div class="ex-head"><span class="num">' + e.num + '</span><h3>' + e.name + badges + '</h3>' +
-          '<button class="done-btn" type="button" aria-label="marcar exercício feito" aria-pressed="false">✓</button></div>' +
+          // a linha que aparece quando o exercício está feito — toque abre o card de novo
+          '<button class="drow" type="button" aria-label="abrir o exercício de novo"><span class="dck">' + IC.ok + '</span>' +
+          (e.img ? '<img class="dimg" src="' + e.img + '" alt="" loading="lazy" width="44" height="33">' : '') +
+          '<span class="dnm"><b>' + e.num + '</b> · ' + e.name + '</span><span class="dx">' + (e.chips[0] || '') + '</span></button>' +
+          '<div class="ex-head"><span class="num">' + e.num + '</span><div class="ttl"><h3>' + e.name + '</h3>' +
+          (badges ? '<div class="bads">' + badges + '</div>' : '') + '</div>' +
+          '<button class="done-btn" type="button" aria-label="marcar exercício feito" aria-pressed="false">' + IC.ok + '</button></div>' +
           media + rows + go +
-          '<details class="how"><summary>Como fazer · vídeo</summary><div class="how-body">' +
+          '<details class="how"><summary>' + IC.vid + '<span>Como fazer · vídeo</span>' + IC.chev + '</summary><div class="how-body">' +
           '<p>' + e.desc + '</p>' + linksHtml + '</div></details>';
         sec.appendChild(art);
         if (e.tip) {
@@ -880,11 +1145,10 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
 
   function setRota(r, salvar) {
     // trocar de rota de verdade mata timer e descanso da rota abandonada
-    if (state.rota && state.rota !== r) { stopRun(); stopRest(); }
+    if (state.rota && state.rota !== r) { stopRun(); stopRest(); ultToque = null; }
     state.rota = r;
     document.body.dataset.rota = r;
-    document.getElementById('chooser').classList.remove('show');
-    document.getElementById('h1t').textContent = r === 'gym' ? 'QUA · Atlético' : 'QUA · Plio Casa';
+    document.getElementById('rotaNome').textContent = nomeRota(r);
     document.getElementById('subT').textContent = r === 'gym'
       ? 'Potência com carga + absorção + remédio + intrínseco · ~60 min · decolagem sim, aterrissagem dura não'
       : 'Plio completa · ~60–65 min · se técnica cair, PARA · qualidade > quantidade';
@@ -898,6 +1162,7 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
       nav.appendChild(a);
     });
     progress();
+    marcaTopo();
     spy();
     if (salvar) save();
   }
@@ -906,12 +1171,33 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
     btn.addEventListener('click', function () {
       ensureAudio();
       setRota(btn.dataset.rota, true);
-      window.scrollTo({ top: 0 });
+      mostraEscolha(false);
+      // R2-08: a fileira de abas começa do início (é o mesmo elemento e guardava a rolagem da outra rota; escondida no
+      // seletor, não dá pra zerar antes) e a aba do bloco da vez acende já na entrada
+      nav.scrollLeft = 0;
+      retoma();
+      spy();
     });
   });
-  document.getElementById('swapBtn').addEventListener('click', function () {
-    document.getElementById('chooser').classList.add('show');
+  // R2-02: o «⇄» para cronômetro e descanso na hora (antes só paravam se a rota mudasse de verdade)
+  document.getElementById('swapBtn').addEventListener('click', function () { stopRun(); stopRest(); mostraEscolha(true); });
+  // portão das 24 h: 1ª pergunta do seletor — passou → Plio Casa recomendada; não passou → Atlético recomendada.
+  // A resposta vale enquanto o app está aberto (não entra no estado salvo nem no resumo).
+  var portao = null;
+  document.querySelectorAll('.pseg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      portao = b.dataset.p;
+      document.querySelectorAll('.pseg button').forEach(function (x) {
+        x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      document.querySelectorAll('.rota-btn').forEach(function (r) {
+        r.querySelector('.rec').hidden = (portao === 'nao') !== (r.dataset.rota === 'gym');
+      });
+    });
   });
+  function nSeries(dados) { return dados.reduce(function (n, e) { return n + (e.sets ? e.sets.length : 0); }, 0); }
+  document.getElementById('nsCasa').textContent = nSeries(DATA_CASA);
+  document.getElementById('nsGym').textContent = nSeries(DATA_GYM);
 
   // ---------- motores ----------
   var run = null, rest = null;
@@ -923,23 +1209,38 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
   function stopRest() {
     if (rest) { clearInterval(rest.tick); rest = null; }
     restbar.classList.remove('show');
+    document.body.classList.remove('descansando');
     if (!run) wakeOff();
   }
-  function startRest(secs, label) {
+  function pintaRest() {
+    var remMs = Math.max(0, rest.end - Date.now());
+    document.getElementById('restT').textContent = fmt(Math.ceil(remMs / 1000));
+    document.getElementById('restP').style.width = Math.min(100, 100 * (1 - remMs / (rest.total * 1000))) + '%';
+  }
+  function rotuloRest(alvo) { document.getElementById('restL').innerHTML = alvo ? 'Próximo: <b>' + esc(alvo) + '</b>' : ''; }
+  // alvo = o que vem depois do descanso («S2 · Depth jump bilateral»); de = 'exercício:série' que abriu o descanso
+  function startRest(secs, alvo, de) {
     if (rest) { clearInterval(rest.tick); rest = null; }
-    rest = { end: Date.now() + secs * 1000 };
-    document.getElementById('restL').textContent = label;
-    document.getElementById('restT').textContent = fmt(secs);
+    rest = { end: Date.now() + secs * 1000, total: secs, de: de || null, alvo: null };
+    rotuloRest(alvo);
+    document.getElementById('restDe').textContent = 'de ' + fmt(secs);
     restbar.classList.add('show');
+    document.body.classList.add('descansando');
     wakeOn();
+    pintaRest();
     rest.tick = setInterval(function () {
       if (!rest) return;
-      var remMs = rest.end - Date.now();
-      if (remMs <= 0) { beep(2); stopRest(); return; }
-      document.getElementById('restT').textContent = fmt(Math.ceil(remMs / 1000));
+      if (rest.end - Date.now() <= 0) { beep(2); stopRest(); return; }
+      pintaRest();
     }, 250);
   }
-  restbar.addEventListener('click', function () { stopRest(); });
+  document.getElementById('restMais').addEventListener('click', function () {
+    if (!rest) return;
+    rest.end += 15000; rest.total += 15;
+    document.getElementById('restDe').textContent = 'de ' + fmt(rest.total);
+    pintaRest();
+  });
+  document.getElementById('restPula').addEventListener('click', function () { stopRest(); });
 
   function stopRun() {
     if (run) {
@@ -958,22 +1259,32 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
     return stSteps(id).done;
   }
 
+  function gi(ic) { return '<span class="gi">' + ic + '</span>'; }
+  function gl(t) { return '<span class="gl">' + t + '</span>'; }
+  function gt(t) { return '<span class="gt">' + t + '</span>'; }
   function renderGo(id) {
     var e = byId[id];
     if (!e.steps) return;
-    var s = stSteps(id), b = goBtn(id);
+    var s = stSteps(id), b = goBtn(id), n = e.steps.length, pas = card(id).querySelector('.passos');
+    var feito = s.done || (e.sets && exDone(id));
     b.classList.remove('running', 'paused');
-    if (s.done || (e.sets && exDone(id))) { b.textContent = '✓ feito — refazer sequência'; return; }
-    var step = e.steps[Math.min(s.i, e.steps.length - 1)];
+    pas.hidden = n < 2;
+    if (!pas.hidden) {
+      var f = feito ? n : Math.min(s.i, n);
+      pas.querySelector('.pbars').innerHTML = e.steps.map(function (x, j) { return '<i class="' + (j < f ? 'f' : (j === f ? 'c' : '')) + '"></i>'; }).join('');
+      pas.querySelector('.plab').textContent = feito ? 'feito' : 'passo ' + (f + 1) + ' de ' + n;
+    }
+    if (feito) { b.innerHTML = gi(IC.ok) + gl('feito — refazer sequência'); return; }
+    var step = e.steps[Math.min(s.i, n - 1)];
     if (run && run.id === id) {
       var rem = run.remaining != null ? run.remaining : Math.max(0, Math.ceil((run.end - Date.now()) / 1000));
-      b.textContent = (run.remaining != null ? '▶ retomar · ' : '⏸ ') + fmt(rem) + ' · ' + step.t;
+      b.innerHTML = gi(run.remaining != null ? IC.play : IC.pause) + gl((run.remaining != null ? 'retomar · ' : '') + step.t) + gt(fmt(rem));
       b.classList.toggle('running', run.remaining == null);
       b.classList.toggle('paused', run.remaining != null);
       return;
     }
-    if (step.s) b.textContent = '▶ ' + step.t + ' — ' + fmt(step.s);
-    else b.textContent = '✓ marcar · ' + step.t;
+    if (step.s) b.innerHTML = gi(IC.play) + gl(step.t) + gt(fmt(step.s));
+    else b.innerHTML = gi(IC.ok) + gl('marcar · ' + step.t);
   }
 
   function renderCard(id) {
@@ -989,41 +1300,33 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
     var bd = {};
     blocosAtivos().forEach(function (b) { bd[b.id] = { done: 0, total: 0 }; });
     dados.forEach(function (e) {
-      if (e.sets) {
-        var rows = stSets(e.id);
-        total += rows.length;
-        bd[e.b].total += rows.length;
-        rows.forEach(function (v) { if (v) { d++; bd[e.b].done++; } });
-      } else {
-        bd[e.b].total += 1;
-        if (stSteps(e.id).done) bd[e.b].done++;
-      }
+      // abas e cabeça do bloco contam EXERCÍCIOS feitos/total (como na prancheta); as séries ficam no canto do topo
+      bd[e.b].total++;
+      if (exDone(e.id)) bd[e.b].done++;
+      if (e.sets) { var rows = stSets(e.id); total += rows.length; rows.forEach(function (v) { if (v) d++; }); }
     });
-    document.getElementById('progTxt').textContent = d + '/' + total + ' séries';
+    document.getElementById('progTxt').textContent = d + '/' + total;
     document.getElementById('pbar').style.width = (total ? d / total * 100 : 0) + '%';
+    document.getElementById('pbar').parentNode.classList.toggle('ok', total > 0 && d >= total);
     blocosAtivos().forEach(function (b) {
       var chip = document.getElementById('chip-' + b.id);
       if (!chip) return;
       var base = chip.dataset.base, x = bd[b.id];
-      if (!x.total) { chip.textContent = base; return; }
-      chip.textContent = x.done >= x.total ? base + ' ✓' : (x.done > 0 ? base + ' ' + x.done + '/' + x.total : base);
+      var cheio = x.total > 0 && x.done >= x.total, bc = document.getElementById('bcnt-' + b.id);
+      chip.classList.toggle('feito', cheio);
+      chip.innerHTML = (cheio ? '<span class="ck">' + IC.ok + '</span>' : '<span class="dot"></span>') + '<span>' + base + '</span>' +
+        (!cheio && x.total > 0 ? '<span class="n">' + x.done + '/' + x.total + '</span>' : '');
+      if (bc) bc.textContent = x.total ? x.done + '/' + x.total : '';
     });
+    marcaAtual();
   }
 
-  function advance(fromId) {
-    var dados = dadosAtivos();
-    var start = 0;
-    if (fromId) {
-      for (var j = 0; j < dados.length; j++) if (dados[j].id === fromId) { start = j + 1; break; }
-    }
-    var next = null;
-    for (var k = 0; k < dados.length; k++) {
-      var e = dados[(start + k) % dados.length];
-      if (!exDone(e.id)) { next = e.id; break; }
-    }
-    if (next) setTimeout(function () {
-      card(next).scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 700);
+  // «S2 · Depth jump bilateral» (o mesmo exercício) / «S1 · 6 Broad jump com stick landing» (outro): a série é a 1ª que
+  // falta, a mesma da barra da série da vez
+  function rotulo(x, mesmo) {
+    var s = '';
+    if (x.sets) { var rs = stSets(x.id); for (var k = 0; k < rs.length; k++) if (!rs[k]) { s = x.sets[k].t + ' · '; break; } }
+    return s + (mesmo ? '' : x.num + ' ') + x.name.split(' (')[0];
   }
 
   function flash(id) {
@@ -1033,7 +1336,7 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
   }
 
   function setRow(exId, i, val, comDescanso) {
-    var e = byId[exId], rows = stSets(exId);
+    var e = byId[exId], rows = stSets(exId), descSeq = false, seqFora = false;
     rows[i] = val;
     var el = card(exId).querySelector('.srow[data-i="' + i + '"]');
     el.classList.toggle('ok', val);
@@ -1047,18 +1350,27 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
       }
       if (ss.done || ss.i > alvoStep) { ss.done = false; ss.i = Math.min(ss.i, alvoStep); renderGo(exId); }
     }
-    // marcar linha na mão avança a sequência além daquela série (simetria do desfazer)
+    // marcar linha na mão avança a sequência além daquela série (simetria do desfazer) — só quando as séries de antes já
+    // estão marcadas: marcou a S2 com a S1 pendente, a sequência fica na perna que falta (o botão continua oferecendo a S1).
+    // Todas marcadas = sequência terminada.
     if (val && e.steps) {
-      var ss3 = stSteps(exId), cnt = -1;
-      for (var sp = 0; sp < e.steps.length; sp++) {
-        if (e.steps[sp].t.indexOf('Perna D') > -1) {
-          cnt++;
-          if (cnt === i) {
+      var ss3 = stSteps(exId), k = 0;
+      while (k < rows.length && rows[k]) k++;  // 1ª série que falta
+      if (k < i) seqFora = true;
+      else if (k >= rows.length) {
+        if (run && run.id === exId) stopRun();
+        ss3.i = e.steps.length; ss3.done = true;
+        renderGo(exId);
+      } else {
+        // anda até depois da perna D da última série marcada em ordem (k − 1)
+        for (var sp = 0, cnt = -1; sp < e.steps.length; sp++) {
+          if (e.steps[sp].t.indexOf('Perna D') > -1 && ++cnt === k - 1) {
             if (ss3.i <= sp) {
               if (run && run.id === exId) stopRun();
               ss3.i = sp + 1;
-              if (ss3.i >= e.steps.length) ss3.done = true;
               renderGo(exId);
+              // marcou a série à mão (✓ da linha): o «Descanso» da sequência começa sozinho, igual ao fim da perna D
+              if (comDescanso && e.steps[ss3.i].s && /^Descanso/.test(e.steps[ss3.i].t)) { startTimer(exId, e.steps[ss3.i].s); descSeq = true; }
             }
             break;
           }
@@ -1066,21 +1378,30 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
       }
     }
     var completo = exDone(exId);
+    if (comDescanso) {
+      ultToque = exId;
+      if (completo) card(exId).classList.remove('aberto');  // ✓ da última série recolhe na hora, igual ao ✓ do canto
+    }
     renderCard(exId);
     progress();
     save();
-    if (val && comDescanso) {
-      tick();
-      if (completo) {
-        flash(exId);
-        stopRest();
-        advance(exId);
-      } else if (e.rest) {
-        var nx = null;
-        for (var k = i + 1; k < rows.length; k++) if (!rows[k]) { nx = e.sets[k].t; break; }
-        startRest(e.rest, 'DESCANSO · ' + e.name.split(' (')[0] + (nx ? ' → ' + nx : ''));
-      }
+    if (!comDescanso) return;
+    if (!val) {  // desmarcou a série que abriu o descanso → o descanso some
+      if (rest && rest.de === exId + ':' + i) stopRest();
+      return;
     }
+    tick();
+    if (completo) flash(exId);
+    // o descanso é o passo «Descanso» do próprio card; série fora de ordem (S2 antes da S1): sem descanso, a tela mostra o
+    // botão da perna que falta
+    if (descSeq || seqFora) { stopRest(); vaiPara(exId, 'go'); return; }
+    // descanso depois de TODA série, inclusive a última de cada exercício: depois dele vem a próxima série deste exercício;
+    // terminado, o próximo da rota (ou um que ficou pra trás, só no rótulo)
+    var alvo = completo ? depois(exId) : e;
+    if (alvo && e.rest) { startRest(e.rest, rotulo(alvo, alvo === e), exId + ':' + i); rest.alvo = alvo.id; }
+    else stopRest();
+    if (alvo === e) vaiPara(exId, true);
+    else { var px = proxEx(exId); vaiPara(px ? px.id : null); }  // acabou a rota daqui pra baixo: «Como foi hoje»
   }
 
   // sequências (aquecimento / Bloco C): fim da perna D de uma série marca a linha
@@ -1100,22 +1421,30 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
     var e = byId[id], s = stSteps(id);
     var idx = s.i;
     s.i++;
-    var last = s.i >= e.steps.length;
-    if (isTimer) beep(last ? 2 : 1); else tick();
-    flash(id);
     var row = mapStepParaRow(e, idx);
     if (row != null) setRow(id, row, true, false);
+    var last = s.done || s.i >= e.steps.length;
+    if (isTimer) beep(last ? 2 : 1); else tick();
+    flash(id);
     if (last) {
       s.done = true;
+      card(id).classList.remove('aberto');  // terminou a sequência, recolhe (a linha do feito reabre pra anotar)
       renderCard(id);
       progress();
       save();
       renderGo(id);
-      advance(id);
-    } else { renderGo(id); save(); }
+      var px = proxEx(id);
+      if (e.sets && e.rest && px) { startRest(e.rest, rotulo(px, false), id + ':' + (row != null ? row : e.sets.length - 1)); rest.alvo = px.id; }
+      vaiPara(px ? px.id : null);  // o próximo da rota; acabou: «Como foi hoje» — nunca volta pro aquecimento
+    } else {
+      renderGo(id); save();
+      var nx = e.steps[s.i];
+      if (isTimer && nx.s && /^Descanso/.test(nx.t)) startTimer(id, nx.s);
+    }
   }
   function startTimer(id, secs) {
     stopRun();
+    stopRest();
     run = { id: id, end: Date.now() + secs * 1000, remaining: null };
     card(id).classList.add('run');
     wakeOn();
@@ -1128,9 +1457,12 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
   }
   function onGo(id) {
     ensureAudio();
+    fechaAbertos(id);
+    ultToque = id;
     var e = byId[id], s = stSteps(id);
     if (s.done || (e.sets && exDone(id))) {
       if (run && run.id === id) stopRun();
+      if (rest && rest.de && rest.de.split(':')[0] === id) stopRest();
       s.done = false; s.i = 0;
       if (e.sets) stSets(id).forEach(function (_, i) { setRow(id, i, false, false); });
       renderCard(id); renderGo(id); progress(); save();
@@ -1140,7 +1472,7 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
       if (run.remaining == null) {
         run.remaining = Math.max(1, Math.ceil((run.end - Date.now()) / 1000));
         if (!rest) wakeOff();
-      } else { run.end = Date.now() + run.remaining * 1000; run.remaining = null; wakeOn(); }
+      } else { stopRest(); run.end = Date.now() + run.remaining * 1000; run.remaining = null; wakeOn(); }
       renderGo(id);
       return;
     }
@@ -1170,19 +1502,42 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
         var i = +row.dataset.i;
         row.querySelector('.sdone').addEventListener('click', function () {
           ensureAudio();
+          fechaAbertos(id);
+          // o que muda em volta (a frase do cinza que aparece no card da vez, o card que sai de «atual») não mexe a série
+          // sob o dedo; o card que recolhe deixa a linha do feito onde estava a série tocada
+          var c = card(id), y0 = row.getBoundingClientRect().top;
           setRow(id, i, !stSets(id)[i], true);
+          var ref = c.classList.contains('is-done') && !c.classList.contains('aberto') ? c : row;
+          window.scrollBy(0, ref.getBoundingClientRect().top - y0);
         });
         if (stSets(id)[i]) row.classList.add('ok');
       });
     }
     card(id).querySelector('.done-btn').addEventListener('click', function () {
       ensureAudio();
+      fechaAbertos(id);
+      ultToque = id;
+      card(id).classList.remove('aberto');  // marcar o exercício inteiro encolhe na hora
       var done = exDone(id);
       if (run && run.id === id) stopRun();
       if (e.sets) {
         stSets(id).forEach(function (_, i) { setRow(id, i, !done, false); });
         if (e.steps) { var s = stSteps(id); s.done = !done; s.i = done ? 0 : e.steps.length; renderGo(id); }
-        if (!done) stopRest();
+        // o descanso que veio deste exercício: marcou tudo → segue contando e aponta pro que vem depois; desmarcou → some
+        if (rest && rest.de && rest.de.split(':')[0] === id) {
+          var dp = done ? null : depois(id);
+          if (dp) { rotuloRest(rotulo(dp, false)); rest.alvo = dp.id; } else stopRest();
+        } else if (rest && !done && rest.alvo === id) {
+          // fechou pelo ✓ do canto o exercício que o descanso anunciava → o «Próximo» passa pro seguinte pendente (ou some,
+          // se não sobrou nada); o tempo do descanso segue igual
+          var nx = depois(id);
+          rest.alvo = nx ? nx.id : null;
+          rotuloRest(nx ? rotulo(nx, false) : '');
+        } else if (rest && done) {
+          // R2-08: desmarcou pelo ✓ do canto → este exercício volta a ser o da vez, e o «Próximo» do descanso passa pra ele
+          rest.alvo = id;
+          rotuloRest(rotulo(e, false));
+        }
       } else {
         var s2 = stSteps(id);
         s2.done = !done; if (done) s2.i = 0;
@@ -1192,9 +1547,17 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
       progress();
       save();
     });
-    var thumb = card(id).querySelector('.thumb');
+    var thumb = card(id).querySelector('.tbtn');
     var det = card(id).querySelector('details.how');
     if (thumb) thumb.addEventListener('click', function () { det.open = !det.open; });
+    // a linha do feito abre o card; tocar no nome ou no número fecha de novo
+    card(id).querySelector('.drow').addEventListener('click', function () {
+      fechaAbertos(id);
+      card(id).classList.add('aberto');
+    });
+    [card(id).querySelector('.ttl'), card(id).querySelector('.num')].forEach(function (el) {
+      el.addEventListener('click', function () { if (card(id).classList.contains('aberto') && exDone(id)) recolhe(id); });
+    });
     det.querySelectorAll('.how-body a').forEach(function (a) {
       a.addEventListener('click', function () { setTimeout(function () { det.open = false; }, 250); });
     });
@@ -1222,29 +1585,131 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
     });
   });
 
+  // ===================== direção A =====================
+  function nOk(id) { return stSets(id).filter(function (v) { return v; }).length; }
+  function mexeu(e) { return exDone(e.id) || (e.sets && nOk(e.id) > 0) || (e.steps && stSteps(e.id).i > 0); }
+  // «atual» = o último card que você tocou (✓ de série, ✓ do topo, botão de passo) se ainda falta; feito, o próximo da rota
+  // (nunca volta pro aquecimento). Ao abrir o app (nada tocado ainda): a mesma regra a partir do mais adiantado que tem algo
+  // marcado. Nada marcado: o 1º. Tudo dentro da rota de hoje.
+  var ultToque = null, atualId;
+  function idxEx(id) { var d = dadosAtivos(); for (var k = 0; k < d.length; k++) if (d[k].id === id) return k; return -1; }
+  function proxEx(id) { var d = dadosAtivos(); for (var k = idxEx(id) + 1; k < d.length; k++) if (!exDone(d[k].id)) return d[k]; return null; }
+  // exercício com séries que ficou pra trás: só pro «Próximo:» e o destaque — a tela não sobe pra ele
+  function pendAntes(id) { var d = dadosAtivos(); for (var k = 0, n = idxEx(id); k < n; k++) if (d[k].sets && !exDone(d[k].id)) return d[k]; return null; }
+  function depois(id) { return proxEx(id) || pendAntes(id); }
+  function marcaAtual() {
+    var dados = dadosAtivos(), u = ultToque ? byId[ultToque] : null, e = null;
+    if (!u) dados.forEach(function (x) { if (mexeu(x)) u = x; });
+    if (!u) { for (var j = 0; j < dados.length; j++) if (!exDone(dados[j].id)) { e = dados[j]; break; } }
+    else e = exDone(u.id) ? depois(u.id) : u;
+    document.querySelectorAll('.ex.atual').forEach(function (c) { c.classList.remove('atual'); });
+    document.querySelectorAll('.srow.prox').forEach(function (r) { r.classList.remove('prox'); });
+    if (e) card(e.id).classList.add('atual');
+    // a série da vez de cada exercício ganha a barra (fundo + contorno da cor do bloco)
+    dados.forEach(function (x) {
+      if (!x.sets) return;
+      var rows = stSets(x.id);
+      for (var i = 0; i < rows.length; i++) if (!rows[i]) { card(x.id).querySelector('.srow[data-i="' + i + '"]').classList.add('prox'); break; }
+    });
+    atualId = e ? e.id : null;
+  }
+  // exercício feito aberto pela linha (pra anotar depois): fecha quando mexe em outro card. O card tocado (exceto) fica
+  // parado na tela: o que fecha em cima dele não empurra a lista.
+  function fechaAbertos(exceto) {
+    var ls = Array.prototype.filter.call(document.querySelectorAll('.ex.aberto'), function (c) { return c.id !== exceto; });
+    if (!ls.length) return;
+    var anc = exceto ? card(exceto) : null, y0 = anc ? anc.getBoundingClientRect().top : 0;
+    ls.forEach(function (c) { c.classList.remove('aberto'); });
+    if (anc) window.scrollBy(0, anc.getBoundingClientRect().top - y0);
+  }
+  function recolhe(id) {
+    var c = card(id);
+    c.classList.remove('aberto');
+    var top = c.getBoundingClientRect().top;
+    if (top < topH() || top > window.innerHeight - 60) c.scrollIntoView({ block: 'center' });
+  }
+  // ao rolar, a linha do título sai da tela e ficam fixos a barra, Treino · Como foi hoje e as abas (.top com top =
+  // −linha do título). --toph = o que fica fixo: as âncoras (abas, «próximo») param logo abaixo dele.
+  var ESC = 0;
+  function topH() { return document.querySelector('.top').offsetHeight - ESC; }
+  function marcaTopo() {
+    var t = document.querySelector('.top'), tr = t.querySelector('.top-row');
+    ESC = Math.max(0, Math.round(tr.getBoundingClientRect().bottom - t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).paddingTop) - 12)));
+    document.documentElement.style.setProperty('--esc', ESC + 'px');
+    document.documentElement.style.setProperty('--toph', topH() + 'px');
+  }
+  marcaTopo();
+  window.addEventListener('resize', marcaTopo);
+  // Treino · Como foi hoje (o questionário da rota, Encerrar e Copiar resumo ficam na 2ª tela)
+  var telaTreino = document.getElementById('telaTreino'), telaHoje = document.getElementById('telaHoje'), voltaY = 0;
+  function mostraHoje(h) {
+    if (h === document.body.classList.contains('hjv')) return;
+    if (h) voltaY = window.scrollY;
+    document.body.classList.toggle('hjv', h);
+    telaTreino.classList.toggle('on', !h); telaTreino.setAttribute('aria-pressed', h ? 'false' : 'true');
+    telaHoje.classList.toggle('on', h); telaHoje.setAttribute('aria-pressed', h ? 'true' : 'false');
+    marcaTopo();
+    window.scrollTo(0, h ? 0 : voltaY);
+  }
+  telaTreino.addEventListener('click', function () { mostraHoje(false); });
+  telaHoje.addEventListener('click', function () { mostraHoje(true); });
+  document.getElementById('irHoje').addEventListener('click', function () { mostraHoje(true); });
+  // seletor de rota = a tela Treino enquanto a rota não foi escolhida (e depois do «trocar» do topo)
+  function mostraEscolha(on) {
+    if (on) mostraHoje(false);
+    document.body.classList.toggle('escolha', on);
+    marcaTopo();
+    if (on) window.scrollTo(0, 0);
+  }
+  // leva a tela (depois de ver o ✓) pro próximo passo, na faixa livre entre o topo fixo e o descanso do rodapé: card no
+  // alto da faixa — com a cabeça do bloco ou a linha do recém-feito logo acima — e a série da vez dele inteira na faixa.
+  // linha = só garantir a série da vez do mesmo card ('go' = o botão da sequência). id null = o botão «Como foi hoje».
+  var vaiT = null;
+  function vaiPara(id, linha) {
+    clearTimeout(vaiT);
+    vaiT = setTimeout(function () { mostra(id, linha, true); }, 350);
+  }
+  function mostra(id, linha, suave) {
+    var c = id ? card(id) : document.getElementById('irHoje');
+    if (!c || c.offsetParent === null) return;  // escondido (tela «Como foi hoje», seletor de rota)
+    var cima = topH() + 8, baixo = window.innerHeight - (restbar.classList.contains('show') ? restbar.offsetHeight : 0) - 8;
+    var row = id ? c.querySelector('.srow.prox') : null, y = 0;
+    if (linha || !id) {
+      var el = linha === 'go' ? c.querySelector('.go') : (linha ? row : c);
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      y = r.bottom > baixo ? r.bottom - baixo : (r.top < cima ? r.top - cima : 0);
+    } else {
+      y = c.getBoundingClientRect().top - cima;
+      var p = c.previousElementSibling;
+      if (p && (p.classList.contains('bh') || p.classList.contains('tip') || p.matches('.ex.is-done:not(.aberto)'))) y -= p.offsetHeight + 10;
+      if (row) { var rb = row.getBoundingClientRect().bottom; if (rb - y > baixo) y = rb - baixo; }
+    }
+    if (Math.abs(y) > 2) window.scrollBy({ top: y, behavior: suave ? 'smooth' : 'auto' });
+  }
+  // abrir (ou voltar pra rota) no meio do treino leva pro exercício da vez; sem nada feito, o topo
+  function retoma() {
+    var dados = dadosAtivos();
+    var started = dados.some(mexeu), allDone = dados.every(function (e) { return exDone(e.id); });
+    window.scrollTo(0, 0);
+    if (started && !allDone) { marcaAtual(); if (atualId) mostra(atualId, false, false); }
+  }
+
   // ---------- rota inicial ----------
-  if (state.rota) setRota(state.rota, false);
+  // sem rota escolhida hoje: abre no seletor (portão das 24 h + as duas rotas). Com treino em andamento, abre no exercício
+  // da vez; recarregar depois do Encerrar abre no topo
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (state.rota) { setRota(state.rota, false); retoma(); }
   else {
     setRota('casa', false);
     state.rota = null; // ainda não escolhida
-    document.getElementById('chooser').classList.add('show');
-    document.getElementById('h1t').textContent = 'Quarta';
-  }
-
-  // retomar onde parou
-  if (state.rota) {
-    var dados = dadosAtivos();
-    var started = dados.some(function (e) {
-      return exDone(e.id) || (e.sets && stSets(e.id).some(function (v) { return v; })) || (e.steps && stSteps(e.id).i > 0);
-    });
-    var allDone = dados.every(function (e) { return exDone(e.id); });
-    if (started && !allDone) advance();
+    mostraEscolha(true);
   }
 
   // encerrar treino de hoje: arquiva (referência cinza, com a rota) + zera marcações/campos/rota + recarrega
   document.getElementById('resetBtn').addEventListener('click', function () {
     if (hoje() !== DIA_CARREGADO) { location.reload(); return; }  // o dia já virou: a virada arquiva sozinha
-    var prog = document.getElementById('progTxt').textContent;
+    var prog = document.getElementById('progTxt').textContent + ' séries';
     if (!confirm('Encerrar o treino de hoje (' + prog + ')?\n\nOs números viram a referência cinza da próxima quarta, as marcações voltam a zero e o seletor de rota volta.')) return;
     stopRun(); stopRest();
     arquivar(state.vals, state.d, state.rota);
@@ -1262,12 +1727,26 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
     var d = usaHoje ? state.d : ant.d;
     var rota = usaHoje ? (state.rota || 'casa') : (ant.rota || 'casa');
     if (!d || !vals) return null;
-    var v = function (k) { return temValor(vals[k]) ? String(vals[k]).trim() : null; };
+    var v = function (k) { return temValor(vals[k]) ? vir(String(vals[k]).trim()) : null; };
+    var p = String(d).split('-'), ano = p.length === 3 ? '/' + p[0] : '';
+    var rotas = [rota, rota === 'gym' ? 'casa' : 'gym'].map(function (r) { return { r: r, x: linhasRota(r, v) }; });
+    var vai = rotas.filter(function (o) { return o.x.proprias > 0; });
+    if (!vai.length) vai = [rotas[0]];
+    var ja = {}, linhas = [];
+    vai.forEach(function (o) {
+      linhas.push('QUA · ' + nomeRota(o.r) + ' · ' + fmtRef(d) + ano);
+      o.x.ex.forEach(function (x) { if (x.fid) { if (ja[x.fid]) return; ja[x.fid] = 1; } linhas.push(x.t); });
+      if (o.x.hj.length) linhas.push('Como foi hoje: ' + o.x.hj.join(' · '));
+      o.x.obs.forEach(function (l) { linhas.push(l); });
+    });
+    return { txt: linhas.filter(function (l) { return l !== ''; }).join('\n\n'), hoje: usaHoje, d: d };
+  }
+  // as linhas de uma rota: exercícios (com o fid do Bloco C, pra sair uma vez só), Como foi hoje e observações
+  function linhasRota(rota, v) {
     var dados = rota === 'gym' ? DATA_GYM : DATA_CASA;
     var form = rota === 'gym' ? FORM_GYM : FORM_CASA;
     var formId = rota === 'gym' ? 'fg' : 'fc';
-    var p = String(d).split('-');
-    var linhas = ['QUA · ' + nomeRota(rota) + ' · ' + fmtRef(d) + (p.length === 3 ? '/' + p[0] : '')];
+    var ex = [];
     dados.forEach(function (e) {
       var partes = [];
       (e.sets || []).forEach(function (s, i) {
@@ -1286,7 +1765,7 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
         if (txt) partes.push(s.t + ' ' + txt);
       });
       if (e.nota) { var nota = v(e.id + '_nota'); if (nota) partes.push('nota: ' + nota); }
-      if (partes.length) linhas.push(e.num + ' ' + e.name.split(' (')[0] + ': ' + partes.join(' · '));
+      if (partes.length) ex.push({ fid: e.fid || null, t: e.num + ' ' + e.name.split(' (')[0] + ': ' + partes.join(' · ') });
     });
     var hj = [], obs = [];
     form.forEach(function (f) {
@@ -1295,9 +1774,8 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
       if (f.k === 'area') obs.push(rotuloCurto(f.t) + ': ' + x);
       else hj.push(rotuloCurto(f.t) + ': ' + x);
     });
-    if (hj.length) linhas.push('Como foi hoje: ' + hj.join(' · '));
-    obs.forEach(function (o) { linhas.push(o); });
-    return { txt: linhas.filter(function (l) { return l !== ''; }).join('\n\n'), hoje: usaHoje, d: d };
+    var proprias = ex.filter(function (x) { return !x.fid; }).length + hj.length + obs.length;
+    return { ex: ex, hj: hj, obs: obs, proprias: proprias };
   }
   function copiarTexto(txt, cb) {
     var fallback = function () {
@@ -1347,12 +1825,13 @@ var NOTAS_REGISTRO = '<p><strong>Registro:</strong> anota as reps E/D (ou kg, cm
 
   // scroll-spy (rota ativa)
   function spy() {
-    var lim = document.querySelector('.top').offsetHeight + 24;
+    // a aba acende quando a cabeça do bloco chega perto do topo fixo (como na prancheta: bloco logo abaixo do topo = aba dele)
+    var lim = topH() + 90;
     var cur = null;
     var bs = blocosAtivos();
-    for (var i = 0; i < bs.length; i++) {
+    for (var i = 0; i < bs.length; i++) {  // seção escondida (Como foi hoje na tela Treino) não conta
       var el = document.getElementById(bs[i].id);
-      if (el && el.getBoundingClientRect().top <= lim) cur = bs[i].id;
+      if (el && el.offsetParent !== null && el.getBoundingClientRect().top <= lim) cur = bs[i].id;
     }
     bs.forEach(function (b) {
       var chip = document.getElementById('chip-' + b.id);
