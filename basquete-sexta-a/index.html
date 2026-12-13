@@ -256,31 +256,308 @@
   .pbar { background:#241f2f; }
   .pbar i { background:linear-gradient(90deg,#ff7a45,#c084fc); }
   .top { border-bottom-color:#3a2f4a; }
+
+  /* ===== direção A (Etapa 4, 12/12/2026): por cima do CSS acima — cores do basquete: fundo #0e0c14 · cartão #1a1622 ·
+     campo #241f2f · caixa #211c2b · linha #2e2839 · texto #e8e8ec · apagado #9d9da6 · laranja #ff7a45 · verde de feito
+     #34d399 (o das pranchetas) ===== */
+  :root { --toph:190px; --rnd:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+  section.bloco, .bh, .ex { scroll-margin-top:calc(var(--toph) + 10px); }
+  input[type=number] { -moz-appearance:textfield; appearance:textfield; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  /* topo: nome + linha do treino | arremessos; barra; Treino · Como foi hoje; abas — ao rolar, a linha do título sai */
+  .top { padding:calc(12px + env(safe-area-inset-top)) 16px 10px; margin:0 -14px; border-bottom:1px solid #2e2839; top:calc(-1 * var(--esc, 0px)); }
+  .top-row { align-items:center; gap:10px; min-height:40px; }
+  .tit { flex:1; min-width:0; }  /* não «.tt»: no A essa classe é a do campo de tentativas */
+  .top h1 { flex:none; font-size:22px; font-weight:800; letter-spacing:-.3px; line-height:1.15; color:#e8e8ec; text-shadow:none; }
+  .tsub { font-size:12.5px; color:#9d9da6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tcnt { display:flex; flex-direction:column; align-items:flex-end; line-height:1.1; flex-shrink:0; }
+  .tcnt .prog-txt { font:800 24px var(--rnd); color:#e8e8ec; letter-spacing:-.3px; }
+  .tcnt small { font-size:11.5px; color:#9d9da6; }
+  .pbar { height:4px; border-radius:2px; background:#2e2839; margin:10px 0 0; overflow:hidden; }
+  .pbar.ok i { background:#34d399; }
+  .telas { display:flex; gap:3px; padding:3px; border-radius:12px; background:#211c2b; margin-top:10px; }
+  .telas button {
+    flex:1 1 0; height:38px; border:0; border-radius:9px; background:transparent; color:#9d9da6;
+    font-size:15px; font-weight:600; font-family:inherit; cursor:pointer;
+  }
+  .telas button.on { background:#ff7a45; color:#0e0c14; font-weight:700; }
+  .chips-nav { gap:8px; padding:10px 16px 0; margin:0 -16px; }
+  .chip {
+    display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 13px; border-radius:18px;
+    font-size:14px; font-weight:600; background:#211c2b; border:1px solid #2e2839; color:#e8e8ec;
+  }
+  .chip .dot { width:8px; height:8px; border-radius:4px; background:var(--bc); flex-shrink:0; }
+  .chip .n { font-size:12px; opacity:.7; font-variant-numeric:tabular-nums; }
+  .chip .ck { display:flex; color:#34d399; }
+  .chip .ck svg { width:15px; height:15px; }
+  .chip.feito { color:#9d9da6; }
+  .chip.on { background:#ff7a45; border-color:#ff7a45; color:#0e0c14; }
+  .chip.on .dot { display:none; }
+  .chip.on .ck { color:#0e0c14; }
+  #chip-hj { display:none; }
+  .banner { margin:10px 0 0; border-radius:12px; }
+  /* faixa: relógio da sessão · última sessão */
+  /* R3-01/sugestão 3: faixa em 1 linha (relógio · cinza = data da última sessão · benchmark) */
+  .dia { margin:14px 0 0; font-size:13px; color:#9d9da6; line-height:1.45; font-variant-numeric:tabular-nums;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dia span { display:inline; }
+  #relogio:not(:empty)::after { content:" · "; }
+  .dia b { color:#e8e8ec; font-weight:700; }
+  /* telas: Treino = Abertura + blocos; Como foi hoje = o questionário + Encerrar, Copiar resumo, Limpar */
+  body:not(.hjv) #hj, body:not(.hjv) .foot-btns, body.hjv #abr, body.hjv #app > section.bloco:not(#hj), body.hjv .irhoje,
+  body.hjv details.notas, body.hjv .dia, body.hjv .chips-nav { display:none; }
+  .irhoje {
+    display:flex; align-items:center; gap:12px; width:100%; margin:18px 0 0; padding:12px 16px; min-height:62px;
+    background:#1a1622; border:1px solid #2e2839; border-radius:14px; color:#e8e8ec; text-align:left;
+    font-family:inherit; cursor:pointer;
+  }
+  .irhoje span { flex:1; display:flex; flex-direction:column; gap:2px; }
+  .irhoje b { font-size:15.5px; font-weight:700; }
+  .irhoje small { font-size:12.5px; color:#9d9da6; }
+  .irhoje .chev { transform:rotate(-90deg); color:#ff7a45; flex-shrink:0; }
+  /* cabeça de bloco: barra da cor + nome + resumo, exercícios do bloco à direita */
+  .bh { margin:24px 0 10px; padding:0; background:none; border-left:0; border-radius:0; justify-content:flex-start; gap:10px; }
+  .bh::before { content:""; width:4px; align-self:stretch; min-height:34px; border-radius:2px; background:var(--acc); flex-shrink:0; }
+  .bh h2 { flex:1; font-size:14px; letter-spacing:.06em; }
+  .bh h2 small { letter-spacing:0; font-size:12.5px; font-weight:500; color:#9d9da6; margin-top:2px; line-height:1.35; }
+  .bcnt { font:700 13px var(--rnd); color:#9d9da6; flex-shrink:0; }
+  #abr .bh { margin-top:18px; }
+  /* card aberto */
+  .ex { border-radius:18px; padding:14px; }
+  .ex.atual, .ex.run { border-color:var(--acc); }
+  .ex.run { box-shadow:0 0 0 1px var(--acc); }
+  .ex-head { align-items:center; gap:10px; }
+  /* nº numa pílula de UMA linha (na prancheta o «2-B» quebrava dentro da bolinha) */
+  .num { min-width:32px; height:30px; padding:0 9px; border-radius:15px; margin-top:0; font:800 13.5px var(--rnd); white-space:nowrap; letter-spacing:-.2px; }
+  .ttl { flex:1; min-width:0; }
+  .ex-head h3 { font-size:17px; font-weight:700; line-height:1.25; letter-spacing:-.2px; text-wrap:balance; }
+  .bads { display:flex; flex-wrap:wrap; align-items:center; gap:5px 8px; margin-top:4px; }
+  .hsub { font-size:13px; font-weight:600; color:#9d9da6; white-space:nowrap; }
+  .bads .bpill { margin:0; vertical-align:0; font-size:11px; padding:2px 7px; border-radius:7px; letter-spacing:.05em; }
+  .done-btn { margin:0; display:flex; align-items:center; justify-content:center; border-radius:12px; }
+  .is-done .done-btn { background:#34d399; border-color:#34d399; color:#0e0c14; }
+  /* capa + dose lado a lado; a dica ocupa a largura toda embaixo */
+  .media { display:grid; grid-template-columns:120px minmax(0, 1fr); column-gap:12px; row-gap:8px; margin:12px 0 0; align-items:start; }
+  .media.sem-img { grid-template-columns:minmax(0, 1fr); }
+  .tbtn {
+    grid-row:1 / span 2; position:relative; width:120px; height:90px; border-radius:12px; overflow:hidden;
+    border:0; padding:0; background:#241f2f; cursor:pointer;
+  }
+  .thumb { width:120px; height:90px; border:0; border-radius:0; display:block; object-fit:cover; }
+  .selo {
+    position:absolute; left:6px; bottom:6px; display:flex; align-items:center; gap:4px; padding:3px 7px 3px 6px;
+    border-radius:7px; background:rgba(10,8,16,.74); color:#fff; font-size:11px; font-weight:700; line-height:1.2;
+  }
+  .selo svg { width:10px; height:10px; }
+  .dose { margin:0; gap:6px; }
+  .dose span { background:#241f2f; border-color:#2e2839; padding:5px 9px; font-size:14px; line-height:1.25; border-radius:8px; text-wrap:balance; }
+  .eqn { font-size:12.5px; color:#9d9da6; line-height:1.4; padding:6px 9px; border:1px dashed #3d3450; border-radius:8px; }
+  .ex .cue { font-size:15px; color:#cfccd8; line-height:1.45; margin:12px 0 0; }
+  .ex .cue b { color:#fff; }
+  /* sequência: barras + «passo n de N» · botão de 60 px: ícone, rótulo da ação, passo e tempo grande */
+  .passos { display:flex; align-items:center; gap:8px; margin:14px 0 10px; }
+  .pbars { flex:1; display:flex; gap:4px; }
+  .pbars i { flex:1 1 0; height:5px; border-radius:3px; background:#2e2839; }
+  .pbars i.f { background:#34d399; }
+  .pbars i.c { background:var(--acc); }
+  .plab { font-size:12px; font-weight:600; color:#9d9da6; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .go {
+    min-height:60px; border-radius:14px; border:2px solid var(--acc); display:flex; align-items:center; gap:12px;
+    padding:9px 16px; text-align:left; font-family:inherit; margin-top:0; color:#e8e8ec; background:transparent;
+  }
+  .media + .cue + .go, .cue + .go { margin-top:12px; }
+  .go.running { font-size:inherit; background:var(--acc); color:#0e0c14; }
+  .gi { display:flex; flex-shrink:0; color:var(--acc); }
+  .gl { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .gk { font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--acc); }
+  .gx { font-size:16px; font-weight:600; line-height:1.3; text-wrap:balance; }
+  .gt { font:800 26px var(--rnd); flex-shrink:0; font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
+  .go.running .gi, .go.running .gk { color:#0e0c14; }
+  .go.paused { background:#211c2b; border-color:#9d9da6; color:#e8e8ec; }
+  .go.paused .gi, .go.paused .gk { color:#e8e8ec; }
+  .is-done .go { border-color:#34d399; color:#e8e8ec; font-size:inherit; }
+  .is-done .go .gi, .is-done .go .gk { color:#34d399; }
+  /* spots: 5 blocos de 72 px, toque = +1 acerto; o da vez com a borda do bloco */
+  .spots { margin:14px 0 2px; border-top:0; padding-top:0; }
+  .sph { font-size:14px; font-weight:700; color:#e8e8ec; padding:0 0 8px; }
+  .sph .stot { font:800 15px var(--rnd); color:var(--acc); }
+  .sgrid { display:flex; gap:6px; }
+  .spot {
+    flex:1 1 0; min-width:0; height:72px; border-radius:12px; border:1px solid #2e2839; background:transparent; color:#e8e8ec;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0; font-family:inherit;
+    cursor:pointer; -webkit-user-select:none; user-select:none; transition:transform .08s;
+  }
+  .spot:active { transform:scale(.95); }
+  .spot .sn { font-size:12px; font-weight:600; color:#9d9da6; white-space:nowrap; }
+  .spot .sv { font:800 19px var(--rnd); font-variant-numeric:tabular-nums; }
+  .spot .sv small { font-size:12px; font-weight:700; color:#9d9da6; }
+  /* sugestão 2: grade de passo já marcado recolhe numa linha (toque abre); aberta de novo, o título fecha */
+  .sline { display:none; width:100%; min-height:48px; align-items:center; gap:8px; padding:6px 12px; margin:0; border-radius:12px;
+    border:1px solid #2e2839; background:#211c2b; color:#e8e8ec; font-family:inherit; font-size:14px; text-align:left; cursor:pointer; }
+  .sline b { font-weight:700; }
+  .sline .sl-n { flex:1; min-width:0; color:#9d9da6; letter-spacing:.06em; font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sline .chev { color:#9d9da6; flex-shrink:0; }
+  .spots.fechada > :not(.sline) { display:none; }
+  .spots.fechada > .sline { display:flex; }
+  .spots.fechada { margin:10px 0 2px; }
+  .spots.reaberta .sph { cursor:pointer; }
+  .spot:not(.ok) .sv { color:#5f586e; }  /* vazio: «–» apagado, o número aparece branco quando tem acerto */
+  .spot.ok { background:#241f2f; }
+  .spot.cur { border:2px solid var(--acc); }
+  .spot.cur .sn { color:var(--acc); }
+  .shelp { font-size:12.5px; color:#9d9da6; line-height:1.4; margin:8px 0 0; }
+  details.sfix { margin:2px 0 0; }
+  details.sfix summary {
+    list-style:none; display:flex; align-items:center; gap:6px; min-height:40px; font-size:13.5px; font-weight:600;
+    color:#ffb08a; cursor:pointer;
+  }
+  details.sfix summary::-webkit-details-marker { display:none; }
+  details.sfix .chev { transition:transform .2s; }
+  details.sfix[open] .chev { transform:rotate(180deg); }
+  .sprow { gap:8px; padding:3px 0; }
+  .sprow .slab { font-size:14px; }
+  .sprow input.ac, .sprow input.tt { flex:none; width:60px; height:44px; padding:0 4px; background:#241f2f; border-radius:10px; font:700 17px var(--rnd); }
+  /* contadores: − e + de 44 px, o número no meio é o campo (o cinza é a última sessão) */
+  .crow { padding:6px 0; }
+  .crow > label { font-size:14px; font-weight:600; color:#cfccd8; }
+  .crow.col { flex-direction:column; align-items:stretch; gap:6px; }
+  .crow.col input.tx { flex:none; width:100%; height:46px; background:#241f2f; border-radius:12px; padding:0 12px; font-size:16px; }
+  .ctr { gap:10px; min-height:58px; padding:4px 0; }
+  .ctr > label { flex:1; min-width:0; line-height:1.3; }
+  .stp { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+  .stp > button {
+    width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; flex-shrink:0; padding:0; -webkit-user-select:none; user-select:none;
+  }
+  .stp .mn { background:#241f2f; border:1px solid #2e2839; color:#cfccd8; }
+  .stp .pl { background:var(--acc); border:0; color:#0e0c14; }
+  .stp > button:active { transform:scale(.94); }
+  .sval { display:flex; align-items:baseline; justify-content:center; min-width:62px; }
+  .sval input.ac {
+    width:40px; height:44px; padding:0; border:0; border-radius:8px; background:transparent; color:#e8e8ec;
+    font:800 23px var(--rnd); text-align:right; font-variant-numeric:tabular-nums;
+  }
+  .sval.so input.ac { width:56px; text-align:center; }
+  .sval input.ac::placeholder { color:#5f586e; font-weight:700; }
+  .sval .den { font:700 13px var(--rnd); color:#9d9da6; }
+  .cbox { background:#211c2b; border-radius:14px; padding:10px 12px 4px; margin:8px 0 4px; }
+  .cbox .cbt { font-size:14px; font-weight:700; color:#cfccd8; }
+  .cbox .ctr { min-height:52px; }
+  .cbox .ctr > label { color:#9d9da6; }
+  .cbox .stp .mn { background:#0e0c14; }
+  .crow .stot { font:800 17px var(--rnd); }
+  /* escolhas (protocolo, teste, «não fiz hoje»): rótulo em cima, botões largos */
+  .seg button { height:44px; padding:0 14px; border-radius:12px; font-size:15px; font-family:inherit; }
+  .seg button.on { background:#ff7a45; border-color:#ff7a45; color:#0e0c14; }
+  .seg-row { flex-direction:column; align-items:stretch; gap:8px; padding:8px 0 2px; }
+  .seg-row .seg { flex-wrap:nowrap; }
+  .seg-row .seg button { flex:1 1 0; }
+  .cnota { font-size:13.5px; line-height:1.45; padding:8px 0 2px; }
+  .cue + .seg-row, .cue + .crow, .cue + .cbox { margin-top:8px; }
+  /* sugestão 4: aviso de travamento no alto do 2-B, no mesmo componente do aviso da sexta (texto + ok) */
+  .ex .trav { margin:12px 0 0; padding:9px 12px; border-radius:12px; border:0; background:#3a2416; color:#ffb08a; font-size:13.5px; }
+  .ex .trav button { border-color:#ffb08a; color:#ffb08a; }
+  .hist { border-radius:12px; }
+  details.how { margin-top:12px; border-top-color:#2e2839; }
+  details.how summary { font-size:14px; gap:8px; }
+  details.how summary::before { content:none; }
+  details.how summary span { flex:1; }
+  details.how .chev { color:#9d9da6; transition:transform .2s; }
+  details.how[open] .chev { transform:rotate(180deg); }
+  /* Abertura: o 1º card — modo, ênfase, feedback, joelho e a ordem de corte */
+  .abr-cue { margin-top:10px; }
+  .abr-sub { display:block; font-size:13px; color:#9d9da6; font-weight:400; margin-top:4px; }
+  .hdrbox { background:none; border:0; border-radius:0; padding:0; margin:14px 0 0; gap:14px; }
+  .modo-row { flex-direction:column; align-items:stretch; gap:8px; }
+  .modo-row > label, .hdrbox .frow > label { font-size:14px; font-weight:600; color:#cfccd8; }
+  .modo-row .seg { gap:6px; }
+  .modo-row .seg button { height:46px; padding:0 4px; font-size:15px; }
+  .modo-desc { font-size:13px; color:#9d9da6; line-height:1.4; margin-top:-6px; }
+  .hdrbox .frow { flex-direction:column; align-items:stretch; gap:6px; }
+  .hdrbox .frow .antes { white-space:normal; }
+  .hdrbox .frow.col input[type=text] { height:46px; background:#241f2f; border-radius:12px; padding:0 12px; font-size:16px; font-weight:600; }
+  .hdrbox .frow input[type=number] { width:120px; height:48px; background:#241f2f; border-radius:12px; font:700 19px var(--rnd); }
+  .hdrbox .dica { padding:10px 12px; border-radius:0 12px 12px 0; border-left:3px solid #9aa3c7; background:#211c2b; font-size:13px; line-height:1.45; }
+  /* exercício feito = 1 linha (✓, capa pequena, nº · nome, resultado de hoje); toque abre o card de novo */
+  .drow { display:none; }
+  .ex.is-done:not(.aberto) { padding:0; opacity:1; border-radius:14px; margin-bottom:8px; }
+  .ex.is-done:not(.aberto) > :not(.drow) { display:none; }
+  .ex.is-done:not(.aberto) > .drow { display:flex; }
+  .drow {
+    width:100%; min-height:52px; align-items:center; gap:10px; padding:6px 12px; background:transparent; border:0;
+    color:#9d9da6; text-align:left; cursor:pointer; font-size:15px; font-family:inherit;
+  }
+  .dck {
+    width:28px; height:28px; border-radius:14px; background:#34d399; color:#0e0c14; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .dck svg { width:16px; height:16px; }
+  .dimg { width:44px; height:33px; object-fit:cover; border-radius:6px; flex-shrink:0; }
+  .dnm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dnm b { font-weight:700; }
+  .dx { font-size:13px; white-space:nowrap; flex-shrink:0; max-width:40%; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+  .ex.is-done.aberto { opacity:.88; }
+  .ex.aberto .ttl { cursor:pointer; }
+  /* Como foi hoje: pergunta em cima, campo embaixo */
+  #hj .frm { gap:14px; margin-top:0; }
+  .frm .frow { flex-direction:column; align-items:stretch; gap:6px; }
+  .frm .frow label { font-size:14px; color:#aeaab8; line-height:1.35; }
+  .frm .frow input[type=number] { width:120px; height:48px; background:#241f2f; border-radius:10px; font:700 19px var(--rnd); }
+  .frm .frow input[type=text] { width:100%; flex:none; height:48px; background:#241f2f; border-radius:10px; }
+  /* fim: Encerrar (principal), Copiar resumo, Limpar na tela Como foi hoje; Notas, versão e links no fim */
+  .foot { margin-top:24px; }
+  .foot-btns { align-items:stretch; }
+  .foot .reset { min-height:52px; border-radius:14px; font-size:16px; background:#ff7a45; border:0; color:#0e0c14; }
+  .foot .copiar { min-height:48px; border-radius:14px; font-size:15px; }
+  .foot-info { margin-top:18px; }
+  .resumo-box { font-size:16px; }  /* caixa de reserva do Copiar resumo também sem zoom (≥ 16 px) */
 </style>
 </head>
 <body>
 
 <div class="top">
   <div class="top-row">
-    <h1>🏀 SEX · TREINO A <small>— Shooting + Handle</small></h1>
-    <span class="prog-txt" id="progTxt">0/109 arremessos</span>
+    <div class="tit"><h1>Treino A</h1><div class="tsub">sexta · Praça 01 · shooting + handle</div></div>
+    <div class="tcnt"><span class="prog-txt" id="progTxt">0/109</span><small>arremessos</small></div>
   </div>
-  <div class="top-sub" id="relogio"></div>
+  <div class="pbar"><i id="pbar"></i></div>
+  <div class="telas"><button type="button" class="on" id="telaTreino" aria-pressed="true">Treino</button><button type="button" id="telaHoje" aria-pressed="false">Como foi hoje</button></div>
   <nav class="chips-nav" id="chipsNav"></nav>
   <div class="banner" id="banner" hidden><span id="banTxt"></span><button type="button" id="banOk" aria-label="dispensar aviso">ok</button></div>
-  <div class="pbar"><i id="pbar"></i></div>
 </div>
 
-<p class="sub"><strong>«Hoje eu vim sair daqui melhor arremessador e melhor com a bola.»</strong><br>70 min programados · janela 10h00–11h30 · 109 arremessos + EXTRA opcional</p>
-<p class="sub ref" id="refTxt"></p>
+<div class="dia"><span id="relogio"></span><span id="refTxt"></span></div>
 
-<div class="hdrbox" id="hdrbox">
+<section class="bloco" id="abr" style="--acc:#9aa3c7">
+  <div class="bh"><h2>ABERTURA<small>modo do dia + contexto · antes de começar</small></h2><span class="bcnt" id="bcnt-abr"></span></div>
+  <article class="ex" id="abertura">
+    <button class="drow" type="button" aria-label="abrir a abertura de novo"><span class="dck"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="dnm"><b>0</b> · Antes de começar</span><span class="dx"></span></button>
+    <div class="ex-head"><span class="num">0</span><div class="ttl"><h3>Antes de começar</h3></div><button class="done-btn" type="button" aria-label="marcar a abertura feita" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+    <p class="cue abr-cue"><strong>«Hoje eu vim sair daqui melhor arremessador e melhor com a bola.»</strong><span class="abr-sub">70 min programados · janela 10h00–11h30 · 109 arremessos + EXTRA opcional</span></p>
+    <div class="hdrbox" id="hdrbox">
   <div class="modo-row"><label>Modo</label><span class="seg" id="modoSeg"><button type="button" data-v="completa">Completa</button><button type="button" data-v="curta">Curta</button><button type="button" data-v="segunda">Segunda</button></span></div>
   <div class="modo-desc" id="modoDesc"></div>
+  <div class="frow"><label>Joelho de manhã (0–10) <span class="antes">&gt; 3 fecha o EXTRA</span></label><input type="number" inputmode="numeric" min="0" max="10" id="hdr_joelho"></div>
   <div class="frow col"><label>Ênfase técnica da semana <span class="antes">(revisão de domingo)</span></label><input type="text" id="hdr_enfase"></div>
   <div class="frow col"><label>Feedback do personal <span class="antes">(terça)</span></label><input type="text" id="hdr_feedback"></div>
-  <div class="frow"><label>Joelho de manhã (0–10) <span class="antes">&gt; 3 fecha o EXTRA</span></label><input type="number" inputmode="numeric" min="0" max="10" id="hdr_joelho"></div>
   <div class="dica">Apertou o tempo na Completa? Corta nesta ordem: <b>3-B → 4 → 2ª volta do 2-B</b>. Benchmark e lances livres nunca saem.</div>
+</div>
+  </article>
+</section>
+
+<div id="app"></div>
+
+<button type="button" class="irhoje" id="irHoje"><span><b>Como foi hoje</b><small>questionário · Encerrar treino · Copiar resumo</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<div class="foot">
+  <div class="foot-btns">
+    <button class="reset" id="resetBtn" type="button">Encerrar treino de hoje</button>
+    <button class="copiar" id="copiarBtn" type="button">Copiar resumo</button>
+    <button class="copiar" id="limparBtn" type="button">Limpar marcações</button>
+    <button class="copiar" id="desfazerBtn" type="button" hidden>Desfazer limpeza</button>
+  </div>
+  <div class="savemsg" id="saveMsg"></div>
+  <textarea class="resumo-box" id="resumoBox" readonly hidden></textarea>
 </div>
 
 <details class="notas">
@@ -293,8 +570,8 @@
   <p><strong>Modos (o seletor só mostra/esconde cards, nunca apaga dado):</strong> <strong>Completa</strong> — padrão da sexta, ~70 min + extra, tudo · <strong>Curta</strong> — sexta apertada, ~40 min: Bloco 1 reduzido (3 min, movimentos 1, 2 e 5), Bloco 2 só a volta 1, Bloco 5 inteiro (o benchmark permanece); some Bloco 3, Bloco 4 e EXTRA · <strong>Segunda</strong> — não liga mais sozinho às segundas desde a semana v4 (segunda é Treino C + FB2); fica no seletor · card «🔁 Sem Muay», ~45 min: Blocos 1, 2, 3-A e 5-B; some 3-B, 4, o Benchmark e o EXTRA. O benchmark é um por semana, sempre na sexta: rodar na segunda, em condição diferente, quebraria a série — segunda é volume de arremesso, não medição. Se o modo mudar no meio da sessão, o que já foi preenchido continua salvo e volta a aparecer se o modo voltar.</p>
   <p><strong>Ordem de corte se o tempo apertar dentro da Completa:</strong> Bloco 3-B → Bloco 4 → 2ª volta do Bloco 2-B. <strong>Benchmark e lances livres nunca saem.</strong></p>
   <p><strong>Avisos por relógio</strong> (11h05 «vá para o fechamento» · 11h20 o EXTRA some · 11h30 «fim da janela») só valem na sexta e fora do modo Segunda. Em qualquer outro dia — teste, modo Segunda — eles ficam desligados e vale só o tempo decorrido da sessão, que aparece no topo.</p>
-  <p><strong>Registro:</strong> acertos / tentativas por posição (o número à direita já vem com o padrão; só muda se o teste ficou incompleto), contadores e ✓ nos cards. O cinza é a última sessão. Tudo salva a cada toque. <strong>Encerrar treino de hoje</strong> guarda os números como referência cinza, grava o benchmark no histórico do protocolo escolhido e o 2-B no histórico de marcas, e zera a tela. <strong>Copiar resumo</strong> gera o texto no formato da nota 06 pra colar no Notes.</p>
-  <p><strong>Errou um toque?</strong> Toca no ✓ do card pra desmarcar; nos cards de sequência, o número do card volta um passo.</p>
+  <p><strong>Registro:</strong> nos spots, cada toque = +1 acerto (passou do número de bolas, volta pro 0); «digitar acertos / tentativas», embaixo dos spots, abre os campos pra digitar — é lá que muda o número de tentativas, só se o teste ficou incompleto. Contadores com − e + (o − no vazio marca 0). ✓ nos cards. O cinza é a última sessão. Tudo salva a cada toque. <strong>Encerrar treino de hoje</strong> (na tela «Como foi hoje») guarda os números como referência cinza, grava o benchmark no histórico do protocolo escolhido e o 2-B no histórico de marcas, e zera a tela. <strong>Copiar resumo</strong> gera o texto no formato da nota 06 pra colar no Notes.</p>
+  <p><strong>Errou um toque?</strong> Toca no ✓ do card pra desmarcar; nos cards de sequência, o número do card volta um passo. Spot com um toque a mais: continua tocando até voltar ao número certo, ou corrige em «digitar». Card feito encolhe numa linha na hora (pelo último passo ou pelo ✓ do canto): toca nela pra abrir de novo e anotar, e no nome pra fechar.</p>
 </details>
 
 <details class="notas">
@@ -302,19 +579,9 @@
   <div id="resumoBody"></div>
 </details>
 
-<div id="app"></div>
-
-<div class="foot">
-  <div class="foot-btns">
-    <button class="reset" id="resetBtn" type="button">Encerrar treino de hoje</button>
-    <button class="copiar" id="copiarBtn" type="button">Copiar resumo</button>
-    <button class="copiar" id="limparBtn" type="button">Limpar marcações</button>
-    <button class="copiar" id="desfazerBtn" type="button" hidden>Desfazer limpeza</button>
-  </div>
-  <div class="savemsg" id="saveMsg"></div>
-  <textarea class="resumo-box" id="resumoBox" readonly hidden></textarea>
+<div class="foot foot-info">
   <div>SEX · Basquete TREINO A v1 — sexta sem Mobilidade · depois: carb-up 11h30 → GYM FB1 11h45</div>
-  <div><a href="../">Mobilidade</a> · GYM: <a href="../gym-fb2/">FB2 seg</a> · <a href="../gym-fb1/">FB1 sex</a> · <a href="../quarta/">Quarta</a></div>
+  <div><a href="../">Mobilidade</a> · GYM: <a href="../gym-fb1/">FB1</a> · <a href="../gym-fb2/">FB2</a> · <a href="../quarta/">Quarta</a></div>
   <div class="vid-swap">Vídeos: V6 era uma página do jr.nba.com (não vídeo) → trocado pelo vídeo do mesmo drill no canal Jr. NBA («Stationary Crossover Drill»). V10 não existia → «25 Second Drill (4 Full Court Layups)», Teach Hoops, + «Chris Paul Full Court Dribbling Drill», Pro Training. Todos os 11 links validados via oEmbed em 10/09/2026.</div>
 </div>
 <!-- TODO v2 (fora de escopo, não implementar agora): recepção em hop (hoje só entrada 1-2) · relocação/deslocamento antes da recepção · arremesso sob fadiga controlada · 3ª volta como volume fixo · handle estacionário diário em casa (fora do app). -->
@@ -461,6 +728,18 @@ var FORM = [
 // ===================== APP =====================
 (function () {
   var KEY = 'basquete_sexta_a_v1';
+  // direção A: ícones em SVG com currentColor (o ⏸ em texto vira emoji no iOS)
+  var IC = {
+    play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.2-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    vid: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/></svg>',
+    chev: '<svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+    menos: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+    mais: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>'
+  };
+  // capas 4:3 da direção A (uma por card, sem letreiro); o DATA guarda as antigas
+  var CAPA = { prep: 'img/v_I7rv7wwLa8Q_hq2.jpg', calib: 'img/v_zFZEqPFnhPA_hq3.jpg', cs: 'img/v_ecPyYg53Rw8_hq.jpg', est: 'img/v_eVlOZUCT_1c_hq3.jpg', ritmo: 'img/v_0Wwv5nDpL6k_hq.jpg', pull: 'img/v_svkWXtrUQ-U_hq2.jpg', bench: 'img/v_GyAIOrkBfmE_hq2.jpg', ll: 'img/v_lnuZNZPDvaY_hq2.jpg', sprint: 'img/v_ZSXcxOYDfgk_hq2.jpg' };
   var SPOTS = [['ce','Canto E'],['ae','Ala E'],['tp','Topo'],['ad','Ala D'],['cd','Canto D']];
   var MODOS = { completa:'Completa', curta:'Curta', segunda:'Segunda' };
   var MODO_DESC = {
@@ -583,7 +862,7 @@ var FORM = [
   // a sessão teve treino de verdade? (algum card tocado ou campo de card preenchido — cabeçalho e questionário não contam)
   function sessaoTeveTreino(p) {
     var st = p.steps || {}, vals = p.vals || {};
-    return Object.keys(st).some(function (k) { return st[k] && (st[k].done || st[k].i > 0); }) ||
+    return Object.keys(st).some(function (k) { return k !== 'abertura' && st[k] && (st[k].done || st[k].i > 0); }) ||
       Object.keys(vals).some(function (k) { return !/^(hdr_|hj_)/.test(k) && temValor(vals[k]); });
   }
   // fecha uma sessão (virada de dia ou botão Encerrar): completa duração/incompletos, arquiva e registra histórico.
@@ -665,7 +944,7 @@ var FORM = [
   function renderRef() {
     var el = document.getElementById('refTxt');
     var bq = null; ['fiba', 'ref'].forEach(function (k) { (bench[k] || []).forEach(function (e) { if (ant.d && e.d === ant.d) bq = { e: e, k: k }; }); });
-    if (el) el.textContent = ant.d ? 'última sessão: ' + fmtRef(ant.d) + (ant.modo ? ' · ' + rotuloModo(ant.modo) : '') + (bq ? ' · benchmark ' + bq.e.ac + '/' + bq.e.at + ' ' + (bq.k === 'fiba' ? 'FIBA' : 'Ref') + (bq.e.flag === 'incompleto' ? ' (incompleto)' : '') : '') : 'sem referência ainda';
+    if (el) el.innerHTML = ant.d ? 'cinza = <b>' + fmtRef(ant.d) + '</b>' + (bq ? ' · ' + bq.e.ac + '/' + bq.e.at + ' ' + (bq.k === 'fiba' ? 'FIBA' : 'Ref') + (bq.e.flag === 'incompleto' ? ' inc.' : '') : '') : 'sem referência ainda';
   }
   renderRef();
   // aviso: aberto fora do ícone (Safari, link de outro app, Mac) = outra memória, nada fica no app da tela de início
@@ -735,7 +1014,7 @@ var FORM = [
 
   // ---------- render ----------
   var nav = document.getElementById('chipsNav');
-  BLOCOS.forEach(function (b) {
+  [{ id: 'abr', cor: '#9aa3c7', nav: 'Abertura' }].concat(BLOCOS).forEach(function (b) {
     var a = document.createElement('a');
     a.className = 'chip'; a.id = 'chip-' + b.id; a.href = '#' + b.id;
     a.style.setProperty('--bc', b.cor);
@@ -764,28 +1043,47 @@ var FORM = [
       '<span class="seg" id="' + u.k + '"' + (u.toggle ? ' data-toggle="1"' : '') + '>' +
       u.opts.map(function (o) { return '<button type="button" data-v="' + esc(o) + '"' + (v === o ? ' class="on"' : '') + '>' + esc(o) + '</button>'; }).join('') + '</span></div>';
   }
-  function cntHtml(u) {
-    return '<div class="crow"><label>' + u.lab + '</label><span class="cin">' + u.ks.map(function (kk, i) {
-      return (i ? '<span class="x">' + (u.sep || '·') + '</span>' : '') + numInput(kk.k, 'ac', kk.ph || '–');
-    }).join('') + (u.den ? '<span class="den">/ ' + u.den + '</span>' : '') + '</span></div>';
+  // contador: − e + de 44 px em volta do campo (mesmo id; o cinza do placeholder é a última sessão)
+  function stpHtml(kk, den) {
+    return '<span class="stp"' + (den ? ' data-max="' + den + '"' : '') + '><button type="button" class="mn" aria-label="menos um">' + IC.menos + '</button>' +
+      '<span class="sval' + (den ? '' : ' so') + '">' + numInput(kk.k, 'ac', kk.ph || '–') + (den ? '<span class="den">/' + den + '</span>' : '') + '</span>' +
+      '<button type="button" class="pl" aria-label="mais um">' + IC.mais + '</button></span>';
   }
-  // grade de 5 posições: acertos / tentativas (tentativas já vem com o padrão; só muda se ficou incompleto)
+  function cntHtml(u) {
+    if (u.ks.length === 1) return '<div class="crow ctr"><label>' + u.lab + '</label>' + stpHtml(u.ks[0], u.den) + '</div>';
+    // «perdas v1 · D / E / cross» → caixa «perdas v1» com uma linha por campo (D, E, cross)
+    var p = u.lab.split(' · '), subs = (p[1] || '').split('/').map(function (x) { return x.trim(); });
+    if (subs.length !== u.ks.length) subs = u.ks.map(function (_, i) { return String(i + 1); });
+    return '<div class="cbox"><div class="cbt">' + p[0] + '</div>' + u.ks.map(function (kk, i) {
+      return '<div class="crow ctr"><label>' + subs[i] + '</label>' + stpHtml(kk, u.den) + '</div>';
+    }).join('') + '</div>';
+  }
+  // 5 posições em blocos de 72 px: toque = +1 acerto; os campos de antes (acertos / tentativas, mesmos ids) ficam em
+  // «digitar», pra digitar o número ou mudar as tentativas (teste incompleto)
   function spotsHtml(u) {
     var h = '<div class="spots" data-g="' + u.g + '" data-den="' + u.den + '"' + (u.modos ? ' data-modos="' + u.modos.join(' ') + '"' : '') + '>';
-    h += '<div class="sph"><span>' + u.lab + '</span><span class="stot">–/' + (u.den * 5) + '</span></div>';
+    h += '<button type="button" class="sline" aria-label="abrir a grade"></button>';
+    h += '<div class="sph"><span>' + u.lab + '</span><span class="stot">–/' + (u.den * 5) + '</span></div><div class="sgrid">';
+    SPOTS.forEach(function (sp) {
+      h += '<button type="button" class="spot" data-k="' + u.g + '_' + sp[0] + '" data-n="' + sp[1] + '"><span class="sn">' + sp[1] + '</span>' +
+        '<span class="sv">–<small>/' + u.den + '</small></span></button>';
+    });
+    h += '</div><div class="shelp">toque no spot = +1 acerto · depois do ' + u.den + ' volta pro 0</div>';
+    h += '<details class="sfix"><summary>digitar acertos / tentativas' + IC.chev + '</summary>';
     SPOTS.forEach(function (sp) {
       var k = u.g + '_' + sp[0];
       h += '<div class="sprow"><span class="slab">' + sp[1] + '</span>' + numInput(k, 'ac', '–') + '<span class="x">/</span>' + numInput(k + '_t', 'tt', String(u.den), true) + '</div>';
     });
-    if (u.m) h += '<div class="crow"><label>' + u.m.lab + '</label>' + txtInput(u.m.k, u.m.ph) + '</div>';
+    h += '</details>';
+    if (u.m) h += '<div class="crow col"><label>' + u.m.lab + '</label>' + txtInput(u.m.k, u.m.ph) + '</div>';
     return h + '</div>';
   }
   function uiHtml(e) {
     return (e.ui || []).map(function (u) {
-      if (u.t === 'go') return e.steps ? '<button class="go" type="button"></button>' : '';
+      if (u.t === 'go') return e.steps ? '<div class="passos" hidden><div class="pbars"></div><span class="plab"></span></div><button class="go" type="button"></button>' : '';
       if (u.t === 'spots') return spotsHtml(u);
       if (u.t === 'cnt') return cntHtml(u);
-      if (u.t === 'txt') return '<div class="crow"><label>' + u.lab + '</label>' + txtInput(u.k, u.ph) + '</div>';
+      if (u.t === 'txt') return '<div class="crow col"><label>' + u.lab + '</label>' + txtInput(u.k, u.ph) + '</div>';
       if (u.t === 'seg') return segHtml(u);
       if (u.t === 'nota') return '<p class="cnota">' + u.h + '</p>';
       if (u.t === 'calc') return '<div class="crow"><label>' + u.lab + '</label><span class="stot" id="' + u.id + '">–</span></div>';
@@ -801,29 +1099,40 @@ var FORM = [
     sec.style.setProperty('--acc', b.cor);
     var head = document.createElement('div');
     head.className = 'bh';
-    head.innerHTML = '<h2>' + b.titulo + '<small id="bsub-' + b.id + '">' + b.sub + '</small></h2>';
+    head.innerHTML = '<h2>' + b.titulo + '<small id="bsub-' + b.id + '">' + b.sub + '</small></h2><span class="bcnt" id="bcnt-' + b.id + '"></span>';
     sec.appendChild(head);
     DATA.filter(function (e) { return e.b === b.id; }).forEach(function (e) {
       var art = document.createElement('article');
       art.className = 'ex' + (e.extra ? ' extra' : ''); art.id = e.id;
       var badge = e.badge ? '<span class="bpill" style="color:' + e.badge[1] + ';border-color:' + e.badge[1] + '">' + e.badge[0] + '</span>' : '';
       var chips = e.chips.map(function (c) { return '<span>' + c + '</span>'; }).join('');
-      if (e.eq) chips += '<span class="eq">' + e.eq + '</span>';
-      var media = e.img
-        ? '<div class="media"><img class="thumb" src="' + e.img + '" alt="' + e.name.replace(/"/g, '&quot;') + '" loading="lazy" width="104" height="78">' +
-          '<div class="media-right"><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div></div>'
-        : '<div class="media"><div class="media-right"><div class="dose">' + chips + '</div><p class="cue">' + e.cue + '</p></div></div>';
+      var eq = e.eq ? '<div class="eqn">' + e.eq + '</div>' : '';
+      var img = CAPA[e.id] || e.img;
+      // «Construção do 3PT (catch-and-shoot)» → título «Construção do 3PT» + «catch-and-shoot» embaixo (não quebra no hífen)
+      var nm = e.name.split(' ('), titulo = nm[0], sub = nm[1] ? nm[1].replace(/\)$/, '') : '';
+      var media = img
+        ? '<div class="media"><button type="button" class="tbtn" aria-label="abrir como fazer e o vídeo"><img class="thumb" src="' + img + '" alt="' + esc(titulo) + '" loading="lazy" width="120" height="90">' +
+          '<span class="selo">' + IC.play + 'vídeo</span></button><div class="dose">' + chips + '</div>' + eq + '</div>'
+        : '<div class="media sem-img"><div class="dose">' + chips + '</div>' + eq + '</div>';
       var linksHtml = '';
       if (e.links.length) {
         linksHtml = '<div class="links"><div class="lh">Vídeos</div>' +
           e.links.map(function (l) { return '<a href="' + l.u + '" target="_blank" rel="noopener">' + l.t + '</a>'; }).join('') + '</div>';
       }
       art.innerHTML =
-        '<div class="ex-head"><span class="num">' + e.num + '</span><h3>' + e.name + badge + '</h3>' +
-        '<button class="done-btn" type="button" aria-label="marcar exercício feito" aria-pressed="false">✓</button></div>' +
-        media + uiHtml(e) +
-        '<details class="how"><summary>Como fazer · vídeo</summary><div class="how-body">' +
+        // a linha que aparece quando o card está feito — toque abre o card de novo
+        '<button class="drow" type="button" aria-label="abrir o exercício de novo"><span class="dck">' + IC.ok + '</span>' +
+        (img ? '<img class="dimg" src="' + img + '" alt="" loading="lazy" width="44" height="33">' : '') +
+        '<span class="dnm"><b>' + e.num + '</b> · ' + titulo + '</span><span class="dx"></span></button>' +
+        '<div class="ex-head"><span class="num">' + e.num + '</span><div class="ttl"><h3>' + titulo + '</h3>' +
+        (sub || badge ? '<div class="bads">' + (sub ? '<span class="hsub">' + sub + '</span>' : '') + badge + '</div>' : '') + '</div>' +
+        '<button class="done-btn" type="button" aria-label="marcar exercício feito" aria-pressed="false">' + IC.ok + '</button></div>' +
+        media + '<p class="cue">' + e.cue + '</p>' + uiHtml(e) +
+        '<details class="how"><summary>' + IC.vid + '<span>Como fazer · vídeo' + (e.links.length > 1 ? 's' : '') + '</span>' + IC.chev + '</summary><div class="how-body">' +
         '<div class="desc">' + e.desc + '</div>' + linksHtml + '</div></details>';
+      // sugestão 4: o aviso de travamento (2-B) vai pro alto do card, logo abaixo do título
+      var tv = art.querySelector('.trav');
+      if (tv) art.insertBefore(tv, art.querySelector('.media'));
       sec.appendChild(art);
     });
     app.appendChild(sec);
@@ -878,6 +1187,7 @@ var FORM = [
       run = null;
       wakeOff();
       renderGo(old);
+      save();
     }
   }
 
@@ -888,27 +1198,38 @@ var FORM = [
     return e.steps;
   }
 
+  function gi(ic) { return '<span class="gi">' + ic + '</span>'; }
+  function gl(k, t) { return '<span class="gl"><span class="gk">' + k + '</span><span class="gx">' + t + '</span></span>'; }
+  function gt(t) { return '<span class="gt">' + t + '</span>'; }
   function renderGo(id) {
     var e = byId[id];
     if (!e.steps) return;
-    var s = stSteps(id), b = goBtn(id);
+    var s = stSteps(id), b = goBtn(id), steps = stepsDe(e), n = steps.length, pas = card(id).querySelector('.passos');
+    card(id).querySelectorAll('.spots').forEach(function (g) { if (!passoFeito(id, g.dataset.g)) gradeAberta[g.dataset.g] = false; });
     b.classList.remove('running', 'paused');
-    if (s.done) { b.textContent = '✓ feito — refazer sequência'; return; }
-    var steps = stepsDe(e), step = steps[Math.min(s.i, steps.length - 1)];
+    pas.hidden = n < 2;
+    if (!pas.hidden) {
+      var f = s.done ? n : Math.min(s.i, n);
+      pas.querySelector('.pbars').innerHTML = steps.map(function (x, j) { return '<i class="' + (j < f ? 'f' : (j === f ? 'c' : '')) + '"></i>'; }).join('');
+      pas.querySelector('.plab').textContent = s.done ? 'feito' : 'passo ' + (f + 1) + ' de ' + n;
+    }
+    if (s.done) { b.innerHTML = gi(IC.ok) + gl('feito', 'refazer a sequência'); return; }
+    var step = steps[Math.min(s.i, n - 1)];
     if (run && run.id === id) {
       var rem = run.remaining != null ? run.remaining : Math.max(0, Math.ceil((run.end - Date.now()) / 1000));
-      b.textContent = (run.remaining != null ? '▶ retomar · ' : '⏸ ') + fmt(rem) + ' · ' + step.t;
+      b.innerHTML = gi(run.remaining != null ? IC.play : IC.pause) + gl(run.remaining != null ? 'pausado · retomar' : 'pausar', step.t) + gt(fmt(rem));
       b.classList.toggle('running', run.remaining == null);
       b.classList.toggle('paused', run.remaining != null);
       return;
     }
-    if (step.s) b.textContent = '▶ ' + step.t + ' — ' + fmt(step.s);
-    else b.textContent = '✓ marcar · ' + step.t;
+    if (step.s) b.innerHTML = gi(IC.play) + gl('começar', step.t) + gt(fmt(step.s));
+    else b.innerHTML = gi(IC.ok) + gl('marcar', step.t);
   }
 
   function renderCard(id) {
     var done = exDone(id);
     card(id).classList.toggle('is-done', done);
+    if (!done) card(id).classList.remove('aberto');
     var db = card(id).querySelector('.done-btn');
     db.setAttribute('aria-pressed', done ? 'true' : 'false');
   }
@@ -931,36 +1252,38 @@ var FORM = [
     });
     return { reg: reg, plan: plan };
   }
+  function pintaChip(chip, base, done, tot) {
+    var cheio = tot > 0 && done >= tot;
+    chip.classList.toggle('feito', cheio);
+    chip.innerHTML = (cheio ? '<span class="ck">' + IC.ok + '</span>' : '<span class="dot"></span>') + '<span>' + base + '</span>' +
+      (!cheio && tot > 0 ? '<span class="n">' + done + '/' + tot + '</span>' : '');
+  }
   function progress() {
-    var c = contarArremessos(state.vals, state.modo);
-    document.getElementById('progTxt').textContent = c.reg + '/' + c.plan + ' arremessos';
-    document.getElementById('pbar').style.width = (c.plan ? Math.min(100, c.reg / c.plan * 100) : 0) + '%';
+    var c = contarArremessos(state.vals, state.modo), pb = document.getElementById('pbar');
+    document.getElementById('progTxt').textContent = c.reg + '/' + c.plan;
+    pb.style.width = (c.plan ? Math.min(100, c.reg / c.plan * 100) : 0) + '%';
+    pb.parentNode.classList.toggle('ok', c.plan > 0 && c.reg >= c.plan);
+    var ab = exDone('abertura') ? 1 : 0;
+    pintaChip(document.getElementById('chip-abr'), 'Abertura', ab, 1);
+    document.getElementById('bcnt-abr').textContent = ab + '/1';
     BLOCOS.forEach(function (b) {
-      var chip = document.getElementById('chip-' + b.id);
-      var base = chip.dataset.base;
+      if (b.id === 'hj') return;
+      var chip = document.getElementById('chip-' + b.id), base = chip.dataset.base;
       var exs = DATA.filter(function (e) { return e.b === b.id && visivel(e); });
-      if (b.id === 'hj') { chip.textContent = base; return; }
       chip.hidden = !exs.length && !(b.id === 'ex' && state.modo === 'completa');
-      if (!exs.length) { chip.textContent = base; return; }
       var done = exs.filter(function (e) { return exDone(e.id); }).length;
-      chip.textContent = done >= exs.length ? base + ' ✓' : (done > 0 ? base + ' ' + done + '/' + exs.length : base);
+      pintaChip(chip, base, done, exs.length);
+      var bc = document.getElementById('bcnt-' + b.id);
+      if (bc) bc.textContent = exs.length ? done + '/' + exs.length : '';
     });
+    [ABR].concat(DATA).forEach(function (e) { var dx = card(e.id).querySelector('.dx'); if (dx) dx.textContent = resumoCard(e); });
     atualizarTotais();
+    marcaAtual();
   }
 
   function advance(fromId) {
-    var start = 0;
-    if (fromId) {
-      for (var j = 0; j < DATA.length; j++) if (DATA[j].id === fromId) { start = j + 1; break; }
-    }
-    var next = null;
-    for (var k = 0; k < DATA.length; k++) {
-      var e = DATA[(start + k) % DATA.length];
-      if (!exDone(e.id) && visivel(e)) { next = e.id; break; }
-    }
-    if (next) setTimeout(function () {
-      card(next).scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 700);
+    var nx = proxDe(fromId);
+    vaiPara(nx ? nx.id : null);
   }
 
   function flash(id) {
@@ -973,6 +1296,8 @@ var FORM = [
   function completeStep(id, isTimer) {
     var e = byId[id], s = stSteps(id);
     marcarAtividade();
+    ultToque = id;
+    if (zeraSpots(e, stepsDe(e)[s.i])) progress();  // R3-03: a volta marcada zera os spots vazios dela
     s.i++;
     var steps = stepsDe(e);
     var last = s.i >= steps.length;
@@ -980,13 +1305,17 @@ var FORM = [
     flash(id);
     if (last) {
       s.done = true;
+      // R3-04 (decisão do Yan): faltou número → o card fica aberto até mexer em outro card e a tela não vai embora;
+      // com tudo anotado, fecha na hora e leva pro próximo
+      var falta = faltaNumero(e);
+      card(id).classList.toggle('aberto', falta);
       renderCard(id);
       progress();
       save();
       renderGo(id);
-      advance(id);
+      if (!falta) advance(id);
     } else {
-      renderGo(id); save();
+      renderGo(id); progress(); save();  // R3-05: o atual segue o passo · sugestão 2: a grade do passo marcado recolhe
       if (isTimer && e.auto && steps[s.i].s) startTimer(id, steps[s.i].s);
     }
   }
@@ -1006,6 +1335,9 @@ var FORM = [
   }
   function onGo(id) {
     ensureAudio();
+    fechaAbertos(id);
+    ultToque = id;
+    marcaAtual();  // R3-05: começar cronômetro / marcar passo também faz deste o card da vez
     var e = byId[id], s = stSteps(id);
     if (s.done) {
       s.done = false; s.i = 0;
@@ -1059,7 +1391,7 @@ var FORM = [
     DATA.forEach(function (e) {
       var vis = visivel(e), el = card(e.id);
       // card que some, ou cuja lista de passos muda com o modo, não pode ficar com timer rodando
-      if (run && run.id === e.id && (!vis || (trocou && e.filtraCurta))) stopRun();
+      if (run && run.id === e.id && (!vis || (trocou && e.filtraCurta))) { stopRun(); mudou = true; }
       el.hidden = !vis;
       el.querySelectorAll('[data-modos]').forEach(function (x) { x.hidden = x.dataset.modos.split(' ').indexOf(state.modo) < 0; });
       if (e.steps) {
@@ -1081,9 +1413,8 @@ var FORM = [
   }
   function aplicarTudo() { aplicarModo(); progress(); }
   function aplicarRelogio() {
-    var txt = state.t0 ? 'sessão ' + sessaoMin() + ' min' : 'sessão não iniciada';
-    if (relogioAtivo()) txt = '⏰ ' + hhmm(new Date()) + ' · limite 11h30 · ' + txt;
-    else txt = '⏱ ' + txt + (DIA_SEMANA === 5 ? ' · modo Segunda: sem avisos por relógio' : ' · fora da sexta: sem avisos por relógio');
+    // sugestão 3: na sexta (avisos por relógio ligados) o relógio e o limite; nos outros dias o tempo da sessão
+    var txt = relogioAtivo() ? '⏰ ' + hhmm(new Date()) + ' · até 11h30' : '⏱ ' + (state.t0 ? sessaoMin() + ' min' : 'não começou');
     document.getElementById('relogio').textContent = txt;
     var ban = document.getElementById('banner'), m = agoraMin(), qual = null;
     if (relogioAtivo()) {
@@ -1101,9 +1432,33 @@ var FORM = [
 
   // ---------- totais, histórico do benchmark e aviso de travamento ----------
   function atualizarTotais() {
-    document.querySelectorAll('.spots').forEach(function (g) {
-      var den = +g.dataset.den, s = spotSoma(state.vals, g.dataset.g, den);
-      g.querySelector('.stot').textContent = s.n ? s.ac + '/' + s.at + ' · ' + Math.round(s.ac / s.at * 100) + '%' : '–/' + (den * 5);
+    document.querySelectorAll('.ex').forEach(function (c) {
+      var gs = Array.prototype.filter.call(c.querySelectorAll('.spots'), function (g) { return !g.hidden; }), achou = false;
+      gs.forEach(function (g) {
+        var den = +g.dataset.den, s = spotSoma(state.vals, g.dataset.g, den), bs = g.querySelectorAll('.spot'), ult = -1, vazio = -1;
+        g.querySelector('.stot').textContent = s.n ? s.ac + '/' + s.at + ' · ' + Math.round(s.ac / s.at * 100) + '%' : '–/' + (den * 5);
+        // sugestão 2: passo desta grade já marcado → recolhe numa linha (toque reabre); a próxima grade sobe pra perto do botão
+        var feita = passoFeito(c.id, g.dataset.g), fechada = feita && !gradeAberta[g.dataset.g];
+        g.classList.toggle('fechada', fechada);
+        g.classList.toggle('reaberta', feita && !fechada);
+        g.querySelector('.sline').innerHTML = '<b>' + nomeGrade(g) + '</b><span>' + (s.n ? s.ac + '/' + s.at : '–/' + (den * 5)) + '</span>' +
+          '<span class="sl-n">' + SPOTS.map(function (sp) { var v = state.vals[g.dataset.g + '_' + sp[0]]; return temValor(v) ? esc(v) : '–'; }).join(' ') + '</span>' + IC.chev;
+        if (fechada) return;  // recolhida não disputa o «spot da vez»
+        Array.prototype.forEach.call(bs, function (b, i) { if (temValor(state.vals[b.dataset.k])) ult = i; else if (vazio < 0) vazio = i; });
+        var cur = achou || s.n >= bs.length ? -1 : (ult + 1 < bs.length ? ult + 1 : vazio);
+        if (cur >= 0) achou = true;
+        Array.prototype.forEach.call(bs, function (b, i) {
+          var k = b.dataset.k, tem = temValor(state.vals[k]), t = tentativas(state.vals, k, den);
+          b.classList.toggle('ok', tem);
+          b.classList.toggle('cur', i === cur);
+          document.getElementById(k).max = t;  // R3-08: o acerto não passa da tentativa do spot
+          // vazio mostra em cinza a última sessão (acertos / tentativas dela), como o cinza dos contadores
+          var ref = !tem && ant.vals && temValor(ant.vals[k]) ? ant.vals[k] : null;
+          var tr = ref != null && ant.vals && temValor(ant.vals[k + '_t']) ? ant.vals[k + '_t'] : t;
+          b.querySelector('.sv').innerHTML = (tem ? esc(state.vals[k]) : (ref != null ? esc(ref) : '–')) + '<small>/' + (ref != null ? esc(tr) : t) + '</small>';
+          b.setAttribute('aria-label', b.dataset.n + ': ' + (tem ? state.vals[k] + ' de ' + t : 'vazio') + ' — toque = +1 acerto');
+        });
+      });
     });
     var llt = document.getElementById('llTot');
     if (llt) {
@@ -1169,6 +1524,232 @@ var FORM = [
     }).join(' · ') + ' · critério: 20/40 em duas seguidas → avança ~25 cm' : '';
   }
 
+  // ===================== direção A (Etapa 4) =====================
+  // a Abertura é um card de verdade (o 1º): ✓ guardado em state.steps.abertura — não conta como treino (sessaoTeveTreino)
+  var ABR = { id: 'abertura', b: 'abr', num: '0', name: 'Antes de começar', chips: [], ui: [] };
+  byId.abertura = ABR;
+  var ultToque = null, atualId = null;
+  function ordem() { return [ABR].concat(DATA.filter(visivel)); }
+  function idxEm(L, id) { for (var k = 0; k < L.length; k++) if (L[k].id === id) return k; return -1; }
+  function primeiroPendente() { var L = ordem(); for (var k = 0; k < L.length; k++) if (!exDone(L[k].id)) return L[k]; return null; }
+  function proxDe(id) { var L = ordem(); for (var k = idxEm(L, id) + 1; k < L.length; k++) if (!exDone(L[k].id)) return L[k]; return null; }
+  function chavesDe(e) {
+    var ks = [];
+    (e.ui || []).forEach(function (u) {
+      if (u.t === 'cnt') u.ks.forEach(function (kk) { ks.push(kk.k); });
+      else if (u.t === 'spots') { SPOTS.forEach(function (sp) { ks.push(u.g + '_' + sp[0]); }); if (u.m) ks.push(u.m.k); }
+      else if (u.k) ks.push(u.k);
+    });
+    return ks;
+  }
+  function mexeu(e) { return exDone(e.id) || stSteps(e.id).i > 0 || (run && run.id === e.id) || chavesDe(e).some(function (k) { return temValor(state.vals[k]); }); }
+  // «atual» = o último card que você tocou (passo, ✓, spot, contador, campo) se ainda falta; feito, o próximo pendente
+  // depois dele (nunca volta pra trás). Ao abrir: a mesma regra a partir do mais adiantado que tem algo. Nada: o 1º.
+  function marcaAtual() {
+    var L = ordem(), u = ultToque && idxEm(L, ultToque) >= 0 ? byId[ultToque] : null, e = null;
+    if (!u) L.forEach(function (x) { if (mexeu(x)) u = x; });
+    if (!u) { for (var j = 0; j < L.length; j++) if (!exDone(L[j].id)) { e = L[j]; break; } }
+    else e = exDone(u.id) ? (proxDe(u.id) || primeiroPendente()) : u;  // nada depois → o 1º que ficou pra trás (como na Quarta)
+    document.querySelectorAll('.ex.atual').forEach(function (c) { c.classList.remove('atual'); });
+    if (e) card(e.id).classList.add('atual');
+    atualId = e ? e.id : null;
+  }
+  // o que aparece na linha do card feito: o resultado de hoje (spots, contadores); sem nada, a dose
+  function resumoCard(e) {
+    if (e.id === 'abertura') return rotuloModo(state.modo) + (temValor(state.vals.hdr_joelho) ? ' · joelho ' + state.vals.hdr_joelho : '');
+    if (e.id === 'sprint' && temValor(state.vals.sprint_nao)) return 'não fiz hoje';  // R3-07
+    var p = [];
+    (e.ui || []).forEach(function (u) {
+      if (u.t === 'spots') {
+        if (u.modos && u.modos.indexOf(state.modo) < 0) return;
+        var s = spotSoma(state.vals, u.g, u.den);
+        if (s.n) p.push(s.ac + '/' + s.at);
+      } else if (u.t === 'cnt') {
+        var vs = u.ks.map(function (kk) { return state.vals[kk.k]; });
+        if (vs.some(temValor)) p.push(vs.map(function (v) { return temValor(v) ? v : '–'; }).join('/') + (u.den && u.ks.length === 1 ? '/' + u.den : ''));
+      }
+    });
+    // R3-04: card feito com número faltando avisa na linha
+    if (exDone(e.id) && faltaNumero(e)) return (p.length ? p.join(' · ') + ' · ' : '') + 'anotar';
+    return p.length ? p.join(' · ') : (e.chips[0] || '');
+  }
+  // R3-04: algum número do card (contador, spot da grade visível) ainda em branco?
+  function faltaNumero(e) {
+    if (e.id === 'sprint' && temValor(state.vals.sprint_nao)) return false;
+    return (e.ui || []).some(function (u) {
+      if (u.t === 'cnt') return u.ks.some(function (kk) { return !temValor(state.vals[kk.k]); });
+      if (u.t === 'spots') {
+        if (u.modos && u.modos.indexOf(state.modo) < 0) return false;
+        if (u.g === 'bench' && state.vals.bench_flag === 'incompleto') return false;  // RT3-01: incompleto = vazio de propósito
+        return SPOTS.some(function (sp) { return !temValor(state.vals[u.g + '_' + sp[0]]); });
+      }
+      return false;
+    });
+  }
+  // R3-03 (decisão do Yan): marcar a volta (ou o «25 bolas» do benchmark) = as bolas foram arremessadas → spot vazio vira 0
+  var GRADE_DO_PASSO = { 'Volta 1': 'cs_v1', 'Volta 2': 'cs_v2', '25 bolas': 'bench' };
+  function zeraSpots(e, step) {
+    var g = step ? GRADE_DO_PASSO[step.t.split(' · ')[0]] : null, mudou = false;
+    if (!g) return false;
+    // RT3-01 (decisão do Yan): benchmark marcado «incompleto» guarda só as posições feitas (ex.: 5/10), sem zerar as outras
+    if (g === 'bench' && state.vals.bench_flag === 'incompleto') return false;
+    SPOTS.forEach(function (sp) {
+      var k = g + '_' + sp[0];
+      if (!temValor(state.vals[k])) { state.vals[k] = '0'; var inp = document.getElementById(k); if (inp) inp.value = '0'; mudou = true; }
+    });
+    return mudou;
+  }
+  // sugestão 2: a grade do passo já marcado recolhe numa linha; tocar abre (até o passo mudar de novo)
+  var gradeAberta = {};
+  function passoFeito(id, g) {
+    var e = byId[id];
+    if (!e || !e.steps) return false;
+    var st = stSteps(id), passos = stepsDe(e);
+    for (var j = 0; j < passos.length; j++) if (GRADE_DO_PASSO[passos[j].t.split(' · ')[0]] === g) return st.done || st.i > j;
+    return false;
+  }
+  function nomeGrade(g) { var l = g.querySelector('.sph span').textContent; return l.indexOf('Volta') === 0 ? l.split(' · ')[0] : 'Teste'; }
+  // R3-07: «não fiz hoje» = EXTRA resolvido (card feito, linha «não fiz hoje»); desmarcar volta a abrir o card
+  function naoFiz() {
+    var s = stSteps('sprint'), on = temValor(state.vals.sprint_nao);
+    if (run && run.id === 'sprint') stopRun();
+    s.done = on;
+    card('sprint').classList.remove('aberto');
+    renderGo('sprint');
+    renderCard('sprint');
+    if (on) advance('sprint');
+  }
+  // card feito aberto pela linha (pra anotar depois): fecha quando mexe em outro card. O card tocado (exceto) fica parado
+  // na tela: o que fecha em cima dele não empurra a lista.
+  function fechaAbertos(exceto) {
+    var ls = Array.prototype.filter.call(document.querySelectorAll('.ex.aberto'), function (c) { return c.id !== exceto; });
+    if (!ls.length) return;
+    var anc = exceto ? card(exceto) : null, y0 = anc ? anc.getBoundingClientRect().top : 0;
+    ls.forEach(function (c) { c.classList.remove('aberto'); });
+    if (anc) window.scrollBy(0, anc.getBoundingClientRect().top - y0);
+  }
+  function recolhe(id) {
+    var c = card(id);
+    c.classList.remove('aberto');
+    var top = c.getBoundingClientRect().top;
+    if (top < topH() || top > window.innerHeight - 60) c.scrollIntoView({ block: 'center' });
+  }
+  // ao rolar, a linha do título sai e ficam fixos a barra, Treino · Como foi hoje e as abas (.top com top = −linha do
+  // título). --toph = o que fica fixo: as âncoras (abas, próximo card) param logo abaixo dele.
+  var ESC = 0;
+  function topH() { return document.querySelector('.top').offsetHeight - ESC; }
+  function marcaTopo() {
+    var t = document.querySelector('.top'), tr = t.querySelector('.top-row');
+    ESC = Math.max(0, Math.round(tr.getBoundingClientRect().bottom - t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).paddingTop) - 12)));
+    document.documentElement.style.setProperty('--esc', ESC + 'px');
+    document.documentElement.style.setProperty('--toph', topH() + 'px');
+  }
+  marcaTopo();
+  window.addEventListener('resize', marcaTopo);
+  // Treino · Como foi hoje (o questionário, Encerrar, Copiar resumo e Limpar ficam na 2ª tela)
+  var telaTreino = document.getElementById('telaTreino'), telaHoje = document.getElementById('telaHoje'), voltaY = 0;
+  function mostraHoje(h) {
+    if (h === document.body.classList.contains('hjv')) return;
+    if (h) voltaY = window.scrollY;
+    document.body.classList.toggle('hjv', h);
+    telaTreino.classList.toggle('on', !h); telaTreino.setAttribute('aria-pressed', h ? 'false' : 'true');
+    telaHoje.classList.toggle('on', h); telaHoje.setAttribute('aria-pressed', h ? 'true' : 'false');
+    marcaTopo();
+    window.scrollTo(0, h ? 0 : voltaY);
+  }
+  telaTreino.addEventListener('click', function () { mostraHoje(false); });
+  telaHoje.addEventListener('click', function () { mostraHoje(true); });
+  document.getElementById('irHoje').addEventListener('click', function () { mostraHoje(true); });
+  // leva a tela (depois de ver o ✓) pro próximo card: no alto da faixa livre, com a cabeça do bloco ou a linha do
+  // recém-feito logo acima. id null = o botão «Como foi hoje».
+  var vaiT = null;
+  function vaiPara(id) {
+    clearTimeout(vaiT);
+    vaiT = setTimeout(function () { mostra(id, true); }, 450);
+  }
+  function mostra(id, suave) {
+    var c = id ? card(id) : document.getElementById('irHoje');
+    if (!c || c.offsetParent === null) return;  // escondido (tela «Como foi hoje», modo)
+    var cima = topH() + 8, y;
+    if (!id) {
+      var r = c.getBoundingClientRect(), baixo = window.innerHeight - 8;
+      y = r.bottom > baixo ? r.bottom - baixo : (r.top < cima ? r.top - cima : 0);
+    } else {
+      // acima do card: a linha do recém-feito (se houver) e, cabendo, a cabeça do bloco — como na prancheta (bloco · feito · da vez)
+      y = c.getBoundingClientRect().top - cima;
+      var p = c.previousElementSibling, extra = 0;
+      while (p && p.hidden) p = p.previousElementSibling;
+      if (p && p.matches('.ex.is-done:not(.aberto)')) {
+        extra = p.offsetHeight + 8;
+        p = p.previousElementSibling;
+        while (p && p.hidden) p = p.previousElementSibling;
+      }
+      if (p && p.classList.contains('bh') && extra + p.offsetHeight + 10 <= 170) extra += p.offsetHeight + 10;
+      y -= extra;
+    }
+    if (Math.abs(y) > 2) window.scrollBy({ top: y, behavior: suave ? 'smooth' : 'auto' });
+  }
+  // abrir no meio do treino leva pro card da vez; sem nada feito (ou tudo feito), o topo
+  function retoma() {
+    var started = DATA.some(mexeu), allDone = DATA.every(function (e) { return !visivel(e) || exDone(e.id); });
+    if (run) ultToque = run.id;  // R3-05: reabrir com cronômetro correndo (ou pausado) abre no card dele
+    window.scrollTo(0, 0);
+    if (started && !allDone) { marcaAtual(); if (atualId) mostra(atualId, false); }
+  }
+  // contadores − / + e spots: mexem no mesmo campo (mesmo id), que salva e recalcula como se fosse digitado
+  function poe(inp, v) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+  document.querySelectorAll('.stp').forEach(function (sp) {
+    var inp = sp.querySelector('input'), mx = sp.dataset.max ? +sp.dataset.max : 99;
+    sp.querySelector('.mn').addEventListener('click', function () {
+      var v = state.vals[inp.id];
+      poe(inp, !temValor(v) ? '0' : (+v <= 0 ? '' : String(+v - 1)));  // − no vazio = 0; − no 0 = apaga (volta o cinza)
+    });
+    sp.querySelector('.pl').addEventListener('click', function () {
+      var v = state.vals[inp.id];
+      poe(inp, String(!temValor(v) ? 1 : Math.min(mx, +v + 1)));
+    });
+  });
+  document.querySelectorAll('.spot').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.k, g = b.closest('.spots'), v = state.vals[k];
+      var t = tentativas(state.vals, k, +g.dataset.den), n = temValor(v) ? +v + 1 : 1;
+      poe(document.getElementById(k), String(n > t ? 0 : n));  // toque = +1 acerto; passou do nº de bolas → 0
+    });
+  });
+  // sugestão 2: tocar na linha da grade recolhida abre; aberta de novo, tocar no título dela fecha
+  document.querySelectorAll('.spots').forEach(function (g) {
+    var gid = g.dataset.g;
+    g.querySelector('.sline').addEventListener('click', function () { gradeAberta[gid] = true; progress(); });
+    g.querySelector('.sph').addEventListener('click', function () { if (g.classList.contains('reaberta')) { gradeAberta[gid] = false; progress(); } });
+    // R3-08: baixar as tentativas de um spot baixa junto o acerto que passou delas (o input salva logo depois)
+    SPOTS.forEach(function (sp) {
+      var k = gid + '_' + sp[0], a = document.getElementById(k), t = document.getElementById(k + '_t');
+      t.addEventListener('input', function () {
+        var n = +t.value > 0 ? +t.value : +g.dataset.den;
+        a.max = n;
+        if (temValor(state.vals[k]) && +state.vals[k] > n) { state.vals[k] = String(n); a.value = String(n); }
+      });
+    });
+  });
+  // Abertura: ✓ do canto marca/desmarca e encolhe; a linha abre de novo; o nome fecha
+  var abrC = card('abertura');
+  abrC.querySelector('.done-btn').addEventListener('click', function () {
+    ensureAudio();
+    fechaAbertos('abertura');
+    ultToque = 'abertura';
+    abrC.classList.remove('aberto');
+    var s = stSteps('abertura');
+    s.done = !s.done;
+    renderCard('abertura');
+    progress();
+    save();
+  });
+  abrC.querySelector('.drow').addEventListener('click', function () { fechaAbertos('abertura'); abrC.classList.add('aberto'); });
+  [abrC.querySelector('.ttl'), abrC.querySelector('.num')].forEach(function (el) {
+    el.addEventListener('click', function () { if (abrC.classList.contains('aberto') && exDone('abertura')) recolhe('abertura'); });
+  });
+  renderCard('abertura');
+
   // ---------- ligar tudo ----------
   DATA.forEach(function (e) {
     var id = e.id;
@@ -1183,11 +1764,15 @@ var FORM = [
         s.i--;
         tick();
         renderGo(id);
+        progress();
         save();
       });
     }
     card(id).querySelector('.done-btn').addEventListener('click', function () {
       ensureAudio();
+      fechaAbertos(id);
+      ultToque = id;
+      card(id).classList.remove('aberto');  // marcar o card inteiro encolhe na hora
       var done = exDone(id);
       if (run && run.id === id) stopRun();
       var s2 = stSteps(id);
@@ -1198,9 +1783,17 @@ var FORM = [
       progress();
       save();
     });
-    var thumb = card(id).querySelector('.thumb');
+    var thumb = card(id).querySelector('.tbtn');
     var det = card(id).querySelector('details.how');
     if (thumb) thumb.addEventListener('click', function () { det.open = !det.open; });
+    // a linha do feito abre o card; tocar no nome ou no número fecha de novo
+    card(id).querySelector('.drow').addEventListener('click', function () {
+      fechaAbertos(id);
+      card(id).classList.add('aberto');
+    });
+    [card(id).querySelector('.ttl'), card(id).querySelector('.num')].forEach(function (el) {
+      el.addEventListener('click', function () { if (card(id).classList.contains('aberto') && exDone(id)) recolhe(id); });
+    });
     det.querySelectorAll('.how-body a').forEach(function (a) {
       a.addEventListener('click', function () { setTimeout(function () { det.open = false; }, 250); });
     });
@@ -1219,6 +1812,8 @@ var FORM = [
       if (inp.value === '') delete state.vals[inp.id];
       else state.vals[inp.id] = inp.value;
       if (inp.closest('#app') && !inp.closest('#hj')) marcarAtividade();
+      var exq = inp.closest('.ex');
+      if (exq && byId[exq.id]) { ultToque = exq.id; fechaAbertos(exq.id); }
       save();
       if (inp.id === 'hdr_joelho') aplicarTudo(); else progress();
     });
@@ -1232,6 +1827,9 @@ var FORM = [
         else state.vals[seg.id] = v;
         seg.querySelectorAll('button').forEach(function (b2) { b2.classList.toggle('on', state.vals[seg.id] === b2.dataset.v); });
         if (seg.closest('#app') && !seg.closest('#hj')) marcarAtividade();
+        var exq = seg.closest('.ex');
+        if (exq && byId[exq.id]) { ultToque = exq.id; fechaAbertos(exq.id); }
+        if (seg.id === 'sprint_nao') naoFiz();  // R3-07
         save();
         progress();
       });
@@ -1271,7 +1869,7 @@ var FORM = [
   document.getElementById('limparBtn').addEventListener('click', function () {
     var temAlgo = !!run || Object.keys(state.vals).some(function (k) { return k.indexOf('hdr_') !== 0 && temValor(state.vals[k]); }) || DATA.some(function (e) { return exDone(e.id) || stSteps(e.id).i > 0; });
     if (!temAlgo) { msg('nada pra limpar'); return; }
-    if (!confirm('Limpar as marcações de hoje?\n\nPassos, contadores e campos voltam a zero e o timer para. Ênfase, feedback e joelho do topo, a referência cinza e o histórico ficam. Dá pra desfazer no botão que aparece no rodapé.')) return;
+    if (!confirm('Limpar as marcações de hoje?\n\nPassos, contadores e campos voltam a zero e o timer para. Ênfase, feedback e joelho do topo, a referência cinza e o histórico ficam. Dá pra desfazer no botão «Desfazer limpeza», que aparece logo abaixo.')) return;
     stopRun();
     DESFAZER = { q: Date.now(), vals: Object.assign({}, state.vals), steps: JSON.parse(JSON.stringify(state.steps)), travOk: state.travOk, t0: state.t0, t1: state.t1 };
     state.vals = hdrDe(state.vals); state.steps = {}; state.travOk = false; state.t0 = null; state.t1 = null;  // a sessão recomeça do zero, inclusive a duração automática
@@ -1289,11 +1887,9 @@ var FORM = [
   });
   document.getElementById('desfazerBtn').hidden = !DESFAZER;
 
-  // retomar onde parou
-  var started = DATA.some(function (e) { return exDone(e.id) || stSteps(e.id).i > 0; }) ||
-    Object.keys(state.vals).some(function (k) { return k.indexOf('hdr_') !== 0 && temValor(state.vals[k]); });
-  var allDone = DATA.every(function (e) { return !visivel(e) || exDone(e.id); });
-  if (started && !allDone) advance();
+  // retomar onde parou: o card da vez (sem nada feito, o topo)
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  retoma();
 
   // encerrar treino de hoje: arquiva (referência cinza) + histórico (benchmark por protocolo, marcas do 2-B) + zera + recarrega
   document.getElementById('resetBtn').addEventListener('click', function () {
@@ -1418,17 +2014,19 @@ var FORM = [
   }, 30000);
 
   // scroll-spy
-  var secs = BLOCOS.map(function (b) { return document.getElementById(b.id); });
-  var topEl = document.querySelector('.top');
+  var secIds = ['abr'].concat(BLOCOS.map(function (b) { return b.id; }));
   function spy() {
-    var lim = topEl.offsetHeight + 24;
+    var lim = topH() + 90;
     var cur = null;
-    for (var i = 0; i < secs.length; i++) {
-      if (!secs[i].hidden && secs[i].getBoundingClientRect().top <= lim) cur = BLOCOS[i].id;
-    }
-    BLOCOS.forEach(function (b) {
-      var chip = document.getElementById('chip-' + b.id);
-      var on = b.id === cur;
+    secIds.forEach(function (id) {  // seção escondida (modo, Como foi hoje) não conta
+      var el = document.getElementById(id);
+      if (el && el.offsetParent !== null && el.getBoundingClientRect().top <= lim) cur = id;
+    });
+    // no topo da tela Treino (nenhuma cabeça chegou no limite) a aba acesa é a da Abertura, que está à vista
+    if (!cur && document.getElementById('abr').offsetParent !== null) cur = 'abr';
+    secIds.forEach(function (id) {
+      var chip = document.getElementById('chip-' + id);
+      var on = id === cur;
       chip.classList.toggle('on', on);
       if (on) {
         var L = chip.offsetLeft - 10, R = chip.offsetLeft + chip.offsetWidth + 10;
