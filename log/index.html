@@ -347,35 +347,232 @@
   .legend { font-size:12px; color:#aeaeb8; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin:0 4px 0 8px; vertical-align:-1px; }
   .vazio { font-size:13.5px; color:#8e8e96; padding:6px 0; line-height:1.45; }
+  /* ===== direção A «Refinado» (Etapa 6, 14/12/2026): Log semanal — as mesmas peças dos outros apps, na paleta do Log:
+     fundo #101014 · cartão #18181e · campo #212128 · caixa #1d1d24 · linha #2a2a33 · texto #e8e8ec · apagado #9d9da6 ·
+     dourado #fbbf24. Blocos: Joelho dourado · Corpo azul-cinza · Feita azul · Força rosa · Quadra violeta · Leitura verde ===== */
+  :root { --toph:170px; --rnd:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+  section.bloco, .bh, .ex { scroll-margin-top:calc(var(--toph) + 10px); }
+  input[type=number] { -moz-appearance:textfield; appearance:textfield; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  input::placeholder, textarea::placeholder, input.ac::placeholder { color:#6e6e78; }  /* cinza = semana anterior: legível */
+  /* topo: «Log» + semana · ciclo | joelho médio; barra (manhãs anotadas); Semana · Histórico · Gráfico; abas — ao rolar, a linha do título sai */
+  .top { padding:calc(12px + env(safe-area-inset-top)) 16px 10px; margin:0 -14px; border-bottom:1px solid #2a2a33; top:calc(-1 * var(--esc, 0px)); }
+  .top-row { display:flex; align-items:center; gap:10px; min-height:40px; }
+  .tit { flex:1; min-width:0; }
+  .top h1 { flex:none; font-size:22px; font-weight:800; letter-spacing:-.3px; line-height:1.15; color:#e8e8ec; text-shadow:none; }
+  .tsub { font-size:12.5px; color:#9d9da6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+  .tcnt { display:flex; flex-direction:column; align-items:flex-end; line-height:1.1; flex-shrink:0; }
+  .tcnt .prog-txt { font:800 24px var(--rnd); color:#e8e8ec; letter-spacing:-.3px; font-variant-numeric:tabular-nums; }
+  .tcnt small { font-size:11.5px; color:#9d9da6; white-space:nowrap; }
+  .pbw { position:relative; margin:10px 0 0; }
+  .pbar { height:4px; border-radius:2px; background:#2a2a33; margin:0; overflow:hidden; transition:margin .2s; }
+  .pbar i { width:0; background:#fbbf24; }
+  .pmini {
+    position:absolute; right:0; top:50%; transform:translateY(-50%); font-size:12px; line-height:16px; color:#9d9da6;
+    white-space:nowrap; font-variant-numeric:tabular-nums; opacity:0; pointer-events:none; transition:opacity .2s;
+    background:#101014; padding-left:8px;
+  }
+  .pmini b { color:#e8e8ec; font:800 13px var(--rnd); }
+  body.rolou .pmini { opacity:1; }
+  body.rolou .pbw .pbar { margin-right:104px; }
+  body:not(.rolou) .pmini { visibility:hidden; }
+  .telas { display:flex; gap:3px; padding:3px; border-radius:12px; background:#1d1d24; margin-top:10px; }
+  .telas button {
+    flex:1 1 0; height:38px; border:0; border-radius:9px; background:transparent; color:#9d9da6;
+    font-size:15px; font-weight:600; font-family:inherit; cursor:pointer;
+  }
+  .telas button.on { background:#fbbf24; color:#101014; font-weight:700; }
+  /* abas-filtro da Semana: «Todos» + os 6 blocos (bolinha da cor; ✓ = já tem algo anotado) */
+  .chips-nav.abas { position:relative; display:flex; gap:8px; padding:10px 16px 0; margin:0 -16px; overflow-x:auto; scrollbar-width:none; }
+  body:not(.t-semana) .chips-nav.abas { display:none; }
+  .abas .chip {
+    display:inline-flex; align-items:center; gap:6px; height:36px; min-height:0; padding:0 13px; border-radius:18px; flex-shrink:0;
+    font-size:14px; font-weight:600; background:#1d1d24; border:1px solid #2a2a33; color:#e8e8ec; white-space:nowrap;
+  }
+  .abas .chip .dot { width:8px; height:8px; border-radius:4px; background:var(--bc); flex-shrink:0; }
+  .abas .chip .ck { display:none; color:#4ade80; }
+  .abas .chip .ck svg { width:15px; height:15px; display:block; }
+  .abas .chip.feito .ck { display:flex; }
+  .abas .chip.feito .dot { display:none; }
+  .abas .chip.on { background:#fbbf24; border-color:#fbbf24; color:#101014; }
+  .abas .chip.on .dot { display:none; }
+  .abas .chip.on .ck { color:#101014; }
+  /* faixa: ‹ semana atual · cinza = semana anterior › */
+  .wk { display:flex; align-items:center; gap:8px; margin:12px 0 0; }
+  .wk #refTxt { flex:1; min-width:0; text-align:center; font-size:13px; color:#9d9da6; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+  .wk #refTxt b { color:#e8e8ec; font-weight:700; }
+  .wkb { width:44px; height:40px; flex-shrink:0; border-radius:12px; border:1px solid #2a2a33; background:#1d1d24; color:#fbbf24; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer; }
+  .wkb:disabled { opacity:.3; }
+  body.t-historico .wk, body.t-grafico .wk { display:none; }  /* setas de semana só na Semana (no Histórico, toca na semana) */
+  /* aviso de deload/sinais: no começo da página (fora do topo fixo), com o texto inteiro */
+  .banner {
+    position:static; display:flex; align-items:flex-start; gap:10px; margin:12px 0 0; padding:10px 8px 10px 14px; border-radius:14px;
+    background:#3a2e0c; color:#fde68a; font-size:14px; font-weight:700; line-height:1.4; white-space:normal; box-shadow:none;
+    transition:opacity .18s ease;
+  }
+  .banner.saindo { opacity:0; pointer-events:none; }  /* «ok»: o aviso esmaece e sai sem mexer a tela */
+  @media (prefers-reduced-motion: reduce) { .banner { transition:none; } }
+  .banner #banTxt { flex:1; min-width:0; }
+  .banner button { flex-shrink:0; min-width:48px; min-height:44px; border-radius:12px; border:0; background:#fde68a; color:#3a2e0c; font-size:15px; font-weight:800; font-family:inherit; }
+  .banner button:active { background:#fcd34d; }
+  /* cabeça de bloco: barra da cor + nome + resumo */
+  .bh { margin:24px 0 10px; padding:0; background:none; border-left:0; border-radius:0; justify-content:flex-start; gap:10px; }
+  .bh::before { content:""; width:4px; align-self:stretch; min-height:34px; border-radius:2px; background:var(--acc); flex-shrink:0; }
+  .bh h2 { flex:1; font-size:14px; letter-spacing:.06em; color:var(--acc); }
+  .bh h2 small { letter-spacing:0; font-size:12.5px; font-weight:500; color:#9d9da6; margin-top:2px; line-height:1.35; }
+  /* card: nº numa pílula, nome + subtítulo; o card tocado por último ganha a borda da cor do bloco (só a cor muda) */
+  .ex { border-radius:18px; padding:14px; margin-bottom:12px; border-color:#2a2a33; }
+  .ex.atual { border-color:var(--acc); }
+  .ex-head { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+  .num { min-width:32px; height:30px; padding:0 9px; border-radius:15px; margin-top:0; font:800 13.5px var(--rnd); color:#101014; cursor:default; }
+  .ttl { flex:1; min-width:0; }
+  .ex-head h3 { font-size:17px; font-weight:700; line-height:1.25; letter-spacing:-.2px; }
+  .hsub { font-size:13px; font-weight:600; color:#9d9da6; margin-top:2px; line-height:1.35; }
+  /* joelho: 7 células grandes, hoje em dourado */
+  .dias { gap:6px; margin:8px 0 6px; }
+  .dias label { font-size:12px; font-weight:700; color:#9d9da6; letter-spacing:.04em; margin-bottom:5px; }
+  .dias input { height:50px; min-height:0; padding:0; border-radius:12px; background:#212128; border:1px solid #2a2a33; font:800 22px var(--rnd); }
+  .dias input::placeholder { font-weight:700; }
+  .dias .hoje label { color:#fbbf24; }
+  .dias .hoje input { border:2px solid #fbbf24; box-shadow:none; }
+  .media-j { font-size:14px; color:#aeaeb8; padding:2px 0 4px; }
+  .media-j b { color:#fbbf24; }
+  /* linhas: rótulo à esquerda (subtítulo junto), campo de 46 px à direita; textos com rótulo em cima */
+  .crow { padding:6px 0; gap:10px; }
+  .crow > label { font-size:14px; font-weight:600; color:#cfcfd6; line-height:1.35; }
+  .crow label .antes { white-space:normal; font-weight:500; color:#9d9da6; font-size:12.5px; }
+  .crow label .antes.aj { color:#fdba74; font-weight:700; }
+  .crow.frc label .antes { display:block; margin-top:1px; }
+  .crow .cin { gap:6px; }
+  input.ac, .crow .cin input.ac {
+    width:62px; height:46px; padding:0 4px; border-radius:12px; background:#212128; border:1px solid #2a2a33;
+    font:700 19px var(--rnd); color:#e8e8ec; text-align:center; font-variant-numeric:tabular-nums;
+  }
+  input.ac.w, .crow .cin input.ac.w { width:74px; }
+  input.ac:focus, .dias input:focus, .crow textarea:focus, .xrow input.tx:focus { outline:none; border-color:#fbbf24; }
+  span.x, .den { font:700 15px var(--rnd); color:#9d9da6; }
+  .crow.col { gap:6px; }
+  .crow.col textarea.tx2 {
+    width:100%; height:68px; min-height:0; resize:none; background:#212128; border:1px solid #2a2a33; border-radius:12px; padding:10px 12px;
+    font-size:16px; font-weight:600; line-height:1.35; color:#e8e8ec; font-family:inherit;
+  }
+  .crow textarea:not(.tx2) { background:#212128; border-radius:12px; min-height:88px; padding:10px 12px; font-weight:600; line-height:1.4; }
+  /* Não / Sim largos (dor de 24 h, cadência, deload); os de um toque continuam pequenos */
+  .seg button { border-radius:10px; font-family:inherit; }
+  .seg.mini button { min-height:40px; padding:8px 14px; font-size:14px; background:#1d1d24; border:1px solid #2a2a33; color:#cfcfd6; }
+  .seg.big { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .seg.big button { min-height:46px; padding:6px 8px; border-radius:12px; border:1px solid #2a2a33; background:#1d1d24; color:#e8e8ec; font-size:15.5px; font-weight:600; }
+  .seg button.on { background:#fbbf24; border-color:#fbbf24; color:#101014; font-weight:700; }
+  /* Semana feita: dia em cima, botões que ciclam ✓ feito → ⤵ adaptado → ✗ não → vazio (ícones desenhados) */
+  .drow { border-top:1px solid #26262e; padding:10px 0 8px; }
+  .drow:first-child { border-top:0; padding-top:4px; }
+  .dlab { font-size:12px; font-weight:800; color:#9d9da6; letter-spacing:.06em; margin-bottom:7px; }
+  .tgs { gap:7px; }
+  .tg {
+    display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:8px 13px 8px 10px; border-radius:12px;
+    border:1.5px solid #2a2a33; background:#1d1d24; color:#cfcfd6; font-size:14px; font-weight:600; font-family:inherit; line-height:1.25;
+  }
+  .tg::before {
+    content:""; width:17px; height:17px; flex-shrink:0; background:#6e6e78;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='7.5'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='7.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  }
+  .tg.ok { border-color:#4ade80; color:#e8e8ec; background:rgba(74,222,128,.1); }
+  .tg.ok::before { content:""; background:#4ade80; -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  .tg.adapt { border-color:#fbbf24; color:#e8e8ec; background:rgba(251,191,36,.1); }
+  .tg.adapt::before { content:""; background:#fbbf24; -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5h7.5a6 6 0 0 1 6 6V19'/%3E%3Cpath d='M13.5 15.5l4 4 4-4'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5h7.5a6 6 0 0 1 6 6V19'/%3E%3Cpath d='M13.5 15.5l4 4 4-4'/%3E%3C/svg%3E"); }
+  .tg.nao { border-color:#f87171; color:#9d9da6; text-decoration:line-through; background:transparent; }
+  .tg.nao::before { content:""; background:#f87171; -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E"); }
+  .tg.opc { border-style:dashed; }
+  .xw .tg.x { border-radius:12px 0 0 12px; }
+  .xdel { width:40px; min-height:44px; border-radius:0 12px 12px 0; border:1.5px solid #2a2a33; background:#1d1d24; }
+  .tg.x.ok + .xdel { border-color:#4ade80; } .tg.x.adapt + .xdel { border-color:#fbbf24; } .tg.x.nao + .xdel { border-color:#f87171; }
+  .xadd { min-height:44px; border-radius:12px; padding:8px 13px; font-family:inherit; }
+  .addx { margin-top:8px; padding:10px; border-radius:12px; border:1px dashed #3a3a45; }
+  .xchip { border-radius:12px; font-family:inherit; }
+  .xrow input.tx { border-radius:12px; height:46px; min-height:0; }
+  .xok { border-radius:12px; min-height:46px; font-family:inherit; }
+  .sel { gap:8px; margin-top:8px; }
+  .ader { font-size:15px; padding:10px 0 2px; margin-top:8px; }
+  .ader b { font:800 17px var(--rnd); }
+  /* caixas e textos */
+  .ex .cnota { font-size:13.5px; color:#aeaeb8; line-height:1.5; padding:8px 0 2px; }
+  .aviso, .atencao { border-radius:12px; }
+  .saida { border:2px solid #fbbf24; border-radius:14px; padding:6px 12px 10px; margin-top:10px; }
+  .btn {
+    display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin-top:12px; border-radius:14px;
+    border:2px solid #fbbf24; background:transparent; color:#e8e8ec; font-size:15px; font-weight:700; font-family:inherit;
+  }
+  .btn svg { color:#fbbf24; flex-shrink:0; }
+  .btn svg, .wkb svg, .chip svg, .hrow svg { pointer-events:none; }  /* o toque no ícone vale pro botão (o Fechar olha o id do alvo) */
+  /* Histórico: um cartão por semana */
+  .hrow { border-radius:14px; padding:12px 14px; margin:0 0 10px; background:#18181e; border-color:#2a2a33; font-size:13.5px; color:#aeaeb8; line-height:1.55; }
+  .hrow b { font-size:15.5px; font-weight:700; margin-right:6px; }
+  .hrow.on { border-color:#fbbf24; }
+  .hrow .fech { display:inline-flex; align-items:center; gap:3px; color:#4ade80; font-weight:700; font-size:12.5px; vertical-align:1px; }
+  .hrow .fech svg { width:14px; height:14px; }
+  .hrow .antes { font-size:12.5px; }
+  .hrow .okv svg { width:13px; height:13px; vertical-align:-1px; color:#4ade80; }
+  /* Gráfico: card com o valor da semana mais recente no canto, legenda e a regra escrita embaixo */
+  .gval { display:flex; flex-direction:column; align-items:flex-end; line-height:1.05; flex-shrink:0; margin-left:6px; }
+  .gval b { font:800 26px var(--rnd); color:#fbbf24; letter-spacing:-.3px; font-variant-numeric:tabular-nums; }
+  .gval small { font-size:11.5px; color:#9d9da6; font-weight:600; margin-top:3px; white-space:nowrap; }
+  .chart { margin:6px 0 2px; }
+  .chart path { stroke-width:2.5; stroke-linejoin:round; }
+  .chart .grid { stroke:#24242c; }
+  .chart .vl { stroke:#2f2f39; stroke-dasharray:none; }
+  .chart .ref { stroke:#9d9da6; stroke-dasharray:5 4; opacity:.8; }
+  .chart .ref.red { stroke:#f87171; opacity:1; }
+  .chart rect.cur { fill-opacity:.3; stroke:#fbbf24; stroke-width:1.5; stroke-dasharray:4 3; }
+  .chart .ax { font-size:10px; }
+  .chart .lab { font-size:10.5px; }
+  .legend { font-size:12.5px; color:#9d9da6; line-height:1.5; margin-top:6px; }
+  .regra { margin-top:10px; padding:10px 12px; border-radius:12px; background:#1d1d24; font-size:13.5px; color:#cfcfd6; line-height:1.5; }
+  .regra .rg { display:block; font-size:11.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#fbbf24; margin-bottom:2px; }
+  .regra b { color:#e8e8ec; }
+  .vazio { font-size:14px; color:#9d9da6; }
+  /* fim: Copiar esta semana (principal) · Fechar semana · Copiar tudo; Notas, versão e links */
+  .foot { margin-top:26px; }
+  .foot-btns { align-items:stretch; gap:10px; }
+  .foot .copiar.prin { min-height:52px; border-radius:14px; font-size:16px; font-weight:800; background:#fbbf24; border:0; color:#101014; }
+  .foot .reset { min-height:48px; border-radius:14px; font-size:15px; background:transparent; border:2px solid #fbbf24; color:#e8e8ec; }
+  .foot .copiar:not(.prin) { min-height:44px; border-radius:14px; font-size:14px; }
+  .foot-info { margin-top:16px; }
+  .foot-info .ident { font-size:13px; color:#9d9da6; line-height:1.5; margin-bottom:10px; }
+  .foot-info .ident strong { color:#cfcfd6; }
+  details.notas { border-radius:14px; margin-top:18px; }
+  .resumo-box { font-size:16px; }  /* caixa de reserva do Copiar também sem zoom (≥ 16 px) */
+  /* ===== Rodada 6 do revisor (14/12/2026) ===== */
+  #banEsp { margin:0; }  /* R6-03 (b): espaço guardado do aviso que encolheu com a tela no alto */
+  .xw { max-width:100%; }  /* R6-08: o «×» não encolhe com nome comprido */
+  .xw .tg.x { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
+  .xdel { flex:0 0 40px; }
+  .xaviso { margin:8px 0 0; font-size:13.5px; font-weight:700; color:#fdba74; line-height:1.4; }  /* R6-07 */
+  .media-j .aj { color:#fdba74; font-weight:700; }  /* R6-05: aviso do corte no joelho */
+  .crow label .antes.nova { display:block; margin-top:1px; }
+  .drow.hoje .dlab { color:#fbbf24; }  /* sugestão 2 */
+  .gval .adc { display:flex; flex-direction:column; align-items:flex-end; }  /* sugestão 1: aderência no canto do card 3 */
+  .gval .adc b { font:800 19px var(--rnd); color:#fbbf24; letter-spacing:-.2px; white-space:nowrap; }
+  .gval .adc.ok b { color:#4ade80; }
+  .gval .adc small { font-size:11.5px; color:#9d9da6; font-weight:600; margin-top:3px; white-space:nowrap; }
+  body.rolou.outra .pbw .pbar { margin-right:196px; }  /* sugestão 3: a data da semana na ponta da barra */
+  .foot .copiar.prin { font-size:15.5px; line-height:1.25; padding:10px 14px; }  /* sugestão 4: o rótulo diz a semana */
 </style>
 </head>
 <body>
 
 <div class="top">
   <div class="top-row">
-    <h1>📒 LOG <small id="wkTxt"></small></h1>
-    <span class="wknav"><button type="button" id="wkPrev" aria-label="semana anterior">‹</button><button type="button" id="wkNext" aria-label="semana seguinte">›</button></span>
+    <div class="tit"><h1>Log</h1><div class="tsub" id="wkTxt"></div></div>
+    <div class="tcnt"><span class="prog-txt" id="jTop">–</span><small>joelho méd.</small></div>
   </div>
-  <nav class="chips-nav" id="telaSeg"><button type="button" class="chip" data-v="semana" style="--bc:#fbbf24">SEMANA</button><button type="button" class="chip" data-v="historico" style="--bc:#fbbf24">HISTÓRICO</button><button type="button" class="chip" data-v="grafico" style="--bc:#fbbf24">GRÁFICO</button></nav>
-  <nav class="chips-nav sub" id="subNav"><button type="button" class="chip" data-s="joelho" style="--bc:#fbbf24">Joelho</button><button type="button" class="chip" data-s="corpo" style="--bc:#fbbf24">Corpo</button><button type="button" class="chip" data-s="feita" style="--bc:#fbbf24">Feita</button><button type="button" class="chip" data-s="forca" style="--bc:#fbbf24">Força</button><button type="button" class="chip" data-s="quadra" style="--bc:#fbbf24">Quadra</button><button type="button" class="chip" data-s="leitura" style="--bc:#fbbf24">Leitura</button></nav>
-  <div class="banner" id="banner" hidden><span id="banTxt"></span><button type="button" id="banOk" aria-label="dispensar aviso">ok</button></div>
-  <div class="pbar"><i></i></div>
+  <div class="pbw"><div class="pbar"><i id="pbar"></i></div><span class="pmini" id="jMini"><b>–</b> joelho méd.</span></div>
+  <div class="telas" id="telaSeg"><button type="button" data-v="semana">Semana</button><button type="button" data-v="historico">Histórico</button><button type="button" data-v="grafico">Gráfico</button></div>
+  <nav class="chips-nav abas" id="subNav" aria-label="blocos da semana"><button type="button" class="chip" data-s="">Todos</button><button type="button" class="chip" data-s="joelho" style="--bc:#fbbf24"><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="dot"></span>Joelho</button><button type="button" class="chip" data-s="corpo" style="--bc:#9aa3c7"><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="dot"></span>Corpo</button><button type="button" class="chip" data-s="feita" style="--bc:#38bdf8"><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="dot"></span>Feita</button><button type="button" class="chip" data-s="forca" style="--bc:#fb7185"><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="dot"></span>Força</button><button type="button" class="chip" data-s="quadra" style="--bc:#c084fc"><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="dot"></span>Quadra</button><button type="button" class="chip" data-s="leitura" style="--bc:#4ade80"><span class="ck"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="dot"></span>Leitura</button></nav>
 </div>
 
-<p class="sub"><strong>A semana inteira numa linha comparável.</strong><br>Os apps são independentes e continuam assim; aqui entra só o que se compara semana a semana. O placar é a curva do joelho.</p>
-<p class="sub ref" id="refTxt"></p>
-
-<details class="notas">
-  <summary>Notas &amp; regras do log</summary>
-  <p><strong>O que é:</strong> registro manual da semana. «Copiar esta semana» gera o bloco da semana aberta pra colar na nota do mês no Notes; «Copiar tudo» gera o histórico inteiro (mais recente no topo) pra reconstruir a nota quando quiser. Nenhum app é lido; tu digita o que cada export já te mostrou. Placeholder cinza = semana anterior.</p>
-  <p><strong>Joelho de manhã, dia a dia:</strong> é o placar do checkpoint (Hub: «placar = curva de dor do joelho no log»). A célula de <strong>segunda</strong> é o «acordou na segunda» do Treino D. Dor que não acalmou em 24 h é sinal local: <strong>semana seguinte corta quadra primeiro</strong> (saltos de dom &gt; praça sex &gt; plio qua; bloco C fica &gt; volume de lower). Não é deload.</p>
-  <p><strong>Semana feita:</strong> toque cicla ✓ feito → ⤵ adaptado (versão curta, joelho, tempo) → ✗ não → vazio. Aderência = (✓ = 1 · ⤵ = 0,5) sobre os itens planejados da semana: 16 até a semana de 28/09; 14 a partir da de 05/10 (Mobilidade vD.1: sem matinal na segunda e na sexta); 13 a partir da de 26/10 (semana v4: quinta OFF, Treino C + FB2 + fisio na segunda, Treino A + FB1 + fisio na sexta, Copenhagen ter · sáb — coletivos, treino do Embaixadores e jogo são opcionais); 14 a partir da de 09/11 (a quinta volta a ter Mobilidade + Copenhagen). <strong>«+ atividade»</strong> em cada dia registra o que não estava no plano (Pilates, atlética, natação, jogo de rua): entra já como ✓, vale ponto igual, e os nomes que tu já usou aparecem como sugestão de um toque. Atlética e jogo de liga também valem ponto. O total fica no planejado da semana e o percentual trava em 100 %. <strong>Semana válida = 80 % ou mais.</strong></p>
-  <p><strong>Escalas:</strong> onde é dor ou esforço (joelho, fáscia, extensora), 0 = nenhuma e 10 = a pior. Onde é qualidade (sono, energia, stamina, explosão, nota do jogo), 1 = péssimo e 10 = ótimo.</p>
-  <p><strong>Deload:</strong> cada semana válida <strong>fechada</strong> soma 1 ponto; a semana marcada como deload zera o contador. Com <strong>8 pontos</strong>, o app avisa: hora de descarregar (Hub: 50–60 % da carga, mesmo volume) <strong>e reformular o treino</strong> pra ter estímulo novo. Semana pela metade não conta — nela tu descansou.</p>
-  <p><strong>Sinais sistêmicos (Hub):</strong> dois o app detecta nos teus números — energia abaixo de 4 em duas semanas seguidas e carga caindo em duas semanas seguidas em qualquer linha de força; dois tu marca — sono abaixo de 6 h vários dias e FC de repouso alta 3+ dias. <strong>Dois ou mais juntos = deload imediato</strong> (ordem sistêmica: plio &gt; volume dos FBs; o remédio nunca sai). O app mostra, tu decide.</p>
-  <p><strong>Semana:</strong> começa na segunda e vira sozinha. «Fechar semana» marca e já abre a próxima, se tu terminou antes. Semanas antigas continuam editáveis pelas setas ‹ › e pelo HISTÓRICO. <strong>Registro atrasado:</strong> na primeira semana do log, a seta ‹ cria a semana anterior.</p>
-  <p><strong>Gráfico:</strong> últimas 5 semanas (um mês + a atual): joelho diário, aderência, peso, quadra (3PT e enterrada). Desenhado pelo app, sem biblioteca.</p>
-</details>
+<div class="wk"><button type="button" class="wkb" id="wkPrev" aria-label="semana anterior"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="refTxt"></span><button type="button" class="wkb" id="wkNext" aria-label="semana seguinte"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="banner" id="banner" hidden><span id="banTxt"></span><button type="button" id="banOk" aria-label="dispensar aviso">ok</button></div>
+<div id="banEsp" hidden></div>
 
 <section id="tela-semana"></section>
 <section id="tela-historico" hidden></section>
@@ -383,12 +580,28 @@
 
 <div class="foot">
   <div class="foot-btns">
+    <button class="copiar prin" id="copiarBtn" type="button">Copiar esta semana</button>
     <button class="reset" id="fecharBtn" type="button">Fechar semana — abrir a próxima</button>
-    <button class="copiar" id="copiarBtn" type="button">Copiar esta semana</button>
     <button class="copiar" id="copiarTudoBtn" type="button">Copiar tudo (histórico)</button>
   </div>
   <div class="savemsg" id="saveMsg"></div>
   <textarea class="resumo-box" id="resumoBox" readonly hidden></textarea>
+</div>
+
+<details class="notas">
+  <summary>Notas &amp; regras do log</summary>
+  <p><strong>O que é:</strong> registro manual da semana. «Copiar esta semana» gera o bloco da semana aberta pra colar na nota do mês no Notes; «Copiar tudo» gera o histórico inteiro (mais recente no topo) pra reconstruir a nota quando quiser. Nenhum app é lido; tu digita o que cada export já te mostrou. Placeholder cinza = semana anterior.</p>
+  <p><strong>Joelho de manhã, dia a dia:</strong> é o placar do checkpoint (Hub: «placar = curva de dor do joelho no log»). A célula de <strong>segunda</strong> é o «acordou na segunda» do Treino D. Dor que não acalmou em 24 h é sinal local: <strong>semana seguinte corta quadra primeiro</strong> (saltos de dom &gt; praça sex &gt; plio qua; bloco C fica &gt; volume de lower). Não é deload.</p>
+  <p><strong>Semana feita:</strong> toque cicla ✓ feito → ⤵ adaptado (versão curta, joelho, tempo) → ✗ não → vazio. Aderência = (✓ = 1 · ⤵ = 0,5) sobre os itens planejados da semana: 16 até a semana de 28/09; 14 a partir da de 05/10 (Mobilidade vD.1: sem matinal na segunda e na sexta); 13 a partir da de 26/10 (semana v4: quinta OFF, Treino C + FB + fisio num dia, Treino A + FB + fisio no outro, Copenhagen ter · sáb — coletivos, treino do Embaixadores e jogo são opcionais); 14 a partir da de 09/11 (a quinta volta a ter Mobilidade + Copenhagen). <strong>«+ atividade»</strong> em cada dia registra o que não estava no plano (Pilates, atlética, natação, jogo de rua): entra já como ✓, vale ponto igual, e os nomes que tu já usou aparecem como sugestão de um toque. Atlética e jogo de liga também valem ponto. O total fica no planejado da semana e o percentual trava em 100 %. <strong>Semana válida = 80 % ou mais.</strong></p>
+  <p><strong>Escalas:</strong> onde é dor ou esforço (joelho, fáscia, extensora), 0 = nenhuma e 10 = a pior. Onde é qualidade (sono, energia, stamina, explosão, nota do jogo), 1 = péssimo e 10 = ótimo.</p>
+  <p><strong>Deload:</strong> cada semana válida <strong>fechada</strong> soma 1 ponto; a semana marcada como deload zera o contador. Com <strong>8 pontos</strong>, o app avisa: hora de descarregar (Hub: 50–60 % da carga, mesmo volume) <strong>e reformular o treino</strong> pra ter estímulo novo. Semana pela metade não conta — nela tu descansou.</p>
+  <p><strong>Sinais sistêmicos (Hub):</strong> dois o app detecta nos teus números — energia abaixo de 4 em duas semanas seguidas e carga caindo em duas semanas seguidas em qualquer linha de força; dois tu marca — sono abaixo de 6 h vários dias e FC de repouso alta 3+ dias. <strong>Dois ou mais juntos = deload imediato</strong> (ordem sistêmica: plio &gt; volume dos FBs; o remédio nunca sai). O app mostra, tu decide.</p>
+  <p><strong>Semana:</strong> começa na segunda e vira sozinha. «Fechar semana» marca e já abre a próxima, se tu terminou antes. Semanas antigas continuam editáveis pelas setas ‹ › e pelo HISTÓRICO. <strong>Registro atrasado:</strong> na primeira semana do log, a seta ‹ cria a semana anterior.</p>
+  <p><strong>Gráfico:</strong> últimas 5 semanas (um mês + a atual): joelho diário, aderência, peso, quadra (3PT e enterrada). Desenhado pelo app, sem biblioteca.</p>
+</details>
+
+<div class="foot foot-info">
+  <p class="ident"><strong>A semana inteira numa linha comparável.</strong><br>Os apps são independentes e continuam assim; aqui entra só o que se compara semana a semana. O placar é a curva do joelho.</p>
   <div>Log semanal v1 — o Notes continua o arquivo · o placar é o joelho</div>
   <div><a href="../">Mobilidade</a> · GYM: <a href="../gym-fb1/">FB1</a> · <a href="../quarta/">Quarta</a> · <a href="../gym-fb2/">FB2</a></div>
   <div>Basquete: <a href="../treino-b/">Treino B (ter)</a> · <a href="../treino-c/">Treino C (seg)</a> · <a href="../basquete-sexta-a/">Treino A (sex)</a> · <a href="../treino-d/">Treino D (dom)</a></div>
@@ -422,11 +635,11 @@ var FEITA = [
 // na sexta. Ids novos onde o item mudou de dia (seg_c, seg_fb2, seg_fisio, sex_fb1); os ids de antes ficam nas grades antigas.
 // Coletivos, treino do Embaixadores e jogo: opcionais (valem ponto, fora do denominador, como atlética e jogo antes).
 var FEITA_V4 = [
-  { d: 'seg', itens: [['seg_c', 'Treino C'], ['seg_fb2', 'GYM FB2'], ['seg_fisio', 'Fisio']] },
+  { d: 'seg', itens: [['seg_c', 'Treino C'], ['seg_fb2', 'GYM FB'], ['seg_fisio', 'Fisio']] },
   { d: 'ter', itens: [['ter_matB', 'Mobilidade + Copenhagen'], ['ter_b', 'Treino B (personal)']], opc: [['ter_col', 'Coletivo Raposas']] },
   { d: 'qua', itens: [['qua_matA', 'Mobilidade'], ['qua_plio', 'Plio']], extra: 'qua' },
   { d: 'qui', itens: [], off: 'OFF total — descanso' },
-  { d: 'sex', itens: [['sex_a', 'Treino A'], ['sex_fb1', 'GYM FB1'], ['sex_fisio', 'Fisio']], opc: [['sex_col', 'Coletivo Spartans/BW']] },
+  { d: 'sex', itens: [['sex_a', 'Treino A'], ['sex_fb1', 'GYM FB'], ['sex_fisio', 'Fisio']], opc: [['sex_col', 'Coletivo Spartans/BW']] },
   { d: 'sab', itens: [['sab_completa', 'Mobilidade + Copenhagen']], opc: [['sab_emb', 'Treino Embaixadores']] },
   { d: 'dom', itens: [['dom_matB', 'Mobilidade'], ['dom_d', 'Treino D']], extra: 'dom', opc: [['dom_jogo', 'Jogo(s) — Raposas/LBA']] }
 ];
@@ -436,8 +649,9 @@ var GRADE_NOVA_DESDE = '2026-10-05', GRADE_V4_DESDE = '2026-10-26', GRADE_V5_DES
 function grade(k) { return k < GRADE_NOVA_DESDE ? FEITA_V1 : (k < GRADE_V4_DESDE ? FEITA : (k < GRADE_V5_DESDE ? FEITA_V4 : FEITA_V5)); }  // k = segunda da semana, AAAA-MM-DD
 function planejados(k) { var n = 0; grade(k).forEach(function (dia) { n += dia.itens.length; }); return n; }
 var VALIDA_PCT = 80, DELOAD_CICLO = 8, GRAF_SEMANAS = 5;
-var FORCA = [['ag', 'Agachamento livre', 'seg · FB2 · cadência 3 s'], ['rdl', 'RDL', 'seg · FB2'], ['ht', 'Hip thrust', 'seg · FB2'],
-  ['bul', 'Búlgaro', 'sex · FB1 · por perna'], ['sup', 'Supino inclinado halteres', 'sex · FB1'], ['grav', 'Barra fixa / Graviton', 'sex · FB1 · assistência kg — menor é melhor']];
+// Etapa 6 (14/12/2026, decisão do Yan): FB1 e FB2 sem dia fixo — os rótulos perdem o dia; as chaves continuam as mesmas
+var FORCA = [['ag', 'Agachamento livre', 'FB2 · cadência 3 s'], ['rdl', 'RDL', 'FB2'], ['ht', 'Hip thrust', 'FB2'],
+  ['bul', 'Búlgaro', 'FB1 · por perna'], ['sup', 'Supino inclinado halteres', 'FB1'], ['grav', 'Barra fixa / Graviton', 'FB1 · assistência kg — menor é melhor']];
 var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
 
 // ===================== APP =====================
@@ -573,23 +787,38 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
     if (w.v.s_fc === 'sim') out.push('FC de repouso alta 3+ dias');
     return out;
   }
-  function renderBanner() {
+  function renderBanner() { semMexer(renderBanner0); }
+  function renderBanner0() {
     var ban = document.getElementById('banner'), k = state.aberta, c = ciclo(k), s = sinais(k), cs = [];
+    if (!s.length && k >= semanaAtual && state.semanas[addDays(k, -7)]) {  // R6-12
+      var kp = addDays(k, -7), sp = sinais(kp);
+      if (sp.length >= 2) cs.push(['sinp_' + kp, 'semana passada: ' + sp.length + ' sinais sistêmicos (' + sp.join(' · ') + ') — pelo Hub, deload imediato: plio primeiro, depois volume dos FBs. O remédio nunca sai.']);
+    }
     if (s.length >= 2) cs.push(['sin_' + k, s.length + ' sinais sistêmicos esta semana (' + s.join(' · ') + ') — pelo Hub, deload imediato: plio primeiro, depois volume dos FBs. O remédio nunca sai.']);
     if (c >= DELOAD_CICLO) cs.push(['del_' + k, c + ' semanas válidas desde o último deload — hora de descarregar (50–60 % da carga, mesmo volume) e reformular o treino pra ter estímulo novo. Marca «deload» na semana em que fizer.']);
     else if (c === DELOAD_CICLO - 1) cs.push(['pre_' + k, c + ' semanas válidas — a próxima semana válida fecha o ciclo de ' + DELOAD_CICLO + '. Já pensa na reformulação.']);
     var pend = cs.filter(function (x) { return !state.av[x[0]]; })[0];  // dispensar um aviso mostra o próximo, se houver
     if (pend) { ban.dataset.q = pend[0]; document.getElementById('banTxt').textContent = pend[1]; ban.hidden = false; } else ban.hidden = true;
   }
-  document.getElementById('banOk').addEventListener('click', function () { var q = document.getElementById('banner').dataset.q; if (q) state.av[q] = true; save(); renderBanner(); });
+  document.getElementById('banOk').addEventListener('click', function () {  // o aviso esmaece e sai sem mexer a tela (no alto, o lugar dele fica guardado)
+    var ban = document.getElementById('banner'), q = ban.dataset.q, t = Date.now();
+    if (t - (+ban.dataset.t || 0) < 700) return;  // 2º toque rápido no mesmo lugar não dispensa o aviso seguinte
+    ban.dataset.t = t;
+    if (q) state.av[q] = true; save();
+    ban.classList.add('saindo');
+    setTimeout(function () { semMexer(renderBanner0, true); ban.classList.remove('saindo'); }, 180);
+  });
 
   // ---------- componentes ----------
-  function fcard(id, numTxt, name, inner) { return '<article class="ex" id="' + id + '"><div class="ex-head"><span class="num">' + numTxt + '</span><h3>' + name + '</h3></div>' + inner + '</article>'; }
+  function fcard(id, numTxt, name, inner, val) {
+    var p = name.split(' <span class="antes">'), sub = p[1] ? p[1].replace(/<\/span>$/, '').replace(/^·\s*/, '') : '';
+    return '<article class="ex" id="' + id + '"><div class="ex-head"><span class="num">' + numTxt + '</span><div class="ttl"><h3>' + p[0] + '</h3>' + (sub ? '<div class="hsub">' + sub + '</div>' : '') + '</div>' + (val != null ? '<span class="gval">' + val + '</span>' : '') + '</div>' + inner + '</article>';
+  }
   function sec(id, cor, titulo, sub, inner) { return '<section class="bloco" id="sec_' + id + '" style="--acc:' + cor + '"><div class="bh"><h2>' + titulo + '<small>' + sub + '</small></h2></div>' + inner + '</section>'; }
-  function txt(k, lab, ph) { return '<div class="crow col"><label>' + lab + '</label><input class="tx" id="in_' + k + '" type="text" placeholder="' + esc(ph || antVal(k, '')) + '" value="' + esc(v(k)) + '"></div>'; }
+  function txt(k, lab, ph) { return '<div class="crow col"><label>' + lab + '</label><textarea class="tx tx2" id="in_' + k + '" rows="2" placeholder="' + esc(ph || antVal(k, '')) + '">' + esc(v(k)) + '</textarea></div>'; }
   function area(k, lab, ph) { return '<div class="crow col"><label>' + lab + '</label><textarea id="in_' + k + '" placeholder="' + esc(ph || antVal(k, '')) + '">' + esc(v(k)) + '</textarea></div>'; }
-  function num(k, lab, ph, max, step) { return '<div class="crow"><label>' + lab + '</label><input class="ac' + (step ? ' w' : '') + '" id="in_' + k + '" type="number" inputmode="' + (step ? 'decimal' : 'numeric') + '" min="0"' + (max ? ' max="' + max + '"' : '') + (step ? ' step="' + step + '"' : '') + ' placeholder="' + esc(ph || antVal(k, '–')) + '" value="' + esc(v(k)) + '"></div>'; }
-  function inp(k, max, cls) { return '<input class="ac' + (cls ? ' ' + cls : '') + '" id="in_' + k + '" type="number" inputmode="numeric" min="0" max="' + max + '" placeholder="' + esc(antVal(k, '–')) + '" value="' + esc(v(k)) + '">'; }
+  function num(k, lab, ph, max, step) { return '<div class="crow"><label>' + lab + '</label><input class="ac' + (step ? ' w' : '') + '" id="in_' + k + '" type="number" inputmode="' + (step ? 'decimal' : 'numeric') + '" min="0"' + (max ? ' max="' + max + '"' : '') + (step ? ' step="' + step + '"' : '') + ' placeholder="' + esc(String(ph || antVal(k, '–')).replace('.', ',')) + '" value="' + esc(v(k)) + '"></div>'; }
+  function inp(k, max, cls) { return '<input class="ac' + (cls ? ' ' + cls : '') + '" id="in_' + k + '" type="number" inputmode="numeric" min="0" max="' + max + '" placeholder="' + esc(antVal(k, '–').replace('.', ',')) + '" value="' + esc(v(k)) + '">'; }
   function seg(k, opts, cls, toggle) {
     return '<span class="seg ' + (cls || 'row') + '" data-k="' + k + '"' + (toggle ? ' data-toggle="1"' : '') + '>' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '"' + (v(k) === o[0] ? ' class="on"' : '') + '>' + o[1] + '</button>'; }).join('') + '</span>';
   }
@@ -602,9 +831,9 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
     var h = '';
     h += sec('joelho', '#fbbf24', 'JOELHO — O PLACAR', 'de manhã, dia a dia · 0 = sem dor · 10 = pior dor · segunda = «acordou na segunda» do D',
       fcard('c1', '1', 'Joelho de manhã',
-        '<div class="dias">' + DIAS.map(function (d) { var hj = state.aberta === semanaAtual && d[0] === HOJE_DIA; return '<div' + (hj ? ' class="hoje"' : '') + '><label>' + d[0] + (hj ? ' ·' : '') + '</label><input id="in_j_' + d[0] + '" type="number" inputmode="numeric" min="0" max="10" placeholder="' + esc(antVal('j_' + d[0], '–')) + '" value="' + esc(v('j_' + d[0])) + '"></div>'; }).join('') + '</div>' +
+        '<div class="dias">' + DIAS.map(function (d) { var hj = state.aberta === semanaAtual && d[0] === HOJE_DIA; return '<div' + (hj ? ' class="hoje"' : '') + '><label>' + (d[0] === 'sab' ? 'sáb' : d[0]) + '</label><input id="in_j_' + d[0] + '" type="number" inputmode="numeric" min="0" max="10" placeholder="–" value="' + esc(v('j_' + d[0])) + '"></div>'; }).join('') + '</div>' +
         '<p class="media-j" id="mediaJ">' + (mj ? '<b>média ' + fmt1(mj.m) + '</b> · máx ' + mj.max + ' · ' + mj.c + ' dia' + (mj.c > 1 ? 's' : '') : 'sem nota ainda') + '</p>' +
-        '<div class="crow"><label>Dor que não acalmou em 24 h?</label>' + seg('dor24', [['nao', 'Não'], ['sim', 'Sim']], 'row mini') + '</div>' +
+        '<div class="crow col"><label>Dor que não acalmou em 24 h?</label>' + seg('dor24', [['nao', 'Não'], ['sim', 'Sim']], 'row big') + '</div>' +
         (v('dor24') === 'sim' ? txt('dor24_txt', 'Qual dia e o que cortou', 'ex.: qui · cortei os saltos de domingo') + '<div class="atencao">Regra das 24 h (sinal local): semana seguinte corta quadra primeiro — saltos de domingo &gt; praça de sexta &gt; plio de quarta (bloco C fica) &gt; volume de lower. Não é deload.</div>' : '') +
         num('fascia', 'Fáscia plantar <span class="antes">· 0 sem dor · 10 pior</span>', '0–10', 10)));
     h += sec('corpo', '#9aa3c7', 'CORPO', 'uma nota por semana · cinza = semana anterior',
@@ -612,7 +841,7 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
     var fe = grade(state.aberta).map(function (dia) {
       var nome = DIAS.filter(function (d) { return d[0] === dia.d; })[0][1];
       var xs = (w.x || []).map(function (e, i) { return { e: e, i: i }; }).filter(function (o) { return o.e.d === dia.d; });
-      var x = '<div class="drow"><div class="dlab">' + nome + '</div><div class="tgs">' + (dia.off ? '<span class="antes">' + dia.off + '</span>' : '') + dia.itens.map(function (it) { return tg(it[0], it[1]); }).join('') + (dia.opc || []).map(function (it) { return tg(it[0], it[1], true); }).join('') +
+      var x = '<div class="drow' + (state.aberta === semanaAtual && dia.d === HOJE_DIA ? ' hoje' : '') + '"><div class="dlab">' + nome + '</div><div class="tgs">' + (dia.off ? '<span class="antes">' + dia.off + '</span>' : '') + dia.itens.map(function (it) { return tg(it[0], it[1]); }).join('') + (dia.opc || []).map(function (it) { return tg(it[0], it[1], true); }).join('') +
         xs.map(function (o) { return '<span class="xw"><button type="button" class="tg x ' + o.e.s + '" data-x="' + o.i + '">' + esc(o.e.t) + '</button><button type="button" class="xdel" data-x="' + o.i + '" aria-label="tirar">×</button></span>'; }).join('') +
         '<button type="button" class="xadd" data-d="' + dia.d + '">+ atividade</button></div>' +
         '<div class="addx" id="addx_' + dia.d + '" hidden>' + (function () { var sg = sugestoesX(w, dia.d); return sg.length ? '<div class="tgs">' + sg.map(function (t) { return '<button type="button" class="xchip" data-d="' + dia.d + '" data-t="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : ''; })() +
@@ -622,11 +851,11 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
       return x + '</div>';
     }).join('');
     h += sec('feita', '#38bdf8', 'SEMANA FEITA', 'toque cicla ✓ feito · ⤵ adaptado · ✗ não',
-      fcard('c3', '3', 'Aderência', fe + '<p class="ader' + (ad.valida ? ' ok' : '') + '" id="aderTxt">' + aderTxt(ad) + '</p>' + nota('Cada ✓ vale 1 ponto e cada ⤵ vale meio, sobre os <b>' + ad.plan + ' planejados</b> da semana. Atlética, jogo e atividades extras («+ atividade») também valem ponto — são carga de verdade — mas o total fica em ' + ad.plan + ' e o percentual trava em 100 %. <b>Semana válida = 80 % ou mais</b>: é o que soma ponto pro ciclo de deload.')));
+      fcard('c3', '3', 'Aderência', fe + nota('Cada ✓ vale 1 ponto e cada ⤵ vale meio, sobre os <b>' + ad.plan + ' planejados</b> da semana. Atlética, jogo e atividades extras («+ atividade») também valem ponto — são carga de verdade — mas o total fica em ' + ad.plan + ' e o percentual trava em 100 %. <b>Semana válida = 80 % ou mais</b>: é o que soma ponto pro ciclo de deload.'), aderCanto(ad)));
     h += sec('forca', '#fb7185', 'FORÇA', 'carga máxima da semana, com cadência · cinza = semana anterior',
       fcard('c4', '4', 'Kg × reps',
-        FORCA.map(function (f) { return '<div class="crow"><label>' + f[1] + ' <span class="antes">· ' + f[2] + '</span></label><span class="cin">' + inp(f[0] + '_kg', 999, 'w') + '<span class="x">×</span>' + inp(f[0] + '_r', 99) + '</span></div>'; }).join('') +
-        '<div class="crow"><label>Cadência 3 s segurou nos dois FBs?</label>' + seg('cad', [['sim', 'sim'], ['nao', 'não']], 'row mini') + '</div>' +
+        FORCA.map(function (f) { return '<div class="crow frc"><label>' + f[1] + ' <span class="antes">' + f[2] + '</span></label><span class="cin">' + inp(f[0] + '_kg', 999, 'w') + '<span class="x">×</span>' + inp(f[0] + '_r', 99) + '</span></div>'; }).join('') +
+        '<div class="crow col"><label>Cadência 3 s segurou nos dois FBs?</label>' + seg('cad', [['sim', 'sim'], ['nao', 'não']], 'row big') + '</div>' +
         num('ext_dor', 'Extensora isométrica — dor nos 45 s <span class="antes">· 0 sem dor · 10 pior</span>', '0–10', 10) +
         nota('Subiu / manteve / caiu: compara com o cinza. O app não decide progressão — o Hub decide (topo da faixa com cadência em 2 sessões = sobe; cadência quebrada = não subiu).')));
     h += sec('quadra', '#c084fc', 'QUADRA — O LOOP', 'ênfase (D, dom) → segunda (C) → terça (B) → sexta (A) → domingo',
@@ -644,33 +873,45 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
         '<div class="crow"><label>Sono abaixo de 6 h vários dias?</label>' + seg('s_sono', [['sim', 'sim']], 'row mini', true) + '</div>' +
         '<div class="crow"><label>FC de repouso alta 3+ dias?</label>' + seg('s_fc', [['sim', 'sim']], 'row mini', true) + '</div>' +
         '<p class="cnota" id="sinTxt">' + sinTxt(s) + '</p>' +
-        '<div class="crow"><label>Esta semana foi deload?</label>' + seg('deload', [['nao', 'não'], ['sim', 'sim']], 'row mini') + '</div>' +
+        '<div class="crow col"><label>Esta semana foi deload?</label>' + seg('deload', [['nao', 'não'], ['sim', 'sim']], 'row big') + '</div>' +
         '<p class="cnota" id="cicloTxt">' + cicloTxt(c) + '</p>' +
         nota('<b>Ordem de corte (Hub):</b> dor local → saltos dom &gt; praça sex &gt; plio qua (bloco C fica) &gt; volume lower · sistêmico → plio &gt; FBs · o remédio nunca sai (Mobilidade, Copenhagen, bloco C, extensora iso).')) +
-      fcard('c9', '9', 'Saída do domingo', '<div class="saida">' + txt('enfase_prox', 'ÊNFASE DA PRÓXIMA SEMANA <span class="antes">— governa a terça (B) e a sexta (A)</span>', '3–5 palavras') + '</div>' +
-        '<button type="button" class="btn" id="fecharBtn2">' + (w.fechada ? '↺ Reabrir esta semana' : '✓ ' + rotFechar()) + '</button>'));
+      fcard('c9', '9', 'Saída do domingo', '<div class="saida">' + txt('enfase_prox', 'ÊNFASE DA PRÓXIMA SEMANA <span class="antes">— governa a terça (B) e a sexta (A)</span>', '3–5 palavras') + '</div>'));
     document.getElementById('tela-semana').innerHTML = h;
+    if (state.aberta !== renderSemana.k) { renderSemana.k = state.aberta; ATUAL = null; poeEsp(0); }  // outra semana: nada a compensar
+    pintaAtual();
+    tetos();
+    aplicaFiltro();
     renderHead();
   }
   function aderTxt(ad) { return 'Aderência <b>' + String(ad.pts).replace('.', ',') + '/' + ad.plan + ' · ' + ad.pct + ' %</b> <small>· ' + (ad.valida ? 'semana válida pro deload' : (ad.marc ? 'abaixo de 80 % — não conta pro deload' : 'marca os treinos feitos')) + '</small>'; }
   function sinTxt(s) { return '<b>Sinais sistêmicos:</b> ' + (s.length ? s.join(' · ') + (s.length >= 2 ? ' — <b>2 ou mais = deload imediato pelo Hub</b>' : '') : 'nenhum detectado (energia e carga: 2 semanas seguidas; sono e FC: marcados acima)'); }
   function cicloTxt(c) { return '<b>' + c + ' semana' + (c === 1 ? '' : 's') + ' válida' + (c === 1 ? '' : 's') + '</b> fechada' + (c === 1 ? '' : 's') + ' desde o último deload · ciclo de ' + DELOAD_CICLO + (c >= DELOAD_CICLO ? ' — <b>hora de deload e de reformular o treino</b>' : ''); }
   function rotFechar() { var ks = chaves(); return state.aberta === ks[ks.length - 1] ? 'Fechar semana — abrir a próxima' : 'Fechar esta semana'; }
+  // topo: semana · ciclo | joelho médio (a barra enche com as manhãs anotadas); faixa: ‹ semana atual · cinza = semana anterior ›
   function renderHead() {
-    var w = W(), ks = chaves(), i = ks.indexOf(state.aberta);
-    document.getElementById('wkTxt').textContent = '· ' + rotulo(state.aberta) + (w.fechada ? ' ✓' : '');
+    var w = W(), ks = chaves(), i = ks.indexOf(state.aberta), mj = mediaJ(w), jt = mj ? fmt1(mj.m) : '–';
+    document.getElementById('wkTxt').textContent = 'semana ' + rotulo(state.aberta) + ' · ciclo ' + ciclo(state.aberta) + '/' + DELOAD_CICLO;
+    document.getElementById('jTop').textContent = jt;
+    var outra = state.aberta !== semanaAtual;  // sugestão 3: com o topo recolhido, a data da semana quando ela não é a atual
+    document.getElementById('jMini').innerHTML = (outra ? rotulo(state.aberta) + ' · ' : '') + '<b>' + jt + '</b> joelho méd.';
+    document.body.classList.toggle('outra', outra);
+    document.getElementById('pbar').style.width = Math.round((mj ? mj.c : 0) / 7 * 100) + '%';
     document.getElementById('wkPrev').disabled = false;  // na primeira semana, ‹ cria a anterior
     document.getElementById('wkNext').disabled = i >= ks.length - 1;
     document.getElementById('fecharBtn').textContent = w.fechada ? 'Reabrir esta semana' : rotFechar();
-    var mj = mediaJ(w), ad = aderencia(w, state.aberta);
-    document.getElementById('refTxt').textContent = (state.aberta === semanaAtual ? 'semana atual' : (w.fechada ? 'semana fechada' : 'semana aberta')) + (mj ? ' · joelho médio ' + fmt1(mj.m) : '') + (ad.marc ? ' · aderência ' + ad.pct + ' %' : '') + ' · ciclo ' + ciclo(state.aberta) + '/' + DELOAD_CICLO + ' · ' + ks.length + ' semana' + (ks.length > 1 ? 's' : '') + ' no log';
-    document.getElementById('subNav').hidden = state.tela !== 'semana';
+    var st = state.aberta === semanaAtual ? (w.fechada ? 'semana atual · fechada' : 'semana atual') : (w.fechada ? 'semana fechada' : 'semana aberta');
+    document.getElementById('refTxt').innerHTML = '<b>' + st + '</b> · ' + (i > 0 ? 'cinza = ' + fmtD(ks[i - 1]) : 'sem cinza');
+    var kc = kCopiar();  // R6-01 + sugestão 4
+    ROT_COPIAR = 'Copiar a semana ' + rotulo(kc) + (state.semanas[kc].fechada ? ' · fechada' : '');
+    poeRotCopiar();
+    pintaAbas();
     renderBanner();
   }
   function refreshCalc() {
     var w = W(), mj = mediaJ(w), ad = aderencia(w, state.aberta), el;
-    if ((el = document.getElementById('mediaJ'))) el.innerHTML = mj ? '<b>média ' + fmt1(mj.m) + '</b> · máx ' + mj.max + ' · ' + mj.c + ' dia' + (mj.c > 1 ? 's' : '') : 'sem nota ainda';
-    if ((el = document.getElementById('aderTxt'))) { el.innerHTML = aderTxt(ad); el.classList.toggle('ok', ad.valida); }
+    if ((el = document.getElementById('mediaJ')) && !el.dataset.aj) el.innerHTML = mj ? '<b>média ' + fmt1(mj.m) + '</b> · máx ' + mj.max + ' · ' + mj.c + ' dia' + (mj.c > 1 ? 's' : '') : 'sem nota ainda';
+    if ((el = document.getElementById('aderTxt'))) { el.innerHTML = aderIn(ad); el.classList.toggle('ok', ad.valida); }
     if ((el = document.getElementById('sinTxt'))) el.innerHTML = sinTxt(sinais(state.aberta));
     if ((el = document.getElementById('cicloTxt'))) el.innerHTML = cicloTxt(ciclo(state.aberta));
     renderHead();
@@ -681,9 +922,9 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
     var w = state.semanas[k], mj = mediaJ(w), ad = aderencia(w, k), b = [];
     if (mj) b.push('joelho ' + fmt1(mj.m) + ' (máx ' + mj.max + ')');
     if (vw(w, 'dor24') === 'sim') b.push('dor > 24 h');
-    if (ad.marc) b.push('aderência ' + ad.pct + ' %' + (ad.valida ? ' ✓' : ''));
+    if (ad.marc) b.push('aderência ' + ad.pct + ' %' + (ad.valida ? ' <span class="okv">' + IC.ok + '</span>' : ''));
     if ((w.x || []).length) b.push('+' + w.x.length + ' extra' + (w.x.length > 1 ? 's' : ''));
-    if (vw(w, 'peso')) b.push('peso ' + vw(w, 'peso'));
+    if (vw(w, 'peso')) b.push('peso ' + vw(w, 'peso').replace('.', ','));
     if (vw(w, 'bench')) b.push('3PT ' + vw(w, 'bench') + '/25');
     if (vw(w, 'ent_t')) b.push('enterrada ' + (vw(w, 'ent_c') || '–') + '/' + vw(w, 'ent_t'));
     if (vw(w, 'deload') === 'sim') b.push('DELOAD');
@@ -693,56 +934,69 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
   function renderHistorico() {
     var ks = chaves().slice().reverse(), c = ciclo(null);
     var h = '<section class="bloco" style="--acc:#fbbf24"><div class="bh"><h2>HISTÓRICO<small>' + ks.length + ' semana' + (ks.length > 1 ? 's' : '') + ' · toca pra abrir · ' + cicloTxt(c).replace(/<[^>]+>/g, '') + '</small></h2></div>';
-    h += ks.map(function (k) { var w = state.semanas[k], b = linhaSemana(k); return '<button type="button" class="hrow' + (k === state.aberta ? ' on' : '') + '" data-k="' + k + '"><b>' + rotulo(k) + '</b> ' + (w.fechada ? '<span class="fech">✓ fechada</span>' : '<span class="antes">aberta</span>') + (b.length ? '<br>' + b.join(' · ') : '<br><span class="antes">sem registro</span>') + '</button>'; }).join('');
+    h += ks.map(function (k) { var w = state.semanas[k], b = linhaSemana(k); return '<button type="button" class="hrow' + (k === state.aberta ? ' on' : '') + '" data-k="' + k + '"><b>' + rotulo(k) + '</b> ' + (w.fechada ? '<span class="fech">' + IC.ok + 'fechada</span>' : '<span class="antes">aberta</span>') + (b.length ? '<br>' + b.join(' · ') : '<br><span class="antes">sem registro</span>') + '</button>'; }).join('');
     document.getElementById('tela-historico').innerHTML = h + '</section>';
   }
 
   // ---------- TELA GRÁFICO (SVG desenhado pelo app) ----------
   function svgLine(series, o) {
-    var L = 30, R = 8, T = 10, B = 20, Wd = 340, H = o.h || 120, iw = Wd - L - R, ih = H - T - B, nn = Math.max(2, o.n), min = o.min || 0, max = o.max;
-    var X = function (i) { return L + i / (nn - 1) * iw; }, Y = function (val) { return T + ih - (val - min) / (max - min) * ih; };
+    var L = 30, R = 16, T = 18, B = 20, Wd = 340, H = o.h || 120, P = o.pad || 0, iw = Wd - L - R - 2 * P, ih = H - T - B, nn = Math.max(2, o.n), min = o.min || 0, max = o.max;
+    var X = function (i) { return L + P + i / (nn - 1) * iw; }, Y = function (val) { return T + ih - (val - min) / (max - min) * ih; };
     var s = '<svg viewBox="0 0 ' + Wd + ' ' + H + '" width="100%" class="chart">';
-    [min, (min + max) / 2, max].forEach(function (g) { s += '<line class="grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '"/><text class="ax" x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + g + (o.unit || '') + '</text>'; });
+    [min, (min + max) / 2, max].forEach(function (g) { s += '<line class="grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '"/><text class="ax" x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + String(g).replace('.', ',') + (o.unit || '') + '</text>'; });
     (o.vlines || []).forEach(function (i) { s += '<line class="vl" x1="' + X(i) + '" x2="' + X(i) + '" y1="' + T + '" y2="' + (T + ih) + '"/>'; });
-    if (o.ref != null) s += '<line class="ref" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(o.ref) + '" y2="' + Y(o.ref) + '"/>';
+    if (o.ref != null) s += '<line class="' + (o.refc || 'ref') + '" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(o.ref) + '" y2="' + Y(o.ref) + '"/>';
     series.forEach(function (sr) {
       var d = '', last = null;
       sr.pts.forEach(function (p) { if (p.v == null) { last = null; return; } d += (last == null ? 'M' : 'L') + X(p.i).toFixed(1) + ' ' + Y(p.v).toFixed(1) + ' '; last = p; });
       if (d) s += '<path d="' + d + '" fill="none" stroke="' + sr.cor + '" stroke-width="2"/>';
-      sr.pts.forEach(function (p) { if (p.v == null) return; s += '<circle cx="' + X(p.i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="' + (sr.r || 3) + '" fill="' + sr.cor + '"' + (sr.r ? ' stroke="#101014" stroke-width="1.5"' : '') + '/>' + (p.lab != null ? '<text class="lab" x="' + X(p.i).toFixed(1) + '" y="' + (sr.abaixo ? Y(p.v) + 13 : Y(p.v) - 6).toFixed(1) + '" text-anchor="middle" fill="' + sr.cor + '">' + p.lab + '</text>' : ''); });
+      sr.pts.forEach(function (p) {
+        if (p.v == null) { if (p.solo != null) s += '<text class="lab" x="' + X(p.i).toFixed(1) + '" y="' + (T + ih - 5).toFixed(1) + '" text-anchor="middle" fill="' + sr.cor + '">' + p.solo + '</text>'; return; }  // R6-11 (a): só o rótulo, sem ponto
+        var ab = p.ab != null ? p.ab : sr.abaixo;
+        if (ab && Y(p.v) + 13 > T + ih + 2) ab = false;  // R6-11 (b): o rótulo de baixo que cairia em cima da data vai pra cima
+        s += '<circle cx="' + X(p.i).toFixed(1) + '" cy="' + Y(p.v).toFixed(1) + '" r="' + (sr.r || 3) + '" fill="' + sr.cor + '"' + (sr.r ? ' stroke="#101014" stroke-width="1.5"' : '') + '/>' + (p.lab != null ? '<text class="lab" x="' + X(p.i).toFixed(1) + '" y="' + (ab ? Y(p.v) + 13 : Y(p.v) - 6).toFixed(1) + '" text-anchor="middle" fill="' + sr.cor + '">' + p.lab + '</text>' : ''); });
     });
     (o.xlabels || []).forEach(function (x) { s += '<text class="ax" x="' + X(x.i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (x.a || 'middle') + '">' + x.t + '</text>'; });
     return s + '</svg>';
   }
   function svgBars(vals, o) {
-    var L = 30, R = 8, T = 10, B = 20, Wd = 340, H = o.h || 110, iw = Wd - L - R, ih = H - T - B, max = o.max || 100, nn = vals.length, bw = iw / nn;
+    var L = 30, R = 8, T = 18, B = 20, Wd = 340, H = o.h || 118, iw = Wd - L - R, ih = H - T - B, max = o.max || 100, nn = vals.length, bw = iw / nn;
     var Y = function (val) { return T + ih - val / max * ih; };
     var s = '<svg viewBox="0 0 ' + Wd + ' ' + H + '" width="100%" class="chart">';
-    [0, max / 2, max].forEach(function (g) { s += '<line class="grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '"/><text class="ax" x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + g + (o.unit || '') + '</text>'; });
-    if (o.ref != null) s += '<line class="ref" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(o.ref) + '" y2="' + Y(o.ref) + '"/>';
+    [0, max / 2, max].forEach(function (g) { s += '<line class="grid" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '"/><text class="ax" x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + String(g).replace('.', ',') + (o.unit || '') + '</text>'; });
+    if (o.ref != null) s += '<line class="' + (o.refc || 'ref') + '" x1="' + L + '" x2="' + (Wd - R) + '" y1="' + Y(o.ref) + '" y2="' + Y(o.ref) + '"/>';
     vals.forEach(function (b, i) {
       var x = L + i * bw + bw * 0.2, w2 = bw * 0.6;
-      if (b.v != null) s += '<rect x="' + x.toFixed(1) + '" y="' + Y(b.v).toFixed(1) + '" width="' + w2.toFixed(1) + '" height="' + (T + ih - Y(b.v)).toFixed(1) + '" rx="3" fill="' + (b.ok ? '#fbbf24' : '#6b6b78') + '"/><text class="lab" x="' + (x + w2 / 2).toFixed(1) + '" y="' + (Y(b.v) - 4).toFixed(1) + '" text-anchor="middle">' + b.lab + '</text>';
+      if (b.v != null) s += '<rect x="' + x.toFixed(1) + '" y="' + Y(b.v).toFixed(1) + '" width="' + w2.toFixed(1) + '" height="' + (T + ih - Y(b.v)).toFixed(1) + '" rx="3" fill="' + (b.ok ? '#fbbf24' : '#6b6b78') + '"' + (b.cur ? ' class="cur"' : '') + '/><text class="lab" x="' + (x + w2 / 2).toFixed(1) + '" y="' + (Y(b.v) - 4).toFixed(1) + '" text-anchor="middle">' + b.lab + '</text>';
       s += '<text class="ax" x="' + (x + w2 / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + b.x + '</text>';
     });
     return s + '</svg>';
   }
   function renderGrafico() {
-    var ks = chaves().slice(-GRAF_SEMANAS), h = '<section class="bloco" style="--acc:#fbbf24"><div class="bh"><h2>GRÁFICO<small>últimas ' + ks.length + ' semana' + (ks.length > 1 ? 's' : '') + ' · ' + rotulo(ks[0]) + (ks.length > 1 ? ' → ' + rotulo(ks[ks.length - 1]) : '') + '</small></h2></div>';
+    var ks = chaves().slice(-GRAF_SEMANAS), h = '<section class="bloco" style="--acc:#fbbf24"><div class="bh"><h2>GRÁFICO<small>últimas ' + ks.length + ' semana' + (ks.length > 1 ? 's' : '') + ' · ' + rotulo(ks[0]) + (ks.length > 1 ? ' → ' + rotulo(ks[ks.length - 1]) : '') + ' · só conta o que tu digitou</small></h2></div>';
+    function ultimo(f) { for (var i = ks.length - 1; i >= 0; i--) { var r = f(ks[i], state.semanas[ks[i]]); if (r != null) return [r, ks[i]]; } return null; }  // o número do canto = a semana mais recente que tem o dado
+    var uJ = ultimo(function (k, w) { var m = mediaJ(w); return m ? fmt1(m.m) : null; }), uA = ultimo(function (k, w) { var a = aderencia(w, k); return a.marc ? a.pct + ' %' : null; }), uP = ultimo(function (k, w) { var x = vw(w, 'peso'); return x ? x.replace('.', ',') : null; });
     var pts = [], vl = [], xl = [];
     ks.forEach(function (k, wi) { var w = state.semanas[k]; if (wi) vl.push(wi * 7 - 0.5); xl.push({ i: wi * 7 + 3, t: fmtD(k) }); DIAS.forEach(function (d, di) { pts.push({ i: wi * 7 + di, v: temValor(w.v['j_' + d[0]]) ? +w.v['j_' + d[0]] : null }); }); });
     var temJ = pts.some(function (p) { return p.v != null; });
+    var jv = pts.filter(function (p) { return p.v != null; }).map(function (p) { return p.v; }), jmax = jv.length ? Math.min(10, Math.max(6, Math.ceil((Math.max.apply(null, jv) + 1) / 2) * 2)) : 10;  // escala até 6 quando o joelho está baixo (o 3 fica no meio)
     var medias = ks.map(function (k, wi) { var mj = mediaJ(state.semanas[k]); return { i: wi * 7 + 3, v: mj ? Math.round(mj.m * 10) / 10 : null, lab: mj ? fmt1(mj.m) : null }; });
-    h += fcard('g1', '1', 'Joelho de manhã <span class="antes">· dia a dia · 0–10</span>', temJ ? svgLine([{ cor: '#fbbf24', pts: pts }, { cor: '#fde68a', pts: medias, r: 5, abaixo: true }], { n: ks.length * 7, max: 10, vlines: vl, xlabels: xl, ref: 3, h: 130 }) + nota('Pontos pequenos = cada manhã; ponto grande = <b>média da semana</b>. Linha tracejada em 3: acima disso o Treino A fecha o EXTRA e o D olha o modo do dia. Cada divisória é uma segunda-feira.') : '<p class="vazio">Sem nota de joelho ainda. Preenche as 7 células na SEMANA.</p>');
-    var bars = ks.map(function (k) { var w = state.semanas[k], ad = aderencia(w, k); return { v: ad.marc ? ad.pct : null, lab: ad.marc ? ad.pct + ' %' : '', ok: ad.valida, x: fmtD(k) }; });
-    h += fcard('g2', '2', 'Aderência <span class="antes">· % da semana planejada · dourado = válida</span>', svgBars(bars, { max: 100, ref: VALIDA_PCT, unit: '' }) + nota('Linha em 80 %: semana válida soma 1 ponto pro ciclo de deload. ' + cicloTxt(ciclo(null)).replace(/<[^>]+>/g, '') + '.'));
-    var pesos = ks.map(function (k, i) { var w = state.semanas[k]; return { i: i, v: temValor(w.v.peso) ? +w.v.peso : null, lab: temValor(w.v.peso) ? vw(w, 'peso') : null }; });
+    h += fcard('g1', '1', 'Joelho de manhã <span class="antes">· dia a dia · 0–10</span>', temJ ? svgLine([{ cor: '#fbbf24', pts: pts }, { cor: '#fde68a', pts: medias, r: 5, abaixo: true }], { n: ks.length * 7, max: jmax, vlines: vl, xlabels: xl, ref: 3, refc: 'ref red', h: 150 }) +
+      '<p class="legend">Pontos pequenos = cada manhã; ponto grande = <b>média da semana</b>. Tracejado vermelho = 3. Cada divisória é uma segunda-feira.</p>' +
+      regra('O placar do Hub é esta curva. <b>Acima de 3</b> de manhã, o Treino A fecha o EXTRA e o D olha o modo do dia (regra das 24 h). Dor que não acalmou em 24 h: a semana seguinte corta quadra primeiro.') : '<p class="vazio">Sem nota de joelho ainda. Preenche as 7 células na SEMANA.</p>', gv(uJ ? uJ[0] : '–', uJ ? 'média · ' + fmtD(uJ[1]) : 'média'));
+    var bars = ks.map(function (k) { var w = state.semanas[k], ad = aderencia(w, k); return { v: ad.marc ? ad.pct : null, lab: ad.marc ? ad.pct + ' %' : '', ok: ad.valida, x: fmtD(k), cur: !w.fechada && k >= semanaAtual }; });
+    h += fcard('g2', '2', 'Aderência <span class="antes">· % da semana planejada · dourado = válida</span>', svgBars(bars, { max: 100, ref: VALIDA_PCT, unit: '' }) +
+      '<p class="legend">Tracejado = 80 % · dourado = válida · cinza = abaixo de 80 % · vazada = semana em curso.</p>' +
+      regra('Semana válida (80 % ou mais) soma 1 ponto pro ciclo de deload. <b>8 pontos</b> desde o último deload = descarregar (50–60 % da carga, mesmo volume) e reformular o treino. <b>2 sinais sistêmicos juntos</b> = deload imediato (Hub). Agora: ' + cicloTxt(ciclo(null)).replace(/<[^>]+>/g, '') + '.'), gv(uA ? uA[0] : '–', uA ? 'semana ' + fmtD(uA[1]) : 'semana'));
+    var pesos = ks.map(function (k, i) { var w = state.semanas[k]; return { i: i, v: temValor(w.v.peso) ? +w.v.peso : null, lab: temValor(w.v.peso) ? vw(w, 'peso').replace('.', ',') : null }; });
     var pv = pesos.filter(function (p) { return p.v != null; }).map(function (p) { return p.v; });
-    h += fcard('g3', '3', 'Peso <span class="antes">· kg</span>', pv.length ? svgLine([{ cor: '#9aa3c7', pts: pesos }], { n: ks.length, min: Math.floor(Math.min.apply(null, pv) - 2), max: Math.ceil(Math.max.apply(null, pv) + 2), xlabels: ks.map(function (k, i) { return { i: i, t: fmtD(k) }; }), h: 110 }) : '<p class="vazio">Sem peso registrado ainda.</p>');
+    h += fcard('g3', '3', 'Peso <span class="antes">· kg</span>', pv.length ? svgLine([{ cor: '#9aa3c7', pts: pesos }], { n: ks.length, min: Math.floor(Math.min.apply(null, pv) - 2), max: Math.ceil(Math.max.apply(null, pv) + 2), xlabels: ks.map(function (k, i) { return { i: i, t: fmtD(k) }; }), h: 116, pad: 14 }) +
+      regra('Recomposição contínua é parte do tratamento (Hub): menos peso = menos carga por salto.') : '<p class="vazio">Sem peso registrado ainda.</p>', gv(uP ? uP[0] : '–', uP ? 'kg · ' + fmtD(uP[1]) : 'kg'));
     var b3 = ks.map(function (k, i) { var w = state.semanas[k]; return { i: i, v: temValor(w.v.bench) ? Math.round(+w.v.bench / 25 * 100) : null, lab: temValor(w.v.bench) ? vw(w, 'bench') + '/25' : null }; });
-    var en = ks.map(function (k, i) { var w = state.semanas[k]; var t = +w.v.ent_t || 0; return { i: i, v: t ? Math.round(Math.min(+w.v.ent_c || 0, t) / t * 100) : null, lab: t ? (vw(w, 'ent_c') || '0') + '/' + t : null }; });
-    var temQ = b3.concat(en).some(function (p) { return p.v != null; });
-    h += fcard('g4', '4', 'Quadra <span class="antes">· 3PT de sexta e enterrada de domingo, em %</span>', temQ ? svgLine([{ cor: '#fbbf24', pts: b3 }, { cor: '#c084fc', pts: en, abaixo: true }], { n: ks.length, max: 100, unit: '', xlabels: ks.map(function (k, i) { return { i: i, t: fmtD(k) }; }), h: 120 }) + '<p class="legend"><i style="background:#fbbf24"></i>3PT /25 (Treino A)<i style="background:#c084fc"></i>enterrada convertidas/tentativas (Treino D)</p>' : '<p class="vazio">Sem benchmark nem enterrada registrados ainda.</p>');
+    var en = ks.map(function (k, i) { var w = state.semanas[k], t = +w.v.ent_t || 0, c = vw(w, 'ent_c'); return { i: i, v: t && c ? Math.round(Math.min(+c, t) / t * 100) : null, lab: t && c ? c + '/' + t : null, solo: t && !c ? '–/' + t : null }; });  // R6-11 (a): só tentativas = «–/5», sem ponto em 0 %
+    var temQ = b3.concat(en).some(function (p) { return p.v != null || p.solo; });
+    b3.forEach(function (p, i) { var q = en[i]; if (p.v != null && q.v != null && q.v > p.v) { q.ab = false; p.ab = true; } });  // a de cima leva o rótulo em cima
+    h += fcard('g4', '4', 'Quadra <span class="antes">· 3PT de sexta e enterrada de domingo, em %</span>', temQ ? svgLine([{ cor: '#fbbf24', pts: b3 }, { cor: '#c084fc', pts: en, abaixo: true }], { n: ks.length, max: 100, unit: '', xlabels: ks.map(function (k, i) { return { i: i, t: fmtD(k) }; }), h: 128, pad: 14 }) + '<p class="legend"><i style="background:#fbbf24"></i>3PT /25 (Treino A)<i style="background:#c084fc"></i>enterrada convertidas/tentativas (Treino D)</p>' : '<p class="vazio">Sem benchmark nem enterrada registrados ainda.</p>');
     document.getElementById('tela-grafico').innerHTML = h + '</section>';
   }
 
@@ -753,7 +1007,7 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
   });
   document.addEventListener('keydown', function (ev) {  // Enter no campo da atividade extra = OK
     var el = ev.target; if (ev.key !== 'Enter' || !el.classList || !el.classList.contains('nx')) return;
-    ev.preventDefault(); if (addX(el.dataset.d, el.value)) { save(); renderSemana(); }
+    ev.preventDefault(); if (addX(el.dataset.d, el.value)) { save(); renderSemana(); } else if (normX(el.value)) avisoX(el.dataset.d, '«' + el.value.trim() + '» já está nesse dia');
   });
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest('.seg[data-k] button[data-v]');
@@ -769,7 +1023,7 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
     var xc = ev.target.closest('.xchip[data-d]');
     if (xc) { if (addX(xc.dataset.d, xc.dataset.t)) { save(); renderSemana(); } return; }
     var xo = ev.target.closest('.xok[data-d]');
-    if (xo) { var inx = document.getElementById('nx_' + xo.dataset.d); if (addX(xo.dataset.d, inx.value)) { save(); renderSemana(); } else if (!normX(inx.value)) inx.focus(); return; }
+    if (xo) { var inx = document.getElementById('nx_' + xo.dataset.d); if (addX(xo.dataset.d, inx.value)) { save(); renderSemana(); } else if (!normX(inx.value)) inx.focus(); else avisoX(xo.dataset.d, '«' + inx.value.trim() + '» já está nesse dia'); return; }
     var xd = ev.target.closest('.xdel[data-x]');
     if (xd) { var wx = W(), ex = (wx.x || [])[+xd.dataset.x]; if (ex && confirm('Tirar «' + ex.t + '» de ' + ex.d + '?')) { wx.x.splice(+xd.dataset.x, 1); save(); renderSemana(); } return; }
     var xt = ev.target.closest('.tg[data-x]');
@@ -783,10 +1037,8 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
       return;
     }
     var hr = ev.target.closest('.hrow[data-k]');
-    if (hr) { state.aberta = hr.dataset.k; state.tela = 'semana'; save(); renderSemana(); mostrarTela(); window.scrollTo(0, 0); return; }
+    if (hr) { rolY.historico = window.scrollY; state.aberta = hr.dataset.k; state.tela = 'semana'; save(); renderSemana(); mostrarTela(); window.scrollTo(0, 0); return; }
     if (ev.target.id === 'fecharBtn' || ev.target.id === 'fecharBtn2') fechar();
-    var sc = ev.target.closest('#subNav .chip');
-    if (sc) { var s2 = document.getElementById('sec_' + sc.dataset.s); if (s2) s2.scrollIntoView({ behavior: 'smooth' }); }
   });
   document.getElementById('wkPrev').addEventListener('click', function () {
     var ks = chaves(), i = ks.indexOf(state.aberta);
@@ -809,19 +1061,38 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
 
   // ---------- telas ----------
   function mostrarTela() {
-    ['semana', 'historico', 'grafico'].forEach(function (t) { document.getElementById('tela-' + t).hidden = state.tela !== t; });
-    document.querySelectorAll('#telaSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === state.tela); });
-    document.getElementById('subNav').hidden = state.tela !== 'semana';
+    ['semana', 'historico', 'grafico'].forEach(function (t) {
+      document.getElementById('tela-' + t).hidden = state.tela !== t;
+      document.body.classList.toggle('t-' + t, state.tela === t);
+    });
+    document.querySelectorAll('#telaSeg button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.v === state.tela);
+      b.setAttribute('aria-pressed', b.dataset.v === state.tela ? 'true' : 'false');
+    });
+    marcaTopo();
+    spy();
+  }
+  var rolY = {};  // onde cada tela estava (trocar de tela e voltar não perde o lugar)
+  function irTela(t) {
+    poeEsp(0);
+    if (t === state.tela) { window.scrollTo(0, 0); return; }
+    rolY[state.tela] = window.scrollY;
+    state.tela = t; save();
+    if (state.tela === 'historico') renderHistorico(); else if (state.tela === 'grafico') renderGrafico(); else renderSemana();
+    mostrarTela();
+    window.scrollTo(0, rolY[t] || 0);
+    spy();
   }
   document.querySelectorAll('#telaSeg button').forEach(function (b) {
-    b.addEventListener('click', function () { state.tela = b.dataset.v; save(); if (state.tela === 'historico') renderHistorico(); else if (state.tela === 'grafico') renderGrafico(); else renderSemana(); mostrarTela(); window.scrollTo(0, 0); });
+    b.addEventListener('click', function () { irTela(b.dataset.v); });
   });
 
   // ---------- Copiar tudo (formato pro Notes, linha em branco entre as linhas) ----------
   function textoSemana(k) {
     var w = state.semanas[k], x = function (kk) { return temValor(w.v[kk]) ? String(w.v[kk]).trim() : null; }, q = function (kk) { return x(kk) || '–'; };
     var L = [], mj = mediaJ(w), ad = aderencia(w, k), p = k.split('-');
-    L.push('LOG · ' + fmtD(k) + ' a ' + fmtD(addDays(k, 6)) + '/' + p[0] + (w.fechada ? ' · fechada' : ' · aberta'));
+    var fimS = addDays(k, 6).split('-');  // R6-15
+    L.push('LOG · ' + fmtD(k) + (fimS[0] !== p[0] ? '/' + p[0] : '') + ' a ' + fmtD(addDays(k, 6)) + '/' + fimS[0] + (w.fechada ? ' · fechada' : ' · aberta'));
     if (mj) L.push('Joelho de manhã: ' + DIAS.map(function (d) { return d[0] + ' ' + q('j_' + d[0]); }).join(' · ') + ' · média ' + fmt1(mj.m) + ' · máx ' + mj.max);
     if (x('dor24')) L.push('Dor que não acalmou em 24 h: ' + (x('dor24') === 'sim' ? 'sim — ' + q('dor24_txt') : 'não'));
     var co = []; if (x('peso')) co.push('peso ' + x('peso')); if (x('sono')) co.push('sono ' + x('sono')); if (x('energia')) co.push('energia ' + x('energia')); if (x('fascia')) co.push('fáscia ' + x('fascia')); if (x('fc')) co.push('FC repouso ' + x('fc'));
@@ -834,7 +1105,7 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
         if (dia.extra === 'qua' && x('qua_rota')) its.push('plio ' + (x('qua_rota') === 'atl' ? 'atlético' : 'casa'));
         if (dia.extra === 'qua' && x('qua_saltos')) its.push('rodou com saltos: ' + x('qua_saltos'));
         if (dia.extra === 'dom' && x('dom_modo')) its.push('D ' + NOME_MODO[x('dom_modo')]);
-        if (dia.extra === 'dom' && x('dom_jogo_nota')) its.push('jogo nota ' + x('dom_jogo_nota'));
+        if (dia.extra === 'dom' && x('dom_jogo_nota') && (x('dom_jogo') === 'ok' || x('dom_jogo') === 'adapt')) its.push('jogo nota ' + x('dom_jogo_nota'));  // R6-10
         (w.x || []).filter(function (e) { return e.d === dia.d; }).forEach(function (e) { its.push('+' + e.t + ' ' + (SIM[e.s] || '✓')); });
         if (its.length) L.push(dia.d + ': ' + its.join(' · '));
       });
@@ -862,7 +1133,8 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
     });
   }
   document.getElementById('copiarBtn').addEventListener('click', function () {  // a semana aberta (um bloco pra colar na nota do mês)
-    copiar(textoSemana(state.aberta), 'semana ' + rotulo(state.aberta) + ' copiada — cola no Notes');
+    var kc = kCopiar();  // R6-01
+    copiar(textoSemana(kc), 'semana ' + rotulo(kc) + ' copiada — cola no Notes');
   });
   document.getElementById('copiarTudoBtn').addEventListener('click', function () {  // todas as semanas, mais recente no topo
     var ks = chaves().slice().reverse();
@@ -877,9 +1149,215 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
   document.addEventListener('visibilitychange', function () { if (!document.hidden) rehidratar(); });
   window.addEventListener('pageshow', function (ev) { if (ev.persisted) rehidratar(); });
 
+  // ===================== direção A «Refinado» (Etapa 6, 14/12/2026) =====================
+  // ícones desenhados (o ✓ e o ↺ em texto viram emoji ou mudam de tamanho no iOS)
+  var IC = { ok: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' };
+  // R6-02: dia novo desde o último uso (o app volta do segundo plano e se recarrega) ou app aberto a frio = começa na Semana, na
+  // semana de hoje, em «Todos», no alto. No mesmo dia, voltando do segundo plano, volta onde estava (tela, semana, aba e rolagem
+  // ficam no sessionStorage «log_y», com a data). O estado salvo não muda de formato: só «aberta» e «tela» voltam pro dia.
+  var Y0 = null;
+  try { Y0 = JSON.parse(sessionStorage.getItem('log_y') || 'null'); } catch (e) {}
+  if (!Y0 || Y0.d !== HOJE_ISO) { Y0 = null; state.aberta = semanaAtual; state.tela = 'semana'; }
+  // R6-01: logo depois de «Fechar semana» (ou da virada da segunda), enquanto a semana nova está vazia, o Copiar leva a semana que
+  // acabou de fechar e diz isso no rótulo. Com algum dado na semana nova, volta a copiar a semana aberta.
+  function kCopiar() {
+    var ks = chaves(), k = state.aberta, i = ks.indexOf(k), w = state.semanas[k];
+    if (i > 0 && i === ks.length - 1 && !Object.keys(w.v).length && !(w.x || []).length && state.semanas[ks[i - 1]].fechada) return ks[i - 1];
+    return k;
+  }
+  // sugestão 4: o Copiar diz sempre a semana. O «✓ copiado» do trecho comum devolve o rótulo de quando a página abriu: aqui o
+  // rótulo certo volta sempre que aparecer outro
+  var ROT_COPIAR = '', copiarBtn = document.getElementById('copiarBtn');
+  function poeRotCopiar() { if (copiarBtn.textContent !== '✓ copiado' && copiarBtn.textContent !== ROT_COPIAR) copiarBtn.textContent = ROT_COPIAR; }
+  if (window.MutationObserver) new MutationObserver(poeRotCopiar).observe(copiarBtn, { childList: true, characterData: true, subtree: true });
+  // sugestão 1: a aderência no canto do cabeçalho do card 3 (saiu do fim do card)
+  function aderIn(ad) { return '<b>' + String(ad.pts).replace('.', ',') + '/' + ad.plan + ' · ' + ad.pct + ' %</b><small>' + (ad.valida ? 'semana válida' : (ad.marc ? 'abaixo de 80 %' : 'marca os treinos')) + '</small>'; }
+  function aderCanto(ad) { return '<span class="adc' + (ad.valida ? ' ok' : '') + '" id="aderTxt">' + aderIn(ad) + '</span>'; }
+  function gv(n, s) { return '<b>' + n + '</b><small>' + s + '</small>'; }
+  function regra(t) { return '<p class="regra"><span class="rg">Regra</span>' + t + '</p>'; }
+  // abas-filtro da Semana: «Todos» = a semana inteira; um bloco = só ele (a escolha vale enquanto o app está aberto)
+  var BL = ['joelho', 'corpo', 'feita', 'forca', 'quadra', 'leitura'], FILTRO = '', nav = document.getElementById('subNav');
+  function aplicaFiltro() {
+    BL.forEach(function (b) { var s = document.getElementById('sec_' + b); if (s) s.hidden = !!FILTRO && FILTRO !== b; });
+    nav.querySelectorAll('.chip').forEach(function (c) {
+      var on = (c.dataset.s || '') === FILTRO;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) {
+        var L = c.offsetLeft - 16, R = c.offsetLeft + c.offsetWidth + 16;
+        if (L < nav.scrollLeft) nav.scrollLeft = L;
+        else if (R > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = R - nav.clientWidth;
+      }
+    });
+  }
+  // R6-03 (a): com a tela rolada, trocar de aba mantém o topo recolhido e põe o bloco logo abaixo dele (nunca volta pro zero: a
+  // fileira de abas não sai de baixo do dedo). Com o topo aberto, nada rola. «Todos» volta mostrando o bloco que estava aberto.
+  function rolarPraBloco(id) {
+    var s = id ? document.getElementById('sec_' + id) : null, t = document.querySelector('.top');
+    var alvo = s ? s.getBoundingClientRect().top + window.scrollY - (t.offsetHeight - ESC) - 10 : ESC;
+    window.scrollTo(0, Math.max(ESC, Math.round(alvo)));
+  }
+  nav.addEventListener('click', function (ev) {
+    var c = ev.target.closest ? ev.target.closest('.chip') : null;
+    if (!c) return;
+    var f = c.dataset.s || '', antes = FILTRO, rolada = window.scrollY > ESC - 4;
+    poeEsp(0);
+    if (f !== FILTRO) { FILTRO = f; aplicaFiltro(); }
+    if (rolada) rolarPraBloco(f || antes);
+    spy();
+  });
+  // ✓ na aba = o bloco já tem algo anotado nesta semana (número, texto, botão marcado)
+  function pintaAbas() {
+    BL.forEach(function (b) {
+      var s = document.getElementById('sec_' + b), c = nav.querySelector('.chip[data-s="' + b + '"]');
+      if (!c) return;
+      c.classList.toggle('feito', !!s && ([].some.call(s.querySelectorAll('[id^="in_"]'), function (i) { return temValor(W().v[i.id.slice(3)]); }) ||
+        !!s.querySelector('.seg button.on, .tg.ok, .tg.adapt, .tg.nao')));
+    });
+  }
+  // card «atual» = o último tocado na Semana (só a cor da borda muda; nada sai do lugar; não é salvo)
+  var ATUAL = null;
+  function pintaAtual() { document.querySelectorAll('#tela-semana article.ex').forEach(function (a) { a.classList.toggle('atual', a.id === ATUAL); }); }
+  function marcaCard(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('#tela-semana article.ex') : null;
+    if (!a || a.id === ATUAL) return;
+    ATUAL = a.id;
+    pintaAtual();
+  }
+  document.addEventListener('pointerdown', marcaCard);
+  document.addEventListener('focusin', marcaCard);
+  // o aviso de deload/sinais aparece, some ou muda de tamanho lá em cima: o card que está sendo tocado não sai de baixo do dedo. A
+  // rolagem compensa; R6-03 (b): quando não dá (tela no alto, um bloco só), o espaço que o aviso deixou fica guardado (#banEsp, vazio)
+  // até um toque com a tela rolada o bastante, quando sai junto com a rolagem (nada se mexe na tela), ou até trocar de semana/tela/aba
+  var ESP = 0;
+  function poeEsp(px) { ESP = Math.max(0, Math.round(px)); var e = document.getElementById('banEsp'); e.style.height = ESP + 'px'; e.hidden = !ESP; }
+  function semMexer(fn, ok) {
+    var id = ATUAL && state.tela === 'semana' ? ATUAL : null, a = id ? document.getElementById(id) : null;
+    if (ok && !(a && a.offsetParent)) { id = 'tela-' + state.tela; a = document.getElementById(id); }  // «ok» sem card tocado à vista: segura a tela aberta
+    var y0 = a && a.offsetParent ? a.getBoundingClientRect().top : null;
+    fn();
+    a = y0 != null ? document.getElementById(id) : null;
+    if (!a) return;
+    var dy = a.getBoundingClientRect().top - y0;
+    if (dy > 1 && ESP) { var u = Math.min(ESP, dy); poeEsp(ESP - u); dy -= u; }  // o aviso cresceu: primeiro devolve o espaço guardado
+    if (dy < -1) { var m = -dy, sb = Math.min(window.scrollY, m); if (m - sb > 1) poeEsp(ESP + m - sb); dy = -sb; }  // encolheu: rola o que dá, guarda o resto
+    if (Math.abs(dy) > 1) window.scrollBy(0, dy);
+  }
+  document.addEventListener('pointerdown', function () {  // devolve o espaço guardado quando dá pra rolar junto (o topo continua recolhido)
+    if (!ESP || window.scrollY < ESP + ESC) return;
+    var t = document.getElementById('tela-' + state.tela), y0 = t.getBoundingClientRect().top;
+    poeEsp(0);
+    var dy = t.getBoundingClientRect().top - y0;  // mede: o navegador que já compensa sozinho (âncora de rolagem) não rola de novo
+    if (Math.abs(dy) > 1) window.scrollBy(0, dy);
+  }, true);
+  // topo: ao rolar, a linha do título sai e ficam a barra, o seletor e as abas (.top com top = −linha do título)
+  var ESC = 0;
+  function marcaTopo() {
+    var t = document.querySelector('.top'), tr = t.querySelector('.top-row');
+    ESC = Math.max(0, Math.round(tr.getBoundingClientRect().bottom - t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).paddingTop) - 12)));
+    document.documentElement.style.setProperty('--esc', ESC + 'px');
+    document.documentElement.style.setProperty('--toph', (t.offsetHeight - ESC) + 'px');
+  }
+  window.addEventListener('resize', marcaTopo);
+  // com a linha do título fora, o joelho médio aparece na ponta da barra
+  function spy() {
+    var rol = window.scrollY > ESC - 4;
+    if (rol !== document.body.classList.contains('rolou')) document.body.classList.toggle('rolou', rol);
+  }
+  var spyF = 0;
+  window.addEventListener('scroll', function () {
+    if (spyF) return;
+    spyF = requestAnimationFrame(function () { spyF = 0; spy(); });
+  }, { passive: true });
+  // textos em 2 linhas: Enter fecha o teclado e não entra quebra de linha (o Copiar continua com uma linha por campo)
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('tx2')) { ev.preventDefault(); ev.target.blur(); }
+  });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t.classList && t.classList.contains('tx2') && /\n/.test(t.value)) t.value = t.value.replace(/\s*\n+\s*/g, ' ');
+  }, true);
+  // enterrada: convertidas ≤ tentativas. O teto vale ao digitar; baixar as tentativas corta as convertidas e avisa na hora, no
+  // lugar do subtítulo do rótulo (mesma linha: nada se mexe); o subtítulo volta em 6 s
+  function tetos() {
+    var c = document.getElementById('in_ent_c'), t = W().v.ent_t;
+    if (c) c.max = temValor(t) ? String(Math.max(0, Math.min(9, +t))) : '9';
+  }
+  function ajustado(inp, t) {
+    var lab = inp.closest('.crow').querySelector('label'), sp = lab.querySelector('.antes'), novo = !sp;
+    msg(t);
+    if (novo) { sp = document.createElement('span'); sp.className = 'antes nova'; lab.appendChild(sp); }  // rótulo sem subtítulo (peso): a linha nova cabe na altura do campo
+    if (sp.dataset.orig == null) sp.dataset.orig = sp.innerHTML;
+    sp.textContent = (getComputedStyle(sp).display === 'block' ? '' : '· ') + t;
+    sp.classList.add('aj');
+    clearTimeout(sp._t);
+    sp._t = setTimeout(function () { if (novo) { if (sp.parentNode) sp.parentNode.removeChild(sp); return; } sp.innerHTML = sp.dataset.orig; sp.classList.remove('aj'); }, 6000);
+  }
+  // R6-05: número acima do teto (joelho 12, 3PT 41, convertidas acima das tentativas…): o trecho comum corta pro máximo; aqui o
+  // corte avisa na hora, no lugar do subtítulo (joelho: na linha da média), sem a linha crescer
+  var CORTE = null;
+  document.addEventListener('input', function (ev) {  // captura, antes do trecho comum: guarda o que foi digitado acima do teto
+    var el = ev.target;
+    CORTE = el && el.tagName === 'INPUT' && el.type === 'number' && el.value !== '' && el.max !== '' && +el.value > +el.max ? el : null;
+  }, true);
+  function avisoJ(t) {
+    var el = document.getElementById('mediaJ');
+    msg(t);
+    if (!el) return;
+    el.dataset.aj = '1';
+    el.innerHTML = '<span class="aj">' + esc(t) + '</span>';
+    clearTimeout(avisoJ._t);
+    avisoJ._t = setTimeout(function () { var e = document.getElementById('mediaJ'); if (e) { delete e.dataset.aj; refreshCalc(); } }, 6000);
+  }
+  document.addEventListener('input', function (ev) {  // depois do app (que já salvou o valor cortado)
+    var el = ev.target;
+    if (el && el.id === 'in_ent_t') tetos();
+    if (!CORTE || CORTE !== el) return;
+    CORTE = null;
+    if (el.id.indexOf('in_j_') === 0) avisoJ(el.id.slice(5).replace('sab', 'sáb') + ' ajustado pra ' + el.max + ' (o máximo)');
+    else ajustado(el, el.id === 'in_ent_c' ? 'no máx. as tentativas (' + el.max + ')' : 'ajustado pra ' + el.max + ' (o máximo)');
+  });
+  function cortaEnt() {
+    tetos();
+    var c = document.getElementById('in_ent_c'), cv = W().v.ent_c;
+    if (c && temValor(cv) && +cv > +c.max) {
+      c.value = c.max; setVal('ent_c', c.max); save(); refreshCalc();
+      ajustado(c, 'convertidas ajustadas pra ' + c.max);
+    }
+  }
+  document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'in_ent_t') cortaEnt(); });
+  // R6-06: saindo do app (ou recarregando) com o cursor nas tentativas, corta também (não corta a cada tecla: o 12 passa pelo 1)
+  function saindoEnt() { var a = document.activeElement; if (a && a.id === 'in_ent_t') cortaEnt(); }
+  window.addEventListener('pagehide', saindoEnt);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) saindoEnt(); });
+  // R6-07: «+ atividade» repetida avisa junto do campo (embaixo do OK: o que está em cima não se mexe); some ao mexer no campo
+  function avisoX(d, t) {
+    var box = document.getElementById('addx_' + d);
+    if (!box) return;
+    var e = box.querySelector('.xaviso');
+    if (!e) { e = document.createElement('p'); e.className = 'xaviso'; box.appendChild(e); }
+    e.textContent = t;
+  }
+  document.addEventListener('input', function (ev) {
+    var el = ev.target;
+    if (!el.classList || !el.classList.contains('nx')) return;
+    var e = el.closest('.addx').querySelector('.xaviso');
+    if (e) e.parentNode.removeChild(e);
+  });
+
   save();
   if (state.tela === 'historico') renderHistorico(); else if (state.tela === 'grafico') renderGrafico(); else renderSemana();
   renderHead(); mostrarTela();
+  marcaTopo();
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function guardaY() { try { sessionStorage.setItem('log_y', JSON.stringify({ d: hoje(), t: state.tela, k: state.aberta, f: FILTRO, y: Math.round(window.scrollY) })); } catch (e) {} }
+  window.addEventListener('pagehide', guardaY);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) guardaY(); });
+  if (Y0 && Y0.t === state.tela && Y0.k === state.aberta) {
+    if (Y0.f && BL.indexOf(Y0.f) >= 0) { FILTRO = Y0.f; aplicaFiltro(); pintaAbas(); }
+    window.scrollTo(0, Y0.y);
+  } else window.scrollTo(0, 0);
+  spy();
 })();
 
 // ---- comum a todos os apps (patch_geral 2026-09-14): número dentro de min/max · botão Copiar confirma no lugar ----
