@@ -257,101 +257,343 @@
   .pbar i { background:linear-gradient(90deg,#ff7a45,#c084fc); }
   .top { border-bottom-color:#3a2f4a; }
 
-  /* -------- Treino D: identidade (listra magenta→dourado), telas, timers, contadores -------- */
-  .top h1 { text-shadow:0 0 18px rgba(232,121,249,.35); }
-  .top h1 small { white-space:normal; }
-  .pbar i { width:100%; background:linear-gradient(90deg,#e879f9,#fbbf24); }
-  .fixo { font-size:12px; color:#aeaeb8; line-height:1.4; padding:4px 0 2px; white-space:pre-line; overflow-wrap:anywhere; cursor:pointer; }
-  .fixo b { color:#e8e8ec; }
-  .fixo::before { content:"▴ "; color:#e879f9; }
-  .fixo.clamp::before { content:"▾ "; }
-  .fixo.clamp { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .fixo:not(.clamp) { max-height:40vh; overflow:auto; }
-  .banner button { min-height:44px; }
-  input::placeholder, textarea::placeholder { color:#7d7d8a; }
-  .ctr .cmax, .x, .den { color:#8e8e96; }
-  button.chip { font-family:inherit; cursor:pointer; }
-  .banner { background:#2a0f2a; color:#f0abfc; }
-  .banner button { border-color:#f0abfc; color:#f0abfc; }
-  .crow label .antes, .crow.col label .antes { white-space:normal; }
-  .crow.col { flex-direction:column; align-items:stretch; gap:5px; }
-  .crow.col label { flex:none; }
-  .crow.col input.tx, .crow.col textarea { width:100%; flex:none; }
-  .crow textarea { background:#0e0c14; border:1px solid #2e2839; border-radius:8px; color:#e8e8ec; font-size:16px; padding:10px; min-height:72px; font-family:inherit; line-height:1.4; }
-  .crow input[type=date] { background:#0e0c14; border:1px solid #2e2839; border-radius:8px; color:#e8e8ec; font-size:16px; padding:9px 8px; min-height:44px; }
-  .crow .cin input.ac { width:52px; }
-  .ex.tcard { padding:10px 12px; }
-  .trow { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .tbtns { flex-basis:100%; display:flex; gap:8px; }
-  .tbtns button { flex:1; }
-  .tnum { font-size:28px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--acc); min-width:78px; }
-  .talvo { font-size:13px; color:#8e8e96; font-weight:700; flex:1; }
-  .tbtn, .tdone { min-height:44px; padding:8px 12px; border-radius:10px; border:1.5px solid var(--acc); background:transparent; color:var(--acc); font-size:14px; font-weight:800; cursor:pointer; }
-  .tdone { border-color:#2e2839; color:#aeaeb8; }
-  .tcard.run { border-color:var(--acc); box-shadow:0 0 0 1px var(--acc) inset; }
-  .tcard.run .tbtn { background:var(--acc); color:#0e0c14; }
-  .tcard.is-done { border-color:#4ade80; }
-  .tcard.is-done .tnum { color:#4ade80; }
-  .tcard.is-done .tdone { border-color:#4ade80; color:#4ade80; }
-  .tbtn:disabled { opacity:.45; }
-  .tcard .obj { font-size:13.5px; color:#aeaeb8; line-height:1.45; margin-top:8px; }
+  /* ===== direção A (Etapa 5, Rodada 5, 13/12/2026): as mesmas peças do Treino A e do Treino B já no ar. Cores do basquete:
+     fundo #0e0c14 · cartão #1a1622 · campo #241f2f · caixa #211c2b · linha #2e2839 · texto #e8e8ec · apagado #9d9da6 ·
+     laranja #ff7a45 · verde de feito #34d399 ===== */
+  :root { --toph:190px; --rnd:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+  section.bloco, .bh, .ex { scroll-margin-top:calc(var(--toph) + 10px); }
+  input[type=number] { -moz-appearance:textfield; appearance:textfield; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  input::placeholder, textarea::placeholder { color:#5c5c66; }
+  /* topo: nome + linha do treino | número do dia; barra; Treino · Registro; abas dos blocos; joelho/tarefa — ao rolar, a linha do título sai */
+  .top { padding:calc(12px + env(safe-area-inset-top)) 16px 10px; margin:0 -14px; border-bottom:1px solid #2e2839; top:calc(-1 * var(--esc, 0px)); }
+  .top-row { align-items:center; gap:10px; min-height:40px; }
+  .tit { flex:1; min-width:0; }
+  .top h1 { flex:none; font-size:22px; font-weight:800; letter-spacing:-.3px; line-height:1.15; color:#e8e8ec; text-shadow:none; }
+  .tsub { font-size:12.5px; color:#9d9da6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tcnt { display:flex; flex-direction:column; align-items:flex-end; line-height:1.1; flex-shrink:0; }
+  .tcnt .prog-txt { font:800 24px var(--rnd); color:#e8e8ec; letter-spacing:-.3px; font-variant-numeric:tabular-nums; }
+  .tcnt small { font-size:11.5px; color:#9d9da6; white-space:nowrap; }
+  .pbw { position:relative; margin:10px 0 0; }
+  .pbar { height:4px; border-radius:2px; background:#2e2839; margin:0; overflow:hidden; }
+  .pbar i { width:0; }
+  .pbar.alto i { background:#f87171; }
+  .pmini {
+    position:absolute; right:0; top:50%; transform:translateY(-50%); font-size:12px; line-height:16px; color:#9d9da6;
+    white-space:nowrap; font-variant-numeric:tabular-nums; opacity:0; pointer-events:none; transition:opacity .2s;
+    background:#0e0c14; padding-left:8px;
+  }
+  .pmini b { color:#e8e8ec; font:800 13px var(--rnd); }
+  .pmini.alto b { color:#f87171; }
+  body.rolou .pmini { opacity:1; }
+  body.rolou .pbw .pbar { margin-right:118px; }
+  body:not(.rolou) .pmini { visibility:hidden; }
+  .telas { display:flex; gap:3px; padding:3px; border-radius:12px; background:#211c2b; margin-top:10px; }
+  .telas button {
+    flex:1 1 0; height:38px; border:0; border-radius:9px; background:transparent; color:#9d9da6;
+    font-size:15px; font-weight:600; font-family:inherit; cursor:pointer;
+  }
+  .telas button.on { background:#ff7a45; color:#0e0c14; font-weight:700; }
+  .chips-nav { gap:8px; padding:10px 16px 0; margin:0 -16px; }
+  body:not(.t-treino) .chips-nav, body:not(.t-treino) #fixo { display:none; }
+  .chip {
+    display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 13px; border-radius:18px; flex-shrink:0;
+    font-size:14px; font-weight:600; background:#211c2b; border:1px solid #2e2839; color:#e8e8ec; text-decoration:none; white-space:nowrap;
+  }
+  .chip .dot { width:8px; height:8px; border-radius:4px; background:var(--bc); flex-shrink:0; }
+  .chip .n { font-size:12px; opacity:.7; font-variant-numeric:tabular-nums; }
+  .chip .ck { display:none; color:#34d399; }
+  .chip .ck svg { width:15px; height:15px; display:block; }
+  .chip.feito { color:#9d9da6; }
+  .chip.feito .ck { display:flex; }
+  .chip.feito .dot { display:none; }
+  .chip.on { background:#ff7a45; border-color:#ff7a45; color:#0e0c14; }
+  .chip.on .dot { display:none; }
+  .chip.on .ck { color:#0e0c14; }
+  .fixo { margin-top:8px; padding:2px 0; font-size:12.5px; color:#9d9da6; line-height:1.4; cursor:pointer;
+    display:block; white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis; max-height:none !important; }
+  .fixo::before { content:none; }
+  .fixo-full {
+    position:absolute; left:10px; right:10px; top:calc(100% + 4px); z-index:12; max-height:45vh; overflow:auto; padding:12px 14px;
+    background:#211c2b; border:1px solid #3d3450; border-radius:14px; font-size:14px; color:#cfccd8; line-height:1.5;
+    white-space:pre-line; overflow-wrap:anywhere; box-shadow:0 8px 24px rgba(0,0,0,.5);
+  }
+  .fixo-full b { color:#e8e8ec; }
+  .fixo b { color:#cfccd8; font-weight:700; }
+  .banner {
+    position:absolute; left:10px; right:10px; top:calc(100% + 4px); margin:0; min-height:44px; padding:4px 6px 4px 14px; border-radius:12px;
+    white-space:nowrap; z-index:11; box-shadow:0 6px 18px rgba(0,0,0,.45);
+  }
+  .banner #banTxt { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .banner button { min-height:36px; }
+  /* faixa de 1 linha */
+  .dia { margin:14px 0 0; font-size:13px; color:#9d9da6; line-height:1.45; font-variant-numeric:tabular-nums;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dia span:not(:empty) + span:not(:empty)::before { content:" · "; }
+  .dia b { color:#e8e8ec; font-weight:700; }
+  /* cabeça de bloco: barra da cor + nome + resumo, feitos/total à direita */
+  .bh { margin:24px 0 10px; padding:0; background:none; border-left:0; border-radius:0; justify-content:flex-start; gap:10px; }
+  .bh::before { content:""; width:4px; align-self:stretch; min-height:34px; border-radius:2px; background:var(--acc); flex-shrink:0; }
+  .bh h2 { flex:1; font-size:14px; letter-spacing:.06em; }
+  .bh h2 small { letter-spacing:0; font-size:12.5px; font-weight:500; color:#9d9da6; margin-top:2px; line-height:1.35; }
+  .bcnt { font:700 13px var(--rnd); color:#9d9da6; flex-shrink:0; }
+  section.destaque > .bh { box-shadow:none; animation:none; }
+  section.destaque > .bh h2 { color:#fff; }
+  section.destaque > .bh::before { box-shadow:0 0 0 3px color-mix(in srgb, var(--acc) 40%, transparent); }
+  /* card: nº numa pílula, nome + subtítulo, ✓ no canto; o card tocado por último ganha a borda da cor do bloco */
+  .ex { border-radius:18px; padding:14px; margin-bottom:12px; }
+  .ex.atual { border-color:var(--acc); }
+  .ex-head { display:flex; align-items:center; gap:10px; }
+  .num { min-width:32px; height:30px; padding:0 9px; border-radius:15px; margin-top:0; font:800 13.5px var(--rnd); white-space:nowrap; letter-spacing:-.2px; }
+  .ttl { flex:1; min-width:0; }
+  .ex-head h3 { font-size:17px; font-weight:700; line-height:1.25; letter-spacing:-.2px; text-wrap:balance; }
+  .hsub { font-size:13px; font-weight:600; color:#9d9da6; margin-top:2px; line-height:1.35; }
+  .done-btn {
+    width:44px; height:44px; margin:0; flex-shrink:0; border-radius:12px; border:1.5px solid #2e2839; background:transparent;
+    color:#6f6f78; display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .is-done .done-btn { background:#34d399; border-color:#34d399; color:#0e0c14; }
+  /* capa 120×90 com selo «▶ vídeo» (abre o «Como fazer»), dose ao lado, dica na largura toda */
+  .media { display:grid; grid-template-columns:120px minmax(0, 1fr); column-gap:12px; margin:12px 0 0; align-items:start; }
+  .media.sem-img { grid-template-columns:minmax(0, 1fr); }
+  .capa { position:relative; width:120px; height:90px; border-radius:12px; overflow:hidden; border:0; padding:0; background:#241f2f; cursor:pointer; }
+  .capa .thumb { width:120px; height:90px; border:0; border-radius:0; display:block; object-fit:cover; }
+  .selo {
+    position:absolute; left:6px; bottom:6px; display:flex; align-items:center; gap:4px; padding:3px 7px 3px 6px;
+    border-radius:7px; background:rgba(10,8,16,.74); color:#fff; font-size:11px; font-weight:700; line-height:1.2; pointer-events:none;
+  }
+  .selo svg { width:10px; height:10px; }
+  .dose { display:flex; flex-wrap:wrap; gap:6px; margin:0; }
+  .dose span { background:#241f2f; border:1px solid #2e2839; padding:5px 9px; font-size:14px; font-weight:800; line-height:1.25; border-radius:8px; text-wrap:balance; }
+  .ex .cue { font-size:15px; color:#cfccd8; line-height:1.45; margin:12px 0 0; }
+  .ex .cue b { color:#fff; }
+  details.how { margin-top:12px; border-top:1px solid #2e2839; padding-top:2px; }
+  details.how summary { list-style:none; cursor:pointer; font-size:14px; font-weight:700; color:#ffb08a; padding:11px 0 4px; display:flex; align-items:center; gap:8px; }
+  details.how summary::-webkit-details-marker { display:none; }
+  details.how summary::before { content:none; }
+  details.how summary span { flex:1; }
+  details.how .chev { color:#9d9da6; transition:transform .2s; }
+  details.how[open] .chev { transform:rotate(180deg); }
+  /* card feito = 1 linha (✓, capa pequena, nº · nome, o resultado de hoje); toque abre de novo, o nome fecha */
+  .drow { display:none; }
+  .ex:not(.tcard).is-done:not(.aberto) { padding:0; opacity:1; border-radius:14px; margin-bottom:8px; }  /* R5-01: o cartão do cronômetro fora */
+  .ex:not(.tcard).is-done:not(.aberto) > :not(.drow) { display:none; }
+  .ex:not(.tcard).is-done:not(.aberto) > .drow { display:flex; }
+  .drow {
+    width:100%; min-height:52px; align-items:center; gap:10px; padding:6px 12px; background:transparent; border:0;
+    color:#9d9da6; text-align:left; cursor:pointer; font-size:15px; font-family:inherit;
+  }
+  .dck { width:28px; height:28px; border-radius:14px; background:#34d399; color:#0e0c14; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .dck svg { width:16px; height:16px; }
+  .dimg { width:44px; height:33px; object-fit:cover; border-radius:6px; flex-shrink:0; }
+  .dnm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .dnm b { font-weight:700; }
+  .dx { font-size:13px; white-space:nowrap; flex-shrink:0; max-width:62%; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+  .dx.anotar { color:#ffb08a; font-weight:700; }
+  .dx b.an { color:#ffb08a; font-weight:700; }
+  .ex.is-done.aberto { opacity:.9; }
+  .ex.aberto .ttl { cursor:pointer; }
+  /* timer do bloco = cartão: tempo grande, barra, objetivo, Pausar/Iniciar e Concluir grandes */
+  .ex.tcard { padding:14px; border-radius:18px; border-color:#2e2839; }
+  .tcard.run { border-color:var(--acc); box-shadow:0 0 0 1px var(--acc); }
+  .trow { display:flex; align-items:baseline; gap:8px; flex-wrap:nowrap; }
+  .tnum { font:800 44px var(--rnd); letter-spacing:-.5px; color:#e8e8ec; min-width:0; font-variant-numeric:tabular-nums; line-height:1.05; }
+  .talvo { font-size:15px; color:#9d9da6; font-weight:600; flex:1; }
+  .tprog { height:6px; border-radius:3px; background:#2e2839; margin:12px 0 0; overflow:hidden; }
+  .tprog i { display:block; height:100%; width:0; background:var(--acc); border-radius:3px; }
+  .tcard .obj { font-size:14.5px; color:#aeaab8; line-height:1.45; margin:12px 0 0; }
   .tcard .obj b { color:#e8e8ec; }
-  .ctr { display:flex; align-items:center; gap:4px; }
-  .ctr .clab { font-size:11.5px; font-weight:700; color:#8e8e96; text-transform:uppercase; letter-spacing:.4px; margin-right:2px; }
-  .ctr button { width:44px; height:44px; border-radius:10px; border:1.5px solid #2e2839; background:#0e0c14; color:#e8e8ec; font-size:22px; font-weight:800; cursor:pointer; line-height:1; }
-  .ctr button.cp { border-color:var(--acc); color:var(--acc); }
-  .ctr .cv { min-width: 34px; text-align:center; font-size:20px; font-weight:800; font-variant-numeric:tabular-nums; }
-  .ctr .cmax { font-size:12px; color:#6f6f78; font-weight:700; }
-  .ctr.one { border-top:1px solid #241f2f; padding:8px 0 4px; }
-  .ctr.one .clab { font-size:13.5px; text-transform:none; letter-spacing:0; color:#e8e8ec; flex:1; }
-  .ctr.one .clab small { color:#8e8e96; font-weight:600; }
-  .prow { border-top:1px solid #241f2f; padding:8px 0 6px; }
-  .plab { font-size:13.5px; font-weight:700; color:#e8e8ec; margin-bottom:6px; line-height:1.3; }
-  .plab small { font-weight:600; color:#8e8e96; }
-  .aviso { background:#2a0f2a; color:#f0abfc; border:1px solid #6b2a6b; border-radius:8px; padding:10px 12px; margin:8px 0 4px; font-size:14px; font-weight:700; line-height:1.4; }
-  .atencao { background:#3a2416; color:#ffb08a; border:1px solid #7a4a2a; border-radius:8px; padding:9px 12px; margin:8px 0 4px; font-size:14px; font-weight:700; line-height:1.4; }
-  .atencao b { color:#ffd0b8; }
-  .links a { white-space:normal; line-height:1.35; }
-  .seg.stack { flex-direction:column; align-items:stretch; }
-  .seg.stack button { text-align:left; min-height:44px; line-height:1.3; }
-  .seg.stack button::before { content:"○ "; color:#8e8e96; }
-  .seg.stack button.on::before { content:"● "; color:#0e0c14; }
-  .seg.row { flex-wrap:wrap; }
-  .seg.row button { flex:1; min-height:44px; padding:10px 8px; }
-  .seg button.on { background:#e879f9; border-color:#e879f9; }
-  .saida { border:1.5px solid #e879f9; border-radius:10px; padding:10px 12px; margin-top:8px; }
-  .saida label { color:#f0abfc !important; font-size:14px !important; }
-  .saida .seg.stack button.on { background:#e879f9; border-color:#e879f9; }
-  section.destaque > .bh { box-shadow:0 0 0 2px #e879f9; animation:pulsa 1.4s ease-in-out infinite; }
-  @keyframes pulsa { 0%,100% { box-shadow:0 0 0 2px #e879f9; } 50% { box-shadow:0 0 0 5px rgba(232,121,249,.35); } }
-  .btn { min-height:44px; border-radius:10px; border:1.5px solid #e879f9; background:transparent; color:#e879f9; font-size:15px; font-weight:800; padding:10px 14px; cursor:pointer; width:100%; margin-top:6px; }
-  .anterior { background:#1a1622; border:1px dashed #2e2839; border-radius:10px; padding:10px 12px; margin:0 0 12px; }
-  .anterior .t { font-size:13px; color:#8e8e96; font-weight:700; margin-bottom:6px; }
-  .guia { font-size:13.5px; color:#aeaeb8; line-height:1.55; padding:4px 0 6px; overflow-wrap:anywhere; }
+  .tbtns { display:flex; gap:10px; margin-top:14px; }
+  .tbtns button {
+    flex:1 1 0; min-height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; gap:6px;
+    font-size:16px; font-weight:700; font-family:inherit; cursor:pointer; padding:0 8px; white-space:nowrap;
+  }
+  .tbtns .tdone { flex-grow:1.35; }
+  /* sugestão 6: Iniciar/Pausar/Retomar é o botão do bloco inteiro: maior e de cor cheia; Concluir menor, de contorno */
+  .tbtns .tbtn { flex:1.7 1 0; border:0; background:var(--acc); color:#0e0c14; }
+  .tbtn svg { color:#0e0c14; }
+  .tbtns .tdone { flex:1 1 0; border:1.5px solid #2e2839; background:transparent; color:#cfccd8; font-size:15px; }
+  .tdone svg { color:#9d9da6; }
+  .tbtn:disabled { display:none; }
+  .tck, .tdl { display:none; }
+  /* sugestão 1: bloco concluído = uma linha no alto do bloco «✓ concluído · 23 min · Reabrir» (mesmo componente da linha
+     do card feito); o cartão grande só enquanto o bloco está em uso. Logo depois de Concluir o cartão fica aberto, em verde,
+     com «Reabrir» no lugar exato do «Concluir», até mexer em outro card (a lei do card aberto pra anotar) */
+  .ex.tcard.is-done:not(.aberto) { display:flex; align-items:center; gap:10px; padding:6px 6px 6px 12px; min-height:52px; border-radius:14px; border-color:#2e2839; box-shadow:none; opacity:1; }
+  .tcard.is-done:not(.aberto) .trow { flex:1; min-width:0; align-items:center; gap:10px; }
+  .tcard.is-done:not(.aberto) .tck { display:flex; width:28px; height:28px; border-radius:14px; background:#34d399; color:#0e0c14; align-items:center; justify-content:center; flex-shrink:0; }
+  .tcard.is-done:not(.aberto) .tck svg { width:16px; height:16px; }
+  .tcard.is-done:not(.aberto) .tdl { display:inline; font-size:15px; color:#9d9da6; }
+  .tcard.is-done:not(.aberto) .tnum { font:700 15px var(--rnd); color:#e8e8ec; letter-spacing:0; }
+  .tcard.is-done:not(.aberto) .talvo, .tcard.is-done:not(.aberto) .tprog, .tcard.is-done:not(.aberto) .obj, .tcard.is-done:not(.aberto) .tbtn { display:none; }
+  .tcard.is-done:not(.aberto) .tbtns { margin:0; flex:none; }
+  .tcard.is-done:not(.aberto) .tbtns .tdone { flex:none; min-height:44px; padding:0 14px; font-size:15px; }
+  .ex.tcard.is-done.aberto { opacity:1; border-color:#34d399; box-shadow:none; }
+  .tcard.is-done.aberto .tnum { color:#34d399; }
+  .tcard.is-done.aberto .tprog i { background:#34d399; }
+  .tcard.is-done.aberto .tbtns .tbtn:disabled { display:flex; background:transparent; color:#34d399; cursor:default; }
+  .tcard.is-done.aberto .tbtn:disabled svg { color:#34d399; }
+  /* contadores: rótulo · − · valor/máx · + (44 px); vazio mostra em cinza a última sessão */
+  .ctr { display:flex; align-items:center; gap:6px; min-height:58px; padding:4px 0; }
+  .ctr.one { border-top:0; padding:4px 0; }
+  .ctr .clab, .ctr.one .clab {
+    flex:1; min-width:0; font-size:14px; font-weight:600; color:#cfccd8; text-transform:none; letter-spacing:0; line-height:1.3; margin:0;
+  }
+  .ctr .clab small { display:block; color:#9d9da6; font-weight:500; font-size:12.5px; }
+  .ctr .clab .aj { display:block; margin-top:2px; font-size:12.5px; font-weight:700; color:#ffb08a; white-space:nowrap; }
+  .ctr button {
+    width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer;
+    font-size:0; -webkit-user-select:none; user-select:none; flex-shrink:0;
+  }
+  .ctr button.cm { background:#241f2f; border:1px solid #2e2839; color:#cfccd8; }
+  .ctr button.cp { background:var(--acc); border:0; color:#0e0c14; }
+  .ctr button:active { transform:scale(.94); }
+  .ctr .cvw { display:flex; align-items:baseline; justify-content:center; min-width:62px; }
+  .ctr .cv { min-width:0; font:800 23px var(--rnd); color:#e8e8ec; font-variant-numeric:tabular-nums; text-align:right; }
+  .ctr .cv.cz { color:#5f586e; }
+  .ctr .cmax { font:700 13px var(--rnd); color:#9d9da6; }
+  .prow { background:#211c2b; border:0; border-radius:14px; padding:10px 12px 4px; margin:10px 0 0; }
+  .prow + .prow { margin-top:8px; }
+  .plab { font-size:14px; font-weight:600; color:#e8e8ec; margin:0 0 2px; line-height:1.35; }
+  .plab small { font-weight:500; color:#9d9da6; }
+  .prow .ctr { min-height:52px; }
+  .prow .ctr .clab { color:#9d9da6; }
+  .prow .ctr button.cm { background:#0e0c14; }
+  .pctrs { display:block; }
+  .prow .crow, .prow .crow.col { padding:6px 0; }
+  /* campos: rótulo em cima e campo de 46 px; 0–10 com − e +; textos longos em 2 linhas */
+  .crow { padding:6px 0; }
+  .crow > label { font-size:14px; font-weight:600; color:#cfccd8; line-height:1.3; }
+  .crow label .antes, .crow.col label .antes { white-space:normal; font-weight:500; color:#9d9da6; font-size:12.5px; }
+  .nw { white-space:nowrap; }
+  .crow.col { flex-direction:column; align-items:stretch; gap:6px; }
+  .crow.col > label { flex:none; }
+  .crow.col input.tx, .crow input[type=date] {
+    flex:none; width:100%; height:46px; background:#241f2f; border:1px solid #2e2839; border-radius:12px; padding:0 12px;
+    font-size:16px; font-weight:600; color:#e8e8ec; font-family:inherit; min-height:0;
+  }
+  .crow input[type=date] { width:auto; min-width:170px; }
+  .crow.col textarea, .crow textarea {
+    width:100%; min-height:68px; resize:vertical; background:#241f2f; border:1px solid #2e2839; border-radius:12px; padding:10px 12px;
+    font-size:16px; font-weight:600; line-height:1.35; color:#e8e8ec; font-family:inherit;
+  }
+  .crow.col textarea.tx2 { height:68px; min-height:68px; resize:none; }
+  .crow input.ac.solo { width:120px; height:48px; background:#241f2f; border:1px solid #2e2839; border-radius:12px; font:700 19px var(--rnd); text-align:center; color:#e8e8ec; }
+  .crow .cin { gap:6px; }
+  .crow .cin input.ac {
+    width:52px; height:44px; padding:0 4px; background:#241f2f; border:1px solid #2e2839; border-radius:10px; font:700 17px var(--rnd);
+    text-align:center; color:#e8e8ec;
+  }
+  .crow.col .cin { flex-wrap:wrap; }
+  .crow .x { color:#9d9da6; }
+  .crow .stot { font:800 17px var(--rnd); color:var(--acc); font-variant-numeric:tabular-nums; }
+  .stp { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+  .stp > button {
+    width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    flex-shrink:0; padding:0; -webkit-user-select:none; user-select:none;
+  }
+  .stp .mn { background:#241f2f; border:1px solid #2e2839; color:#cfccd8; }
+  .stp .pl { background:var(--acc); border:0; color:#0e0c14; }
+  .stp > button:active { transform:scale(.94); }
+  .sval { display:flex; align-items:baseline; justify-content:center; min-width:62px; }
+  .sval input.ac { width:56px; height:44px; padding:0; border:0; border-radius:8px; background:transparent; color:#e8e8ec; font:800 23px var(--rnd); text-align:center; }
+  .sval input.ac::placeholder { color:#5f586e; font-weight:700; }
+  .crow.ctrn { gap:10px; min-height:58px; padding:4px 0; }
+  .crow.ctrn > label { flex:1; min-width:0; }
+  .crow.ctrn > label .antes { display:block; margin-top:2px; }
+  /* escolhas (modo, pernas, impulsão, causa, par do bloco 4): botões largos de 46 px, a escolha em laranja */
+  .seg { display:flex; gap:6px; }
+  .seg button {
+    min-height:46px; padding:8px 12px; border-radius:12px; border:1.5px solid #2e2839; background:#211c2b; color:#e8e8ec;
+    font-size:15px; font-weight:600; font-family:inherit; line-height:1.3; cursor:pointer;
+  }
+  .seg button.on { background:#ff7a45; border-color:#ff7a45; color:#0e0c14; font-weight:700; }
+  .seg.stack { flex-direction:column; align-items:stretch; gap:8px; }
+  .seg.stack button { text-align:left; padding:10px 14px; }
+  .seg.stack button::before, .seg.stack button.on::before { content:none; }
+  .seg.row { flex-wrap:nowrap; }
+  .seg.row button { flex:1 1 0; padding:8px 6px; }
+  .crow .seg.row { flex:1; }
+  /* caixas e textos */
+  .ex .cnota { font-size:13.5px; color:#aeaab8; line-height:1.45; padding:8px 0 2px; }
+  .ex .cnota b { color:#e8e8ec; }
+  .atencao, .aviso { background:#3a2416; color:#ffb08a; border:0; border-radius:12px; padding:10px 12px; margin:10px 0 4px; font-size:14px; font-weight:700; line-height:1.4; }
+  .atencao b, .aviso b { color:#ffd0b8; }
+  .guia { font-size:14px; color:#cfccd8; line-height:1.55; padding:10px 12px; margin:8px 0 2px; background:#211c2b; border-radius:12px; }
   .guia b { color:#e8e8ec; }
-  .vazio { font-size:13.5px; color:#8e8e96; padding:6px 0; line-height:1.45; }
-  .vazio b { color:#e8e8ec; }
-  table.prev { width:100%; border-collapse:collapse; font-size:13px; margin:6px 0 10px; }
-  table.prev td, table.prev th { padding:5px 4px; border-bottom:1px solid #241f2f; color:#aeaeb8; text-align:left; }
+  .vazio { font-size:14px; color:#9d9da6; padding:8px 0 2px; }
+  .saida { border:2px solid var(--acc); border-radius:14px; padding:6px 12px 10px; margin-top:10px; }
+  .saida label { color:var(--acc) !important; font-size:14px !important; font-weight:800 !important; }
+  .anterior { background:#211c2b; border:1px dashed #3d3450; border-radius:14px; padding:10px 12px; margin:0 0 12px; }
+  .anterior .t { font-size:13px; color:#9d9da6; font-weight:700; margin-bottom:6px; }
+  .btn {
+    display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:48px; margin-top:8px; padding:10px 14px;
+    border-radius:14px; border:2px solid var(--acc); background:transparent; color:#e8e8ec; font-size:15px; font-weight:700; font-family:inherit; cursor:pointer;
+  }
+  table.prev { width:100%; border-collapse:separate; border-spacing:0; margin:8px 0 10px; background:#211c2b; border-radius:12px; overflow:hidden; font-size:13.5px; }
+  table.prev td, table.prev th { padding:7px 8px; border-bottom:1px solid #2e2839; color:#cfccd8; text-align:left; }
+  table.prev tr:last-child td { border-bottom:0; }
   table.prev th { color:#9d9da6; font-size:11px; text-transform:uppercase; letter-spacing:.5px; }
   table.prev td:last-child, table.prev th:last-child { text-align:right; white-space:nowrap; }
+  /* fim do Treino: vai pro Registro (a tela só anda pra frente) */
+  .irhoje {
+    display:flex; align-items:center; gap:12px; width:100%; margin:18px 0 0; padding:12px 16px; min-height:62px;
+    background:#1a1622; border:1px solid #2e2839; border-radius:14px; color:#e8e8ec; text-align:left; font-family:inherit; cursor:pointer;
+  }
+  .irhoje span { flex:1; display:flex; flex-direction:column; gap:2px; pointer-events:none; }
+  .irhoje b { font-size:15.5px; font-weight:700; }
+  .irhoje small { font-size:12.5px; color:#9d9da6; }
+  .irhoje .chev { transform:rotate(-90deg); color:#ff7a45; flex-shrink:0; pointer-events:none; }
+  /* fim: arquivar (principal), Exportar, Limpar só no fim do Registro; Notas, versão e links no fim das duas telas */
+  body:not(.t-registro) .foot-btns { display:none; }
+  .foot { margin-top:24px; }
+  body:not(.t-registro) .foot { margin-top:10px; }
+  .foot-btns { align-items:stretch; }
+  .foot .reset { min-height:52px; border-radius:14px; font-size:16px; background:#ff7a45; border:0; color:#0e0c14; }
+  .foot .copiar { min-height:48px; border-radius:14px; font-size:15px; }
+  .foot-info { margin-top:18px; }
+  .foot-info .ident { margin-bottom:8px; }
+  .resumo-box { font-size:16px; }
+  /* Treino D: listra magenta → dourado */
+  .pbar i { background:linear-gradient(90deg,#e879f9,#fbbf24); }
+  .crow .seg.row { flex:0 1 auto; min-width:150px; }
+  /* sugestão 5: modo do dia num seletor de 3 palavras + uma linha explicando só o escolhido */
+  .crow.col .seg.modo3 { width:100%; min-width:0; }
+  .seg.modo3 button { min-height:44px; font-size:15px; letter-spacing:.2px; }
+  .modo-desc { font-size:14px; color:#aeaab8; line-height:1.4; margin:8px 2px 0; }
+  .modo-desc b { color:#e8e8ec; }
+  .crow input.aj-flash { box-shadow:0 0 0 2px #ffb08a; }
 </style>
 </head>
 <body>
 
 <div class="top">
   <div class="top-row">
-    <h1>🏀 DOM · TREINO D <small>— Criação + Enterrada</small></h1>
-    <span class="prog-txt" id="sessaoTxt">⏱ 00:00</span>
+    <div class="tit"><h1>Treino D</h1><div class="tsub">domingo · criação + enterrada · 72 min</div></div>
+    <div class="tcnt"><span class="prog-txt" id="saltosTop">0/9</span><small>saltos máx.</small></div>
   </div>
+  <div class="pbw"><div class="pbar"><i id="pbar"></i></div><span class="pmini" id="topMini"><b>0/9</b> saltos máx.</span></div>
+  <div class="telas" id="telaSeg"><button type="button" data-v="treino">Treino</button><button type="button" data-v="registro">Registro</button></div>
+  <nav class="chips-nav" id="chipsNav" aria-label="blocos"></nav>
   <div class="fixo clamp" id="fixo"></div>
-  <nav class="chips-nav" id="telaSeg"><button type="button" class="chip" data-v="treino" style="--bc:#e879f9">TREINO</button><button type="button" class="chip" data-v="registro" style="--bc:#fbbf24">REGISTRO</button></nav>
   <div class="banner" id="banner" hidden><span id="banTxt"></span><button type="button" id="banOk" aria-label="dispensar aviso">ok</button></div>
-  <div class="pbar"><i></i></div>
 </div>
 
-<p class="sub"><strong>Criação com bola + consistência na enterrada.</strong><br>72 min programados · janela de 90 · <strong>9 saltos máximos contados</strong> (orçamento do dia: 10–15) · 44 paradas com salto · 84 arremessos · 24 bandejas</p>
-<p class="sub ref" id="refTxt"></p>
+<div class="dia"><span id="sessaoTxt"></span><span id="refTxt"></span></div>
+
+<section id="tela-treino"></section>
+<section id="tela-registro" hidden></section>
+
+<div class="foot">
+  <div class="foot-btns">
+    <button class="reset" id="resetBtn" type="button">Nova semana — arquivar e abrir a próxima</button>
+    <button class="copiar" id="copiarBtn" type="button">Exportar (copiar resumo)</button>
+    <button class="copiar" id="limparBtn" type="button">Limpar marcações</button>
+    <button class="copiar" id="desfazerBtn" type="button" hidden>Desfazer limpeza</button>
+  </div>
+  <div class="savemsg" id="saveMsg"></div>
+  <textarea class="resumo-box" id="resumoBox" readonly hidden></textarea>
+</div>
 
 <details class="notas">
   <summary>Notas &amp; regras do treino</summary>
@@ -366,18 +608,8 @@
   <p><strong>Fora, de propósito:</strong> rampa de 2 semanas submáximo no handle (decisão do Yan — não reintroduzir) · revisão de 3 perguntas no domingo · drill de aro rebaixado (Rivera 3:53–5:45, a Praça tem aro fixo) · campo «correção trazida do personal» (o personal é terça e a saída dele vai pro C) · aviso por relógio.</p>
 </details>
 
-<section id="tela-treino"></section>
-<section id="tela-registro" hidden></section>
-
-<div class="foot">
-  <div class="foot-btns">
-    <button class="reset" id="resetBtn" type="button">Nova semana — arquivar e abrir a próxima</button>
-    <button class="copiar" id="copiarBtn" type="button">Exportar (copiar resumo)</button>
-    <button class="copiar" id="limparBtn" type="button">Limpar marcações</button>
-    <button class="copiar" id="desfazerBtn" type="button" hidden>Desfazer limpeza</button>
-  </div>
-  <div class="savemsg" id="saveMsg"></div>
-  <textarea class="resumo-box" id="resumoBox" readonly hidden></textarea>
+<div class="foot foot-info">
+  <div class="ident"><strong>Criação com bola + consistência na enterrada.</strong><br>72 min programados · janela de 90 · <strong>9 saltos máximos contados</strong> (orçamento do dia: 10–15) · 44 paradas com salto · 84 arremessos · 24 bandejas</div>
   <div>DOM · Basquete TREINO D v1 — o domingo produz a ênfase da semana · o benchmark é sexta</div>
   <div>Basquete: <a href="../treino-b/">Treino B (ter)</a> · <a href="../treino-c/">Treino C (seg)</a> · <a href="../basquete-sexta-a/">Treino A (sex)</a> · <a href="../">Mobilidade</a></div>
   <div class="vid-swap">12 vídeos validados via oEmbed em 13/09/2026. Trechos indicados nos links (t=) abrem no ponto certo.</div>
@@ -402,6 +634,17 @@ var MODOS = [['normal', 'NORMAL — sem jogo hoje · bloco 2 com 6 tentativas ·
 var NOME_MODO = { normal: 'NORMAL', pre: 'PRÉ-JOGO', pos: 'PÓS-JOGO' };
 var SPOTS = [['ce', 'Canto esquerdo', 'canto E'], ['ae', 'Ala esquerda', 'ala E'], ['tp', 'Topo', 'topo'], ['ad', 'Ala direita', 'ala D'], ['cd', 'Canto direito', 'canto D']];
 var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro'];
+
+// ícones da direção A (SVG: ▶ ⏸ ✓ ↺ em texto viram emoji no iOS)
+var IC = {
+  play: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.2-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6z" fill="currentColor"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  volta: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v4h4"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  menos: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+  mais: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>'
+};
 
 // ===================== APP =====================
 (function () {
@@ -516,15 +759,23 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
   function nomeModo(m) { return NOME_MODO[m || v('modo')] || '–'; }
   function renderRef() {
     var he = ant.d ? histDe(ant.d) : null;
-    document.getElementById('refTxt').textContent = ant.d ? 'última sessão: ' + fmtRef(ant.d) + (he && he.nr ? ' · não realizada (regra das 24h)' : '') : 'sem referência ainda';
+    document.getElementById('refTxt').innerHTML = ant.d ? 'cinza = <b>' + fmtRef(ant.d) + '</b>' + (he && he.nr ? ' · não realizada (regra das 24h)' : '') : 'sem referência ainda';
   }
-  function saltos() { var c = cfg(); return { n: n('aprox') + (c.tent ? Math.min(n('d_tent'), c.tent) : 0), max: 3 + c.tent }; }
+  function saltos() { var c = cfg(); return { n: n('aprox') + (c.tent ? n('d_tent') : 0), max: 3 + c.tent }; }
   function renderFixo() {
     var el = document.getElementById('fixo'), s = saltos(), j = v('joelho_antes'), corr = v('correcao');
     el.innerHTML = '<b>Saltos máx.</b> ' + s.n + '/' + s.max + ' (ref. 10–15 no dia) · <b>Joelho</b> ' + (j ? esc(j) : '–') + ' · <b>Modo</b> ' + nomeModo() +
       (v('regra24') === 'sim' ? ' · <b>regra das 24h disparou</b>' : '') + ' · <b>Correção</b> ' + (corr ? esc(corr) : '–');
+    var tn = document.getElementById('saltosTop'), pb = document.getElementById('pbar');
+    if (tn) {
+      tn.textContent = s.n + '/' + s.max;
+      document.querySelector('#topMini b').textContent = s.n + '/' + s.max;
+      pb.style.width = Math.min(100, s.max ? s.n / s.max * 100 : 0) + '%';
+      pb.parentNode.classList.toggle('alto', s.n > s.max);
+      document.getElementById('topMini').classList.toggle('alto', s.n > s.max);
+    }
   }
-  document.getElementById('fixo').addEventListener('click', function () { this.classList.toggle('clamp'); });
+  document.getElementById('fixo').addEventListener('click', function () { abreFixo(); });
 
   // ---------- timers (por timestamp, contagem crescente) ----------
   function bl(id) { if (!state.blocos[id]) state.blocos[id] = { t0: null, acc: 0, done: false }; return state.blocos[id]; }
@@ -544,7 +795,7 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
     save(); renderTimers();
   }
   function concluirBloco(id) {
-    var b = bl(id);
+    var y0 = antesConcluir(id), b = bl(id);
     if (b.done) { b.done = false; delete state.vals['dur_' + id]; }
     else {
       pausar(id);
@@ -553,6 +804,7 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
       marcarSessao();
     }
     save(); renderTimers(); refreshInput('dur_' + id);
+    depoisConcluir(id, y0);
   }
   function somaDur() { var s = 0; BLOCOS.forEach(function (b) { s += bl(b.id).done ? n('dur_' + b.id) : Math.round(msBloco(b.id) / 60000); }); return s; }
   function renderTimers() {
@@ -563,9 +815,15 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
       card.classList.toggle('run', !!st.t0);
       card.classList.toggle('is-done', !!st.done);
       var btn = document.getElementById('tbtn_' + b.id);
-      btn.textContent = st.t0 ? '⏸ Pausar' : (st.acc ? '▶ Retomar' : '▶ Iniciar');
+      var rot = st.done ? 'feito' : (st.t0 ? 'pausar' : (st.acc ? 'retomar' : 'iniciar'));
+      if (btn.dataset.r !== rot) { btn.dataset.r = rot; btn.innerHTML = st.done ? IC.ok + 'Concluído' : st.t0 ? IC.pause + 'Pausar' : IC.play + (st.acc ? 'Retomar' : 'Iniciar'); }
       btn.disabled = !!st.done;
-      document.getElementById('tdone_' + b.id).textContent = st.done ? '↺ Reabrir' : '✓ Concluir bloco';
+      var dn = document.getElementById('tdone_' + b.id), rd = st.done ? 'reabrir' : 'concluir';
+      if (dn.dataset.r !== rd) { dn.dataset.r = rd; dn.innerHTML = st.done ? IC.volta + 'Reabrir' : IC.ok + 'Concluir'; dn.setAttribute('aria-label', st.done ? 'reabrir o bloco' : 'concluir o bloco'); }
+      if (st.done) document.getElementById('tv_' + b.id).textContent = n('dur_' + b.id) ? n('dur_' + b.id) + ' min' : '';  // linha: «✓ concluído · 23 min»
+      card.querySelector('.tdl').textContent = n('dur_' + b.id) ? 'concluído ·' : 'concluído';
+      var tp = document.getElementById('tp_' + b.id);
+      if (tp) tp.style.width = (st.done ? 100 : Math.min(100, msBloco(b.id) / 60000 / ALVO(b) * 100)) + '%';
     });
     var el = state.t0 ? Date.now() - state.t0 : 0;
     document.getElementById('sessaoTxt').textContent = state.t0 ? '⏱ ' + fmtMS(el) : '⏱ 00:00';
@@ -575,7 +833,7 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
     if (b5) b5.classList.toggle('destaque', !!state.t0 && min >= 75 && !bl('b5').done);
     if (qual && !state.av[qual]) {
       ban.dataset.q = qual;
-      document.getElementById('banTxt').textContent = qual === 'a' ? '75 min de sessão — vai pro arremesso (bloco 5), mesmo com repetição pendente.' : '90 min de sessão — hora de encerrar.';
+      document.getElementById('banTxt').textContent = qual === 'a' ? '75 min — vai pro arremesso (bloco 5)' : '90 min — hora de encerrar';
       ban.hidden = false;
     } else ban.hidden = true;
     var dur = document.getElementById('in_duracao');
@@ -600,27 +858,53 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
   }
 
   // ---------- componentes ----------
-  function card(id, numTxt, name, mediaHtml, controles, desc, ls) {
-    return '<article class="ex" id="' + id + '"><div class="ex-head"><span class="num">' + numTxt + '</span><h3>' + name + '</h3></div>' + mediaHtml + (controles || '') +
-      '<details class="how"><summary>Como fazer · vídeo</summary><div class="how-body"><div class="desc">' + desc + '</div><div class="parLinks">' + links(ls) + '</div></div></details></article>';
+  // card no padrão A: nº numa pílula, nome + subtítulo (o que vinha em cinza ao lado do nome), ✓ no canto, capa 120×90 com
+  // selo, dica na largura toda, «Como fazer · vídeo» fechado. Feito = 1 linha (✓, capa pequena, nº · nome, resultado de hoje).
+  function cabeca(numTxt, name) {
+    var p = name.split(' <span class="antes">'), sub = p.length > 1 ? p[1].replace(/<\/span>$/, '') : '';
+    return { h3: p[0], sub: sub };
   }
-  function fcard(id, numTxt, name, inner) { return '<article class="ex" id="' + id + '"><div class="ex-head"><span class="num">' + numTxt + '</span><h3>' + name + '</h3></div>' + inner + '</article>'; }
+  function card(id, numTxt, name, mediaHtml, controles, desc, ls) {
+    var cp = CAPA_DE(id);  // capa 4:3 da direção A (pessoa no movimento, uma por card); os dados guardam as antigas
+    if (cp) mediaHtml = mediaHtml.replace(/src="[^"]+"/, 'src="' + cp + '"');
+    var c = cabeca(numTxt, name), img = (mediaHtml.match(/src="([^"]+)"/) || [])[1];
+    return '<article class="ex" id="' + id + '">' +
+      '<button class="drow" type="button" aria-label="abrir de novo"><span class="dck">' + IC.ok + '</span>' + (img ? '<img class="dimg" src="' + img + '" alt="" loading="lazy">' : '') +
+      '<span class="dnm"><b>' + numTxt + '</b> · ' + c.h3 + '</span><span class="dx"></span></button>' +
+      '<div class="ex-head"><span class="num">' + numTxt + '</span><div class="ttl"><h3>' + c.h3 + '</h3>' + (c.sub ? '<div class="hsub">' + c.sub + '</div>' : '') + '</div>' +
+      '<button class="done-btn" type="button" aria-label="marcar feito">' + IC.ok + '</button></div>' + mediaHtml + (controles || '') +
+      '<details class="how"><summary><span>Como fazer · vídeo' + (ls && ls.length > 1 ? 's' : '') + '</span>' + IC.chev + '</summary><div class="how-body"><div class="desc">' + desc + '</div><div class="parLinks">' + links(ls) + '</div></div></details></article>';
+  }
+  function fcard(id, numTxt, name, inner) {
+    var c = cabeca(numTxt, name);
+    return '<article class="ex" id="' + id + '"><div class="ex-head"><span class="num">' + numTxt + '</span><div class="ttl"><h3>' + c.h3 + '</h3>' + (c.sub ? '<div class="hsub">' + c.sub + '</div>' : '') + '</div></div>' + inner + '</article>';
+  }
   function media(img, chips, cue) {
     var dose = '<div class="dose">' + chips.map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>';
-    return '<div class="media">' + (img ? '<img class="thumb" src="' + img + '" alt="vídeo" loading="lazy" width="104" height="78">' : '') + '<div class="media-right">' + dose + '<p class="cue">' + cue + '</p></div></div>';
+    return (img ? '<div class="media"><button class="capa" type="button" aria-label="abrir como fazer e os vídeos"><img class="thumb" src="' + img + '" alt="vídeo" loading="lazy" width="120" height="90"><span class="selo">' + IC.play + 'vídeo</span></button>' : '<div class="media sem-img">') +
+      dose + '</div><p class="cue">' + cue + '</p>';
   }
   function links(ls) { return '<div class="links"><div class="lh">Vídeos</div>' + ls.map(function (l) { return '<a href="' + l.u + '" target="_blank" rel="noopener">' + l.t + '</a>'; }).join('') + '</div>'; }
   function nota(h, cls) { return '<p class="' + (cls || 'cnota') + '">' + h + '</p>'; }
+  // contador: rótulo · − · valor/máx · + (44 px). Vazio mostra em cinza a última sessão. O «−» para no 0.
+  function cvHtml(k) { return temValor(state.vals[k]) ? '<span class="cv">' + n(k) + '</span>' : '<span class="cv cz">' + esc(antVal(k, '–')) + '</span>'; }
   function ctr(k, lab, max, one) {
-    return '<div class="ctr' + (one ? ' one' : '') + '" data-k="' + k + '" data-max="' + max + '"><span class="clab">' + lab + '</span><button type="button" class="cm" aria-label="menos">−</button><span class="cv">' + n(k) + '</span><span class="cmax">/' + max + '</span><button type="button" class="cp" aria-label="mais">+</button></div>';
+    return '<div class="ctr' + (one ? ' one' : '') + '" data-k="' + k + '" data-max="' + max + '"><span class="clab">' + lab + '</span><button type="button" class="cm" aria-label="menos">' + IC.menos + '</button><span class="cvw">' + cvHtml(k) + '<span class="cmax">/' + max + '</span></span><button type="button" class="cp" aria-label="mais">' + IC.mais + '</button></div>';
   }
+  // timer do bloco = cartão: tempo grande «/ alvo», barra do alvo, objetivo, Pausar/Iniciar e Concluir bloco de 52 px
   function tcard(b) {
-    return '<article class="ex tcard" id="tb_' + b.id + '"><div class="trow"><span class="tnum" id="tv_' + b.id + '">00:00</span><span class="talvo">/ ' + alvoDe(b) + ' min</span>' +
-      '<div class="tbtns"><button type="button" class="tbtn" id="tbtn_' + b.id + '" data-b="' + b.id + '">▶ Iniciar</button><button type="button" class="tdone" id="tdone_' + b.id + '" data-b="' + b.id + '">✓ Concluir bloco</button></div></div>' +
-      '<p class="obj"><b>Objetivo:</b> ' + b.obj + '</p></article>';
+    return '<article class="ex tcard" id="tb_' + b.id + '"><div class="trow"><span class="tck">' + IC.ok + '</span><span class="tdl">concluído ·</span><span class="tnum" id="tv_' + b.id + '">00:00</span><span class="talvo">/ ' + alvoDe(b) + ' min</span></div>' +
+      '<div class="tprog"><i id="tp_' + b.id + '"></i></div>' +
+      '<p class="obj">' + b.obj + '</p>' +
+      '<div class="tbtns"><button type="button" class="tbtn" id="tbtn_' + b.id + '" data-b="' + b.id + '">' + IC.play + 'Iniciar</button><button type="button" class="tdone" id="tdone_' + b.id + '" data-b="' + b.id + '">' + IC.ok + 'Concluir</button></div></article>';
   }
   function txt(k, lab, ph) { return '<div class="crow col"><label>' + lab + '</label><input class="tx" id="in_' + k + '" type="text" placeholder="' + esc(ph || antVal(k, '')) + '" value="' + esc(v(k)) + '"></div>'; }
   function num(k, lab, ph, max) { return '<div class="crow"><label>' + lab + '</label><input class="ac" id="in_' + k + '" type="number" inputmode="numeric" min="0"' + (max ? ' max="' + max + '"' : '') + ' placeholder="' + esc(ph || antVal(k, '–')) + '" value="' + esc(v(k)) + '"></div>'; }
+  function txt2(k, lab, ph) { return '<div class="crow col"><label>' + lab + '</label><textarea class="tx2" id="in_' + k + '" rows="2" placeholder="' + esc(ph || antVal(k, '')) + '">' + esc(v(k)) + '</textarea></div>'; }
+  function stpNum(k, lab, ph, max) {  // número 0–10 com − e + em volta do campo (mesmo id in_<k>, mesmo cinza)
+    return '<div class="crow ctrn"><label>' + lab.replace(/ \((\d[^)]*)\)/, ' <span class="nw">($1)</span>') + '</label><span class="stp"><button type="button" class="mn" aria-label="menos um">' + IC.menos + '</button><span class="sval"><input class="ac" id="in_' + k + '" type="number" inputmode="numeric" min="0"' + (max ? ' max="' + max + '"' : '') + ' placeholder="' + esc(ph || antVal(k, '–')) + '" value="' + esc(v(k)) + '"></span><button type="button" class="pl" aria-label="mais um">' + IC.mais + '</button></span></div>';
+  }
+  function soloNum(k, lab, ph) { return '<div class="crow col"><label>' + lab + '</label><input class="ac solo" id="in_' + k + '" type="number" inputmode="numeric" min="0" placeholder="' + esc(ph || antVal(k, '–')) + '" value="' + esc(v(k)) + '"></div>'; }
   function antVal(k, fb) { return (ant.vals && temValor(ant.vals[k])) ? String(ant.vals[k]) : fb; }
   function inp(k, max) { return '<input class="ac" id="in_' + k + '" type="number" inputmode="numeric" min="0" max="' + max + '" placeholder="' + esc(antVal(k, '–')) + '" value="' + esc(v(k)) + '">'; }
   function seg(k, opts, stack, toggle) {
@@ -633,19 +917,24 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
     var r24 = v('regra24');
     var h = '<section class="bloco" id="b0" style="--acc:#9aa3c7"><div class="bh"><h2>BLOCO 0 — PORTA DE ENTRADA<small>joelho + modo do dia · o segundo muda a sessão inteira</small></h2></div>';
     var inner = '<div class="crow"><label>Data</label><input type="date" id="in_data" value="' + esc(dataSessao()) + '"></div>' +
-      num('joelho_antes', 'Joelho de manhã (0–10)', '0–10', 10) +
+      stpNum('joelho_antes', 'Joelho de manhã (0–10)', '0–10', 10) +
       '<div class="crow"><label>A regra das 24h disparou?</label>' + seg('regra24', [['nao', 'Não'], ['sim', 'Sim']]) + '</div>';
     if (r24 === 'sim') {
       inner += '<div class="atencao"><b>O domingo é o primeiro corte da semana</b> (dom &gt; sex &gt; saltos de quarta; Bloco C nunca). Hoje não roda.</div>' +
         '<button type="button" class="btn" id="nrBtn">Registrar a sessão como não realizada</button>';
     } else {
-      inner += '<div class="crow col"><label>Modo do dia <span class="antes">· obrigatório — reconfigura os blocos</span></label>' + seg('modo', MODOS, true) + '</div>' +
+      inner += '<div class="crow col"><label>Modo do dia <span class="antes">· obrigatório — reconfigura os blocos</span></label>' + seg('modo', MODOS.map(function (m) { return [m[0], NOME_MODO[m[0]]]; })).replace('class="seg row"', 'class="seg row modo3"') +
+        '<p class="modo-desc" id="modoDesc">' + (v('modo') ? MODOS.filter(function (m) { return m[0] === v('modo'); })[0][1].replace(/^[^—]*— /, '') : 'escolha o modo de hoje') + '</p></div>' +
         '<div class="crow col"><label>Pernas hoje</label>' + seg('pernas', [['leves', 'leves'], ['normais', 'normais'], ['pesadas', 'pesadas']]) + '</div>' +
         txt('recente', 'Treino de pernas ou jogo recente') +
-        txt('correcao', 'Uma correção principal pra sessão') +
+        txt2('correcao', 'Uma correção principal pra sessão') +
         nota('Não entra aqui: <b>ênfase da semana</b> (é saída do registro final) e <b>correção trazida do personal</b> (o personal é terça e a saída dele vai pro C).');
     }
-    return h + fcard('c0', '0', 'Antes de começar', inner) + '</section>';
+    var rx = (r24 === 'sim' ? 'regra das 24h' : nomeModo()) + (v('joelho_antes') ? ' · joelho ' + esc(v('joelho_antes')) : '');
+    var c0 = fcard('c0', '0', 'Antes de começar', inner)
+      .replace('<article class="ex" id="c0">', '<article class="ex" id="c0" data-rx="' + rx + '"><button class="drow" type="button" aria-label="abrir de novo"><span class="dck">' + IC.ok + '</span><span class="dnm"><b>0</b> · Antes de começar</span><span class="dx"></span></button>')
+      .replace('</div></div>', '</div><button class="done-btn" type="button" aria-label="marcar feito">' + IC.ok + '</button></div>');
+    return h + c0 + '</section>';
   }
 
   // ---------- TELA TREINO ----------
@@ -685,7 +974,7 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
           (c.m === 'pos' ? '<div class="atencao">Pós-jogo: teto de 2–3 tentativas — o orçamento do dia já foi no jogo.</div>' : '') +
           '<div class="prow"><div class="plab">Padrão de hoje <small>· o mesmo nas ' + c.tent + ' tentativas — é isso que torna a série comparável</small></div>' +
           '<div class="crow col"><label>Impulsão habitual</label>' + seg('d_imp', [['um', 'um pé'], ['dois', 'dois pés']]) + '</div>' +
-          txt('d_conc', 'Conclusão habitual', 'ex.: uma mão, por cima') + txt('d_ponto', 'Ponto de partida', 'ex.: ala direita, sem drible') + num('d_drib', 'Nº de dribles', '–', 9) + '</div>' +
+          txt('d_conc', 'Conclusão habitual', 'ex.: uma mão, por cima') + txt('d_ponto', 'Ponto de partida', 'ex.: ala direita, sem drible') + stpNum('d_drib', 'Nº de dribles', '–', 9) + '</div>' +
           ctr('d_tent', 'Tentativas', c.tent, true) + ctr('d_conv', 'Convertidas', c.tent, true) + ctr('d_abort', 'Abortadas <small>· sem salto, registro separado</small>', c.tent, true) +
           '<p class="cnota" id="mm3">' + mm3Txt() + '</p>',
           '<p><strong>Objetivo:</strong> subir a taxa de conversão de uma enterrada que tu já executa, e identificar <strong>onde</strong> ela falha.</p>' +
@@ -755,11 +1044,11 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
       }
       h += '</section>';
     });
-    if (v('regra24') !== 'sim') h += '<button type="button" class="btn" id="irReg">Ir pro REGISTRO →</button>';
+    if (v('regra24') !== 'sim') h += '<button type="button" class="irhoje" id="irReg"><span><b>Registro</b><small>consolidado · ÊNFASE DA SEMANA · Exportar</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>';
     sec.innerHTML = h;
     sec.querySelectorAll('.tbtn').forEach(function (b) { b.addEventListener('click', function () { toggleBloco(b.dataset.b); }); });
     sec.querySelectorAll('.tdone').forEach(function (b) { b.addEventListener('click', function () { concluirBloco(b.dataset.b); }); });
-    totais(); renderTimers();
+    totais(); renderTimers(); pintaCards();
   }
   // miniatura abre/fecha o "Como fazer · vídeo"; link de vídeo fecha o drop ao voltar (como no A)
   document.getElementById('tela-treino').addEventListener('click', function (ev) {
@@ -802,18 +1091,17 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
         '<p class="cnota" id="mm3b">' + mm3Txt() + '</p>') +
       fcard('ft', 'T', 'Leitura da sessão',
         '<div class="crow col"><label>Principal causa dos erros de enterrada</label>' + seg('causa', CAUSAS.map(function (x) { return [x, x]; }), true, true) + '</div>' +
-        txt('correcao_prox', 'Uma correção pra repetir no próximo D') +
-        txt('personal', 'Levar ao personal') +
-        txt('jogo', 'Situação pra tentar no jogo')) +
+        txt2('correcao_prox', 'Uma correção pra repetir no próximo D') +
+        txt2('personal', 'Levar ao personal') +
+        txt2('jogo', 'Situação pra tentar no jogo')) +
       fcard('fs', 'S', 'Saídas do domingo <span class="antes">— obrigatórias pra exportar</span>',
         '<div class="saida">' + txt('enfase', 'ÊNFASE DA SEMANA <span class="antes">— é o que vai governar a terça (B) e a sexta (A). Só o domingo define ênfase.</span>', '3–5 palavras') +
         '<div class="crow col"><label>FECHAR LOG SEMANAL <span class="antes">— confirmação de que o log da nota 06 foi fechado</span></label>' + seg('log_ok', [['sim', 'Log semanal da nota 06 fechado']], true, true) + '</div></div>') +
       fcard('fn', 'N', 'Como foi hoje',
-        num('duracao', 'Duração real (min) <span class="antes">em branco = usa a soma dos timers (valor cinza)</span>', '–') +
-        num('esforco', 'Esforço percebido (0–10)', '0–10', 10) +
-        num('joelho_dd', 'Joelho durante/depois (0–10)', '0–10', 10) +
-        (!sessaoAtiva() ? nota(ant.d ? '<b>Como acordou na segunda:</b> da sessão arquivada, preenche no box «sessão anterior» no topo do REGISTRO.' : '<b>Como acordou na segunda:</b> aparece depois da primeira sessão — fica editável na segunda de manhã, mesmo depois de arquivar.') : num('acordou_seg', 'Como acordou na segunda (0–10) <span class="antes">preenche na segunda de manhã — continua editável depois de arquivar</span>', '0–10', 10)) +
-        nota('Botões no fim da página: <b>Exportar</b> copia o resumo (formato do /quarta; exige ÊNFASE e log fechado) · <b>Nova semana</b> arquiva esta sessão e abre a próxima.')) +
+        soloNum('duracao', 'Duração real (min) <span class="antes">em branco = usa a soma dos timers (valor cinza)</span>', '–') +
+        stpNum('esforco', 'Esforço percebido (0–10)', '0–10', 10) +
+        stpNum('joelho_dd', 'Joelho durante/depois (0–10)', '0–10', 10) +
+        (!sessaoAtiva() ? nota(ant.d ? '<b>Como acordou na segunda:</b> da sessão arquivada, preenche no box «sessão anterior» no topo do REGISTRO.' : '<b>Como acordou na segunda:</b> aparece depois da primeira sessão — fica editável na segunda de manhã, mesmo depois de arquivar.') : stpNum('acordou_seg', 'Como acordou na segunda (0–10) <span class="antes">preenche na segunda de manhã — continua editável depois de arquivar</span>', '0–10', 10))) +
       '</section>';
     totais(); renderTimers();
   }
@@ -845,11 +1133,12 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
     if (k === 'modo' && val === 'pre') pausar('b2');             // bloco 2 sai de cena
     marcarSessao(); save();
     if (k === 'modo' || k === 'regra24') renderTreino();
+    if (k === 'modo' && acimaTeto()) msg(acimaTeto());  // R5-06: avisa na hora (o número não muda)
     else box.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v(k)); });
     totais();
   });
   document.addEventListener('click', function (ev) {
-    if (ev.target.id === 'irB0') { state.tela = 'treino'; save(); renderTreino(); mostrarTela(); window.scrollTo(0, 0); }
+    if (ev.target.id === 'irB0') { state.tela = 'treino'; save(); renderTreino(); mostrarTela(); window.scrollTo(0, 0); spy(); }
     if (ev.target.id === 'irReg') { state.tela = 'registro'; save(); renderRegistro(); mostrarTela(); window.scrollTo(0, 0); }
     if (ev.target.id === 'nrBtn') {
       if (!confirm('Registrar o domingo ' + fmtRef(dataSessao()) + ' como NÃO REALIZADO (regra das 24h) e abrir a próxima sessão?')) return;
@@ -864,11 +1153,16 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
     var box = btn.closest('.ctr'), k = box.dataset.k, max = +box.dataset.max || 99;
     var mais = btn.classList.contains('cp');
     if (!mais && !temValor(state.vals[k])) return;  // "−" no zero, sem valor: não abre sessão
+    if (mais && tetoDe(k) != null && n(k) >= tetoDe(k)) { ajustado(k, TETO_TXT + ' (' + tetoDe(k) + ')'); return; }  // acerto ≤ tentativa
     var val = mais ? Math.min(max, n(k) + 1) : Math.max(0, n(k) - 1);  // clamp só no sentido do toque
     setVal(k, val);
     marcarSessao(); save(); refreshCounters(k); refreshInput(k); totais();
+    if (!mais) corta(k);
   });
-  function refreshCounters(k) { document.querySelectorAll('.ctr[data-k="' + k + '"] .cv').forEach(function (el) { el.textContent = n(k); }); }
+  function refreshCounters(k) {
+    document.querySelectorAll('.ctr[data-k="' + k + '"]').forEach(function (c) { c.querySelector('.cvw').innerHTML = cvHtml(k) + '<span class="cmax">/' + c.dataset.max + '</span>'; });
+    pintaCards();
+  }
   function refreshInput(k) { var el = document.getElementById('in_' + k); if (el && document.activeElement !== el) el.value = v(k); }
   function totais() {
     var cs = 0, csN = 0; SPOTS.forEach(function (s) { if (temValor(state.vals['cs_' + s[0]])) { cs += n('cs_' + s[0]); csN++; } });
@@ -883,10 +1177,27 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
   function mostrarTela() {
     document.getElementById('tela-treino').hidden = state.tela !== 'treino';
     document.getElementById('tela-registro').hidden = state.tela !== 'registro';
-    document.querySelectorAll('#telaSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === state.tela); });
+    document.querySelectorAll('#telaSeg button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.v === state.tela);
+      b.setAttribute('aria-pressed', b.dataset.v === state.tela ? 'true' : 'false');
+    });
+    document.body.classList.toggle('t-treino', state.tela === 'treino');
+    document.body.classList.toggle('t-registro', state.tela === 'registro');
+    marcaTopo();
+    spy();
+  }
+  var rolY = {};  // onde cada tela estava (trocar de tela e voltar não perde o lugar); tocar na tela aberta = topo
+  function irTela(t) {
+    if (t === state.tela) { window.scrollTo(0, 0); return; }
+    rolY[state.tela] = window.scrollY;
+    state.tela = t; save();
+    if (state.tela === 'registro') renderRegistro(); else renderTreino();
+    mostrarTela();
+    window.scrollTo(0, rolY[t] || 0);
+    spy();  // a linha do título volta (ou não) conforme a posição da tela nova
   }
   document.querySelectorAll('#telaSeg button').forEach(function (b) {
-    b.addEventListener('click', function () { state.tela = b.dataset.v; save(); if (state.tela === 'registro') renderRegistro(); else renderTreino(); mostrarTela(); window.scrollTo(0, 0); });
+    b.addEventListener('click', function () { irTela(b.dataset.v); });
   });
 
   // ---------- exportar (formato do /quarta: título · linha por exercício · como foi hoje · textos) ----------
@@ -988,7 +1299,7 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
   document.getElementById('limparBtn').addEventListener('click', function () {
     var temAlgo = Object.keys(state.vals).some(function (k) { return KEEP_LIMPAR.indexOf(k) < 0 && temValor(state.vals[k]); }) || Object.keys(state.blocos).some(function (k) { var b = state.blocos[k]; return !!(b && (b.t0 || b.acc || b.done)); });
     if (!temAlgo) { msg('nada pra limpar'); return; }
-    if (!confirm('Limpar as marcações de hoje?\n\nContadores, campos e timers voltam a zero. O Bloco 0 (joelho, regra das 24 h, modo, pernas, correção), a referência cinza e o histórico ficam. Dá pra desfazer no botão que aparece no rodapé.')) return;
+    if (!confirm('Limpar as marcações de hoje?\n\nContadores, campos e timers voltam a zero. O Bloco 0 (joelho, regra das 24 h, modo, pernas, correção), a referência cinza e o histórico ficam. Dá pra desfazer no botão «Desfazer limpeza», que aparece logo abaixo deste.')) return;
     pausarTudo();  // pausa antes da cópia: o tempo «limpo» não entra na duração ao desfazer
     state.desfazer = { q: Date.now(), vals: Object.assign({}, state.vals), blocos: JSON.parse(JSON.stringify(state.blocos)), t0: state.t0, av: Object.assign({}, state.av) };
     var mant = {}; KEEP_LIMPAR.forEach(function (k) { if (temValor(state.vals[k])) mant[k] = state.vals[k]; });
@@ -1016,9 +1327,313 @@ var CAUSAS = ['mão de lado', 'aproximação', 'recolhida', 'conclusão', 'outro
   window.addEventListener('pageshow', function (ev) { if (ev.persisted) rehidratar(); });
   setInterval(renderTimers, 1000);
 
+  // ---------- direção A (Etapa 5, Rodada 5): cards feitos, «atual», abas, topo, − / +, tetos, rolagem ----------
+  // card feito = ✓ do card (guardado em state.blocos[id] = { done }, o mesmo formato dos blocos) ou o bloco concluído
+  function cardFeito(a) {
+    var st = state.blocos[a.id], sec = a.closest('section.bloco');
+    return !!(st && st.done) || !!(sec && state.blocos[sec.id] && state.blocos[sec.id].done && /^b\d$/.test(sec.id));
+  }
+  function ctrsDe(a) { return [].slice.call(a.querySelectorAll('.ctr[data-k]')); }
+  function faltaNum(a) { return ctrsDe(a).some(function (c) { return !temValor(state.vals[c.dataset.k]); }); }
+  function resumoCard(a) {  // linha do feito: por par «cestas/reps», por contador «n/máx»; sem número = «anotar»
+    var cs = ctrsDe(a); if (!cs.length) return a.dataset.rx || '';
+    var LL = LINHA(a.id); if (LL) return LL;  // R5-03/R5-04/sugestão 3: rótulo curto por app
+    var out = [], usados = {};  // sem rótulo do app: cada par «c/r» e cada contador «n/máx», com «anotar» se falta número
+    [].forEach.call(a.querySelectorAll('.prow'), function (p) {
+      var pc = p.querySelectorAll('.ctr[data-k]');
+      if (pc.length === 2) { pc.forEach(function (c) { usados[c.dataset.k] = 1; }); out.push(lPar('', pc[0].dataset.k, pc[1].dataset.k)); }
+    });
+    cs.forEach(function (c) { if (!usados[c.dataset.k]) out.push(lUm('', c.dataset.k)); });
+    return linhaDe(out);
+  }
+  var ATUAL = null, ABERTO = {};  // «atual» = último card tocado; ABERTO = feito, mas aberto pra anotar (até mexer em outro)
+  function pintaCards() {
+    var sec = document.getElementById('tela-treino');
+    sec.querySelectorAll('article.ex:not(.tcard)').forEach(function (a) {
+      if (!a.querySelector('.done-btn')) return;
+      var f = cardFeito(a);
+      a.classList.toggle('is-done', f);
+      a.classList.toggle('aberto', f && !!ABERTO[a.id]);
+      var dx = a.querySelector('.dx');
+      if (dx) {
+        var t = resumoCard(a), so = t === 'anotar';
+        if (t && typeof t === 'object') { so = !t.tem && t.falta; dx.innerHTML = so ? 'anotar' : esc(t.txt) + (t.falta ? ' · <b class="an">anotar</b>' : ''); }
+        else dx.textContent = t;
+        dx.classList.toggle('anotar', so);
+      }
+      var db = a.querySelector('.done-btn'); if (db) db.setAttribute('aria-pressed', f ? 'true' : 'false');
+    });
+    sec.querySelectorAll('article.ex').forEach(function (a) { a.classList.toggle('atual', a.id === ATUAL); });
+    sec.querySelectorAll('article.tcard').forEach(function (a) { a.classList.toggle('aberto', !!ABERTO[a.id]); });
+    pintaAbas();
+    if (typeof POS_PINTA === 'function') POS_PINTA();
+  }
+  function abreFaltando(bid) {  // concluir o bloco: os cards dele recolhem; o que ficou sem número fica aberto até mexer em outro
+    var b = state.blocos[bid], sec = document.getElementById(bid);
+    if (!sec || !b || !b.done) return;
+    sec.querySelectorAll('article.ex:not(.tcard)').forEach(function (a) {
+      if (a.querySelector('.done-btn') && faltaNum(a) && !(state.blocos[a.id] && state.blocos[a.id].done)) ABERTO[a.id] = true;
+    });
+  }
+  // R5-01 + sugestão 1: concluir deixa o cartão aberto em verde com «Reabrir» no lugar do «Concluir» (vira a linha
+  // «✓ concluído · 23 min · Reabrir» ao mexer em outro card); reabrir devolve o cartão pausado no tempo que estava e os
+  // cards do bloco como estavam. O botão tocado (Concluir ↔ Reabrir) fica debaixo do dedo (a rolagem compensa)
+  function antesConcluir(id) { var t = document.getElementById('tdone_' + id); return t ? t.getBoundingClientRect().top : null; }
+  function depoisConcluir(id, y0) {
+    var b = state.blocos[id], sec = document.getElementById(id);
+    if (b && b.done) { abreFaltando(id); ABERTO['tb_' + id] = true; }
+    else if (sec) sec.querySelectorAll('article.ex').forEach(function (a) { delete ABERTO[a.id]; });
+    pintaCards();
+    var t = document.getElementById('tdone_' + id);
+    if (t && y0 != null) { var dy = t.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) window.scrollBy(0, dy); }
+  }
+  // helpers da LINHA (cada app monta a sua): par «D 5/8», contador «8/8», soma «12/20»; falta = algum número vazio
+  function mxDe(k) { var c = document.querySelector('.ctr[data-k="' + k + '"]'); return c ? +c.dataset.max : 0; }
+  function pre(lab) { return lab ? lab + ' ' : ''; }
+  function lPar(lab, kc, kr) {  // «D 5/8» (cestas/reps); lado em branco = «D –»
+    var c = v(kc), r = v(kr);
+    return { t: pre(lab) + (c || r ? (c || '–') + '/' + (r || '–') : '–'), falta: !c || !r, tem: !!(c || r) };
+  }
+  function lUm(lab, k, suf) { var x = v(k); return { t: pre(lab) + (x ? x + '/' + mxDe(k) : '–') + (suf ? ' ' + suf : ''), falta: !x, tem: !!x }; }  // vazio = «E –»
+  function lSoma(lab, ks, suf) {  // soma de vários contadores «12/20»
+    var s = 0, n = 0, mx = 0; ks.forEach(function (k) { mx += mxDe(k); if (v(k)) { s += +v(k); n++; } });
+    return { t: pre(lab) + (n ? s : '–') + '/' + mx + (suf ? ' ' + suf : ''), falta: n < ks.length, tem: n > 0 };
+  }
+  function lParSoma(lab, pares) {  // soma de pares «ataque 5/8»
+    var c = 0, r = 0, n = 0, falta = false;
+    pares.forEach(function (p) { if (v(p[0])) { c += +v(p[0]); n++; } if (v(p[1])) { r += +v(p[1]); n++; } if (!v(p[0]) || !v(p[1])) falta = true; });
+    return { t: pre(lab) + (n ? c + '/' + r : '–'), falta: falta, tem: n > 0 };
+  }
+  function linhaDe(partes) {
+    return { txt: partes.map(function (p) { return p.t; }).join(' · '), falta: partes.some(function (p) { return p.falta; }), tem: partes.some(function (p) { return p.tem; }) };
+  }
+  function fechaAbertos(exceto) { Object.keys(ABERTO).forEach(function (id) { if (id !== exceto) delete ABERTO[id]; }); }
+  function topH() { return document.querySelector('.top').offsetHeight - ESC; }
+  function mostra(el, suave) {
+    if (!el || el.offsetParent === null) return;
+    var y = el.getBoundingClientRect().top - (topH() + 8), p = el.previousElementSibling;
+    if (p && p.matches('.ex.is-done:not(.aberto)')) y -= p.offsetHeight + 8;
+    if (Math.abs(y) > 2) window.scrollBy({ top: y, behavior: suave ? 'smooth' : 'auto' });
+  }
+  function proximoDepois(a) {  // a tela só anda pra frente: o próximo card não feito DEPOIS deste; no fim, o botão do Registro
+    var todos = [].slice.call(document.querySelectorAll('#tela-treino article.ex:not(.tcard)')).filter(function (x) { return x.querySelector('.done-btn') && x.offsetParent !== null; });
+    var i = todos.indexOf(a);
+    for (var j = i + 1; j < todos.length; j++) if (!cardFeito(todos[j])) return todos[j];
+    return document.getElementById('irReg');
+  }
+  document.getElementById('tela-treino').addEventListener('click', function (ev) {
+    var t = ev.target, a = t.closest ? t.closest('article.ex') : null;
+    if (!a || a.classList.contains('tcard')) return;
+    if (t.closest('.done-btn')) {  // ✓ do card: feito na hora (recolhe) e a tela vai pro próximo
+      var st = state.blocos[a.id] || (state.blocos[a.id] = { t0: null, acc: 0, done: false });
+      st.done = !st.done; if (!st.done) delete state.blocos[a.id];
+      delete ABERTO[a.id]; ATUAL = a.id;
+      marcarSessao(); save(); pintaCards();
+      if (cardFeito(a)) { var nx = proximoDepois(a); if (nx) { if (nx.id !== 'irReg') ATUAL = nx.id; pintaCards(); setTimeout(function () { mostra(nx, true); }, 350); } }
+      return;
+    }
+    if (t.closest('.drow')) { ABERTO[a.id] = true; ATUAL = a.id; pintaCards(); return; }  // os outros, o pointerdown já fechou
+    if (a.classList.contains('aberto') && t.closest('.ttl, .num')) { delete ABERTO[a.id]; pintaCards(); mostra(a, false); return; }
+  });
+  // mexer em qualquer card faz dele o «atual» (só a borda muda) e fecha o que estava aberto pra anotar em outro card. O card
+  // tocado não sai de debaixo do dedo: a rolagem compensa o que recolheu acima dele; quando não dá (tela no alto), o que está
+  // acima fica aberto até um toque em que dê
+  document.getElementById('tela-treino').addEventListener('pointerdown', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('article.ex') : null;
+    if (!a) return;
+    var tc = a.classList.contains('tcard'), id = a.id;  // o cartão do timer não vira «atual», mas fecha o que estava aberto
+    var outros = Object.keys(ABERTO).filter(function (k) { return k !== id; });
+    if ((tc || id === ATUAL) && !outros.length) return;
+    if (!tc) ATUAL = id;
+    if (!outros.length) { pintaCards(); return; }
+    var y0 = a.getBoundingClientRect().top;
+    outros.forEach(function (k) { delete ABERTO[k]; });
+    pintaCards();
+    var dy = a.getBoundingClientRect().top - y0;
+    if (dy < -1 && window.scrollY + dy < 0) {
+      outros.forEach(function (k) { var el = document.getElementById(k); if (el && el.getBoundingClientRect().top < a.getBoundingClientRect().top) ABERTO[k] = true; });
+      pintaCards();
+      dy = a.getBoundingClientRect().top - y0;
+    }
+    if (Math.abs(dy) > 1) window.scrollBy(0, dy);
+  });
+  // abas dos blocos (só no Treino): bolinha da cor + feitos/total; ✓ com o bloco concluído ou todos os cards feitos
+  function pintaAbas() {
+    var nav = document.getElementById('chipsNav'), secs = [].slice.call(document.querySelectorAll('#tela-treino section.bloco'));
+    var ids = secs.map(function (s) { return s.id; }).join(',');
+    if (nav.dataset.ids !== ids) {
+      nav.dataset.ids = ids;
+      nav.innerHTML = secs.map(function (s) { return '<a class="chip" id="chip-' + s.id + '" href="#' + s.id + '" style="--bc:' + (s.style.getPropertyValue('--acc') || '#ff7a45') + '"><span class="ck">' + IC.ok + '</span><span class="dot"></span>' + (ABA[s.id] || s.id) + ' <span class="n"></span></a>'; }).join('');
+    }
+    secs.forEach(function (s) {
+      var cards = [].slice.call(s.querySelectorAll('article.ex:not(.tcard)')).filter(function (a) { return a.querySelector('.done-btn'); });
+      var f = cards.filter(cardFeito).length, done = (state.blocos[s.id] && state.blocos[s.id].done) || (cards.length && f === cards.length);
+      var ch = document.getElementById('chip-' + s.id); if (!ch) return;
+      ch.querySelector('.n').textContent = cards.length ? f + '/' + cards.length : '';
+      ch.classList.toggle('feito', !!done);
+      var bc = s.querySelector('.bcnt'); if (bc) bc.textContent = cards.length ? f + '/' + cards.length : '';
+    });
+  }
+  document.getElementById('chipsNav').addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a.chip') : null;
+    if (!a) return;
+    ev.preventDefault();
+    var s = document.getElementById(a.getAttribute('href').slice(1));
+    if (s) s.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  function spy() {
+    if (!ESC) marcaTopo();  // R5-05: a linha do título medida antes da página pronta dava 0 (e o número pequeno aparecia no alto)
+    var rol = window.scrollY > ESC - 4;
+    if (rol !== document.body.classList.contains('rolou')) document.body.classList.toggle('rolou', rol);
+    if (state.tela !== 'treino') return;
+    var lim = document.querySelector('.top').getBoundingClientRect().bottom + 160, cur = null;
+    document.querySelectorAll('#tela-treino section.bloco').forEach(function (s) { if (s.getBoundingClientRect().top <= lim) cur = s.id; });
+    var nav = document.getElementById('chipsNav');
+    nav.querySelectorAll('.chip').forEach(function (c) {
+      var on = c.id === 'chip-' + cur;
+      if (on && !c.classList.contains('on')) { var l = c.offsetLeft - 16; if (l < nav.scrollLeft || c.offsetLeft + c.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollTo({ left: Math.max(0, l), behavior: 'smooth' }); }
+      c.classList.toggle('on', on);
+    });
+  }
+  var spyF = 0;
+  window.addEventListener('scroll', function () {
+    if (spyF) return;
+    spyF = requestAnimationFrame(function () { spyF = 0; spy(); });
+  }, { passive: true });
+  // ao rolar, a linha do título sai e ficam fixos a barra, Treino · Registro e as abas (.top com top = −linha do título)
+  var ESC = 0;
+  function marcaTopo() {
+    var t = document.querySelector('.top'), tr = t.querySelector('.top-row');
+    ESC = Math.max(0, Math.round(tr.getBoundingClientRect().bottom - t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).paddingTop) - 12)));
+    document.documentElement.style.setProperty('--esc', ESC + 'px');
+    document.documentElement.style.setProperty('--toph', topH() + 'px');
+  }
+  window.addEventListener('resize', marcaTopo);
+  window.addEventListener('load', function () { marcaTopo(); spy(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { marcaTopo(); spy(); } });
+  // número 0–10 com − e + (Registro): mexe no mesmo campo, que salva como se fosse digitado; o «−» para no 0
+  function poe(inp, val) {
+    inp.value = val;
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.stp > button') : null;
+    if (!b) return;
+    var inp = b.parentNode.querySelector('input.ac');
+    if (!inp) return;
+    var cur = inp.value, mx = inp.max !== '' ? +inp.max : 999;
+    if (b.classList.contains('mn')) { if (cur !== '' && +cur <= 0) return; poe(inp, cur === '' ? '0' : String(Math.max(0, Math.min(mx, +cur - 1)))); }
+    else poe(inp, String(cur === '' ? Math.min(1, mx) : Math.min(mx, +cur + 1)));
+  });
+  // acerto ≤ tentativa (TETO: acerto → tentativa). O teto vale no + e ao digitar; baixar a tentativa (valor final) baixa o
+  // acerto que passou, com aviso na hora embaixo do rótulo (a linha cabe na altura do contador: nada se mexe)
+  function tetoDe(k) { var t = TETO[k]; return t && temValor(state.vals[t]) ? +state.vals[t] : null; }
+  function ajustado(k, txt) {
+    document.querySelectorAll('.ctr[data-k="' + k + '"] .clab').forEach(function (lab) {  // no contador: linha embaixo do rótulo
+      var velho = lab.querySelector('.aj'); if (velho) velho.parentNode.removeChild(velho);
+      var sp = document.createElement('span'); sp.className = 'aj'; sp.textContent = txt; lab.appendChild(sp);
+      setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 6000);
+    });
+    var inp = document.getElementById('in_' + k);  // no campo do Registro: contorno laranja (a linha do Registro não muda de altura)
+    if (inp) { inp.classList.add('aj-flash'); setTimeout(function () { inp.classList.remove('aj-flash'); }, 2500); }
+    msg(txt);
+  }
+  function corta(tent) {
+    Object.keys(TETO).forEach(function (a) {
+      if (TETO[a] !== tent) return;
+      var t = tetoDe(a);
+      if (t != null && temValor(state.vals[a]) && +state.vals[a] > t) {
+        setVal(a, t); save(); refreshCounters(a); refreshInput(a); totais(); pintaCards();
+        ajustado(a, AJ_TXT(a) + ' pra ' + t);
+      }
+    });
+  }
+  document.addEventListener('change', function (ev) {
+    var id = ev.target && ev.target.id;
+    if (id && id.indexOf('in_') === 0) corta(id.slice(3));
+  });
+  // sem quebra de linha nos campos de 2 linhas (o Exportar continua com uma linha por campo)
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('tx2')) { ev.preventDefault(); ev.target.blur(); }
+  });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t.classList && t.classList.contains('tx2') && /\n/.test(t.value)) t.value = t.value.replace(/\s*\n+\s*/g, ' ');
+    if (t.id && t.id.indexOf('in_') === 0 && TETO[t.id.slice(3)]) {  // digitar um acerto acima da tentativa vira a tentativa
+      var tt = tetoDe(t.id.slice(3)); if (tt != null && t.value !== '' && +t.value > tt) t.value = String(tt);
+    }
+  }, true);
+  // sugestão 2: a linha fixa (joelho/tarefa…) fica sempre em 1 linha; tocar abre o texto inteiro por cima, sem empurrar nada
+  function fechaFixo() { var f = document.querySelector('.fixo-full'); if (f) f.parentNode.removeChild(f); }
+  function abreFixo() {
+    if (document.querySelector('.fixo-full')) { fechaFixo(); return; }
+    var d = document.createElement('div');
+    d.className = 'fixo-full'; d.innerHTML = document.getElementById('fixo').innerHTML;
+    d.addEventListener('click', fechaFixo);
+    document.querySelector('.top').appendChild(d);
+  }
+  window.addEventListener('scroll', function () { if (document.querySelector('.fixo-full')) fechaFixo(); }, { passive: true });
+  document.addEventListener('pointerdown', function (ev) {
+    if (document.querySelector('.fixo-full') && !(ev.target.closest && ev.target.closest('.fixo-full, #fixo'))) fechaFixo();
+  }, true);
+  // fim do Treino → Registro
+  document.addEventListener('click', function (ev) {
+    if (ev.target.closest && ev.target.closest('#irReg')) { ev.stopPropagation(); irTela('registro'); }
+  }, true);
+
+  // Treino D: rótulos das abas, alvo do bloco (o bloco 3 muda com o modo), tetos (convertidas ≤ tentativas)
+  var ABA = { b0: '0 · Entrada', b1: '1 · Prep', b2: '2 · Enterrada', b3: '3 · Criação', b4: '4 · Solução', b5: '5 · Arremesso' };
+  function ALVO(b) { return alvoDe(b); }
+  var TETO = { d_conv: 'd_tent' };
+  function AJ_TXT() { return 'ajustadas'; }
+  var TETO_TXT = 'no máx. as tentativas';
+  // capas 4:3 (ferramentas/thumbs_design_a_cd.py): uma por card
+  var CAPA = { c1a: 'img/v_wX9RmYxL2W8_hq1.jpg', c1b: 'img/v_zh2JLinO-ws_hq1.jpg', c1c: 'img/v__5w2FD24CUU_hq.jpg', c2: 'img/v_Vc3TKW1PEQ4_hq.jpg', c3a: 'img/v_zh2JLinO-ws_hq2.jpg', c3b: 'img/v_JrKdsdsZ3Hw_hq.jpg', c4a: 'img/v_zh2JLinO-ws_hq.jpg', c4b: 'img/v_ecPyYg53Rw8_hq.jpg', c5a: 'img/v_IYzPW29rYEI_hq.jpg', c5b: 'img/v_iW2VFzBiaQo_hq3.jpg' };
+  function CAPA_DE(id) { return CAPA[id]; }
+  // linha do card feito (R5-03/R5-04 / sugestão 3): rótulo curto, os dois lados sempre, «anotar» quando falta um número
+  function LINHA(id) {
+    if (id === 'c1b') return linhaDe([lUm('D', 'b1_bd'), lUm('E', 'b1_be')]);
+    if (id === 'c1c') return linhaDe([lUm('', 'aprox', 'saltos')]);
+    if (id === 'c2') {  // «3/6 · 1 abortada» (convertidas/tentativas + abortadas)
+      var tn = v('d_tent'), cv = v('d_conv'), ab = +v('d_abort') || 0;
+      return linhaDe([{ t: (cv || tn ? (cv || '–') + '/' + (tn || '–') : '–'), falta: !tn || !cv, tem: !!(tn || cv) }].concat(ab ? [{ t: ab + (ab > 1 ? ' abortadas' : ' abortada'), falta: false, tem: true }] : []));
+    }
+    if (id === 'c3a') return linhaDe([lUm('D', 'io_d'), lUm('E', 'io_e')]);
+    if (id === 'c3b') return linhaDe([lUm('D', 'ic_d'), lUm('E', 'ic_e')]);
+    if (id === 'c4a') return linhaDe([lUm('D', 'bj_d'), lUm('E', 'bj_e')]);
+    if (id === 'c4b') return linhaDe([lUm('', 'pu_c', 'acertos'), lUm('', 'pu_p', 'paradas')]);
+    if (id === 'c5a') return linhaDe([lSoma('', SPOTS.map(function (s) { return 'cs_' + s[0]; }))]);
+    if (id === 'c5b') return linhaDe([lUm('', 'll_1'), lUm('', 'll_2')]);
+    return null;
+  }
+  // R5-06: trocar o modo com tentativas acima do teto novo — aviso embaixo do rótulo enquanto passar (o número fica)
+  function acimaTeto() { var c = cfg(); return c.tent && n('d_tent') > c.tent ? n('d_tent') + ' anotadas · teto de hoje ' + c.tent : ''; }
+  function POS_PINTA() {
+    var lab = document.querySelector('.ctr[data-k="d_tent"] .clab'); if (!lab) return;
+    var tx = acimaTeto(), sp = lab.querySelector('.aj.teto');
+    if (!tx) { if (sp) sp.parentNode.removeChild(sp); return; }
+    if (!sp) { sp = document.createElement('span'); sp.className = 'aj teto'; lab.appendChild(sp); }
+    sp.textContent = tx;
+  }
   renderRef(); renderFixo();
   if (state.tela === 'registro') renderRegistro(); else renderTreino();
   mostrarTela();
+  marcaTopo();
+  pintaCards();
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var Y0 = null;
+  try { Y0 = JSON.parse(sessionStorage.getItem('treino_d_y') || 'null'); } catch (e) {}
+  function guardaY() { try { sessionStorage.setItem('treino_d_y', JSON.stringify({ t: state.tela, y: Math.round(window.scrollY) })); } catch (e) {} }
+  window.addEventListener('pagehide', guardaY);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) guardaY(); });
+  if (state.desfazer && Date.now() - (state.desfazer.q || 0) < 15000) {  // acabou de limpar: o «Desfazer limpeza» à vista
+    if (state.tela !== 'registro') { state.tela = 'registro'; renderRegistro(); mostrarTela(); }
+    document.getElementById('desfazerBtn').scrollIntoView({ block: 'center' });
+    msg('marcações limpas — «Desfazer limpeza» devolve tudo');
+  } else if (sessaoAtiva() && Y0 && Y0.t === state.tela) window.scrollTo(0, Y0.y);
+  else window.scrollTo(0, 0);
+  spy();
 })();
 
 // ---- comum a todos os apps (patch_geral 2026-09-14): número dentro de min/max · botão Copiar confirma no lugar ----
