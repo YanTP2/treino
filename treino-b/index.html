@@ -257,68 +257,251 @@
   .pbar i { background:linear-gradient(90deg,#ff7a45,#c084fc); }
   .top { border-bottom-color:#3a2f4a; }
 
-  /* -------- Treino B: identidade (listra vermelho→laranja), telas e formulário -------- */
-  .top h1 { text-shadow:0 0 18px rgba(239,68,68,.35); }
-  .top h1 small { white-space:normal; }
-  .crow label .antes, .crow.col label .antes { white-space:normal; }
-  .ex-head h3 .antes { white-space:normal; }
-  .pbar i { width:100%; background:linear-gradient(90deg,#ef4444,#ff7a45); }
+  /* ===== direção A (Etapa 5, 13/12/2026): Treino B — as mesmas peças do Treino A/FB/Quarta já no ar. Cores do basquete:
+     fundo #0e0c14 · cartão #1a1622 · campo #241f2f · caixa #211c2b · linha #2e2839 · texto #e8e8ec · apagado #9d9da6 ·
+     laranja #ff7a45 · listra do B vermelho #ef4444 → laranja. Telas: Pauta vermelho · Registro laranja · Histórico violeta ===== */
+  :root { --toph:130px; --rnd:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
   #tela-pauta { --acc:#ef4444; } #tela-registro { --acc:#ff7a45; } #tela-hist { --acc:#c084fc; }
-  .chips-nav { display:flex; }
-  .seg.telas { display:flex; gap:6px; padding:8px 0 10px; flex:1; width:100%; }
-  .seg.telas button { flex:1; min-height:50px; padding:7px 4px; font-size:14px; line-height:1.15; }
-  .seg.telas button small { display:block; font-size:11px; font-weight:600; opacity:.75; margin-top:2px; }
-  .seg.stack { flex-direction:column; align-items:stretch; width:100%; }
-  .seg.stack button { width:100%; min-height:44px; text-align:left; padding:10px 14px; }
-  .seg.stack button::before { content:'○ '; opacity:.7; }
-  .seg.stack button.on::before { content:'● '; opacity:1; }
-  .top-sub { padding-bottom:2px; }
-  .seg.telas button.on { background:#ff7a45; border-color:#ff7a45; }
-  .crow.col { flex-direction:column; align-items:stretch; gap:5px; }
-  .crow.col label { flex:none; }
-  .crow.col input.tx, .crow.col textarea { width:100%; flex:none; }
-  .crow textarea { background:#0e0c14; border:1px solid #2e2839; border-radius:8px; color:#e8e8ec; font-size:16px; padding:10px; min-height:60px; font-family:inherit; }
-  .crow select { flex:1; min-width:0; min-height:44px; background:#0e0c14; border:1px solid #2e2839; border-radius:8px; color:#e8e8ec; font-size:16px; padding:8px; }
-  .aviso { background:#3a2416; color:#ffb08a; border:1px solid #7a4a2a; border-radius:8px; padding:10px 12px; margin:8px 0 4px; font-size:14px; font-weight:700; line-height:1.4; }
-  .frase { background:#0e0c14; border:1px solid #241f2f; border-radius:8px; padding:12px; font-size:16px; line-height:1.5; color:#e8e8ec; margin:8px 0; }
-  .frase b { color:#ff7a45; }
-  .btn { min-height:44px; border-radius:10px; border:1.5px solid #ff7a45; background:transparent; color:#ff7a45; font-size:15px; font-weight:800; padding:10px 14px; cursor:pointer; width:100%; margin-top:6px; }
-  .btn.sec { border-color:#2e2839; color:#aeaeb8; font-weight:700; }
-  #btnSugestao { text-align:left; font-weight:600; line-height:1.35; white-space:normal; }
-  .lemb { padding-left:18px; font-size:14.5px; line-height:1.55; color:#e8e8ec; }
-  .lemb li { margin-bottom:6px; }
-  .pergunta { font-size:18px; font-weight:800; color:#ff7a45; text-align:center; padding:8px 0 10px; line-height:1.3; }
-  table.estr { width:100%; border-collapse:collapse; font-size:13.5px; margin:6px 0; }
-  table.estr td { padding:6px 4px; border-bottom:1px solid #241f2f; color:#aeaeb8; vertical-align:top; }
-  table.estr td:first-child { color:#9d9da6; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; }
-  table.estr td:last-child { text-align:right; white-space:nowrap; }
-  details.refb { border-top:1px solid #241f2f; margin:8px 0 4px; }
-  details.refb summary { list-style:none; cursor:pointer; font-size:13px; font-weight:700; color:#ffb08a; padding:10px 0; display:flex; gap:6px; align-items:center; }
-  details.refb summary::-webkit-details-marker { display:none; }
-  details.refb summary::before { content:"▸"; transition:transform .2s; }
-  details.refb[open] summary::before { transform:rotate(90deg); }
-  .guia { font-size:13px; color:#aeaeb8; line-height:1.5; padding:4px 0 6px; }
+  .ex { scroll-margin-top:calc(var(--toph) + 10px); }
+  input[type=number] { -moz-appearance:textfield; appearance:textfield; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  /* topo: nome + linha do treino | saltos contados; barra até 15; Pauta · Registro · Histórico — ao rolar, a linha do título sai */
+  .top { padding:calc(12px + env(safe-area-inset-top)) 16px 10px; margin:0 -14px; border-bottom:1px solid #2e2839; top:calc(-1 * var(--esc, 0px)); }
+  .top-row { align-items:center; gap:10px; min-height:40px; }
+  .tit { flex:1; min-width:0; }
+  .top h1 { flex:none; font-size:22px; font-weight:800; letter-spacing:-.3px; line-height:1.15; color:#e8e8ec; text-shadow:none; }
+  .tsub { font-size:12.5px; color:#9d9da6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tcnt { display:flex; flex-direction:column; align-items:flex-end; line-height:1.1; flex-shrink:0; }
+  .tcnt .prog-txt { font:800 24px var(--rnd); color:#e8e8ec; letter-spacing:-.3px; }
+  .tcnt small { font-size:11.5px; color:#9d9da6; white-space:nowrap; }
+  .pbar { height:4px; border-radius:2px; background:#2e2839; margin:10px 0 0; overflow:hidden; }
+  .pbar i { width:0; background:linear-gradient(90deg,#ef4444,#ff7a45); }
+  .pbar.alto i { background:#f87171; }
+  .telas { display:flex; gap:3px; padding:3px; border-radius:12px; background:#211c2b; margin-top:10px; }
+  .telas button {
+    flex:1 1 0; height:38px; border:0; border-radius:9px; background:transparent; color:#9d9da6;
+    font-size:15px; font-weight:600; font-family:inherit; cursor:pointer;
+  }
+  .telas button.on { background:#ff7a45; color:#0e0c14; font-weight:700; }
+  /* faixa: sessão de hoje · cinza = data da última sessão */
+  .dia { margin:14px 0 0; font-size:13px; color:#9d9da6; line-height:1.45; font-variant-numeric:tabular-nums;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #sessaoTxt:not(:empty)::after { content:" · "; }
+  .dia b { color:#e8e8ec; font-weight:700; }
+  /* cabeça da tela: barra da cor + nome + resumo */
+  .bh { margin:18px 0 10px; padding:0; background:none; border-left:0; border-radius:0; justify-content:flex-start; gap:10px; }
+  .bh::before { content:""; width:4px; align-self:stretch; min-height:34px; border-radius:2px; background:var(--acc); flex-shrink:0; }
+  .bh h2 { flex:1; font-size:14px; letter-spacing:.06em; }
+  .bh h2 small { letter-spacing:0; font-size:12.5px; font-weight:500; color:#9d9da6; margin-top:2px; line-height:1.35; }
+  /* card: nº numa pílula, nome + subtítulo; o card tocado por último ganha a borda da cor da tela (só a cor muda) */
+  .ex { border-radius:18px; padding:14px; }
+  .ex.atual { border-color:var(--acc); }
+  .ex-head { align-items:center; gap:10px; margin-bottom:6px; }
+  .num { min-width:32px; height:30px; padding:0 9px; border-radius:15px; margin-top:0; font:800 13.5px var(--rnd); white-space:nowrap; letter-spacing:-.2px; cursor:default; }
+  .num svg { display:block; }
+  .ttl { flex:1; min-width:0; }
+  .ex-head h3 { font-size:17px; font-weight:700; line-height:1.25; letter-spacing:-.2px; text-wrap:balance; }
+  .hsub { font-size:13px; font-weight:600; color:#9d9da6; margin-top:2px; line-height:1.35; }
+  /* campos: rótulo em cima e campo de 46 px; números com − e + de 44 px em volta (o número no meio é o campo) */
+  .crow { padding:6px 0; }
+  .crow > label { font-size:14px; font-weight:600; color:#cfccd8; line-height:1.3; }
+  .crow label .antes { white-space:normal; font-weight:500; color:#9d9da6; font-size:12.5px; }
+  .nw { white-space:nowrap; }  /* «(0–10)» não quebra no traço */
+  .crow.col { flex-direction:column; align-items:stretch; gap:6px; }
+  .crow.col > label { flex:none; }
+  .crow.col input.tx, .crow.col select {
+    flex:none; width:100%; height:46px; background:#241f2f; border:1px solid #2e2839; border-radius:12px; padding:0 12px;
+    font-size:16px; font-weight:600; color:#e8e8ec; font-family:inherit;
+  }
+  .crow.col input.ac.solo { width:120px; height:48px; background:#241f2f; border-radius:12px; font:700 19px var(--rnd); }
+  .ctr { gap:10px; min-height:58px; padding:4px 0; }
+  .ctr > label { flex:1; min-width:0; }
+  .ctr > label .antes { display:block; margin-top:2px; }
+  .stp { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+  .stp > button {
+    width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    cursor:pointer; flex-shrink:0; padding:0; -webkit-user-select:none; user-select:none;
+  }
+  .stp .mn { background:#241f2f; border:1px solid #2e2839; color:#cfccd8; }
+  .stp .pl { background:var(--acc); border:0; color:#0e0c14; }
+  .stp > button:active { transform:scale(.94); }
+  .sval { display:flex; align-items:baseline; justify-content:center; min-width:62px; }
+  .sval input.ac {
+    width:40px; height:44px; padding:0; border:0; border-radius:8px; background:transparent; color:#e8e8ec;
+    font:800 23px var(--rnd); text-align:right; font-variant-numeric:tabular-nums;
+  }
+  .sval.so input.ac { width:56px; text-align:center; }
+  .sval input.ac::placeholder { color:#5f586e; font-weight:700; }
+  .sval.fr { align-items:center; gap:3px; min-width:0; }
+  .sval.fr input.ac { width:34px; text-align:right; }
+  .sval .x { font:700 15px var(--rnd); color:#9d9da6; }
+  .sval input.tt {
+    width:40px; height:36px; padding:0; border:1px solid #2e2839; border-radius:8px; background:#241f2f; color:#9d9da6;
+    font:700 16px var(--rnd); text-align:center; font-variant-numeric:tabular-nums;
+  }
+  .crow .stot { font:800 17px var(--rnd); color:var(--acc); font-variant-numeric:tabular-nums; }
+  /* origem do par: 2 + 1 botões largos */
+  .seg.orig { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .seg.orig button {
+    min-height:46px; padding:6px 4px; border-radius:12px; border:1.5px solid #2e2839; background:#211c2b; color:#e8e8ec;
+    font-size:14.5px; font-weight:600; font-family:inherit; line-height:1.2;
+  }
+  .seg.orig button:last-child { grid-column:1 / -1; }
+  .seg.orig button.on { background:#ff7a45; border-color:#ff7a45; color:#0e0c14; font-weight:700; }
+  /* botões, caixas e textos do card */
+  .btn {
+    display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:48px; margin-top:8px;
+    padding:10px 14px; border-radius:14px; border:2px solid var(--acc); background:transparent; color:#e8e8ec;
+    font-size:15px; font-weight:700; font-family:inherit; cursor:pointer;
+  }
+  .btn svg { color:var(--acc); flex-shrink:0; }
+  .btn.sec { border:1px solid #2e2839; background:#211c2b; color:#cfccd8; font-weight:600; }
+  #btnSugestao { justify-content:flex-start; text-align:left; line-height:1.35; font-size:14px; white-space:normal; }
+  .ex .cnota { font-size:13.5px; color:#aeaab8; line-height:1.45; padding:8px 0 2px; }
+  .ex .cnota b { color:#e8e8ec; }
+  #p1 .cnota { background:#211c2b; border-radius:12px; padding:12px 14px; margin:8px 0 0; }
+  .aviso { background:#3a2416; color:#ffb08a; border:0; border-radius:12px; padding:10px 12px; margin:8px 0 4px; font-size:14px; font-weight:700; line-height:1.4; }
+  .frase { background:#211c2b; border:0; border-radius:12px; padding:12px 14px; margin:8px 0 0; font-size:16px; line-height:1.5; color:#e8e8ec; }
+  .frase b { color:var(--acc); }
+  .lemb { list-style:none; padding:0; margin:6px 0 2px; display:flex; flex-direction:column; gap:9px; }
+  .lemb li { position:relative; padding-left:16px; margin:0; font-size:15px; line-height:1.45; color:#cfccd8; }
+  .lemb li::before { content:""; position:absolute; left:2px; top:.6em; width:6px; height:6px; border-radius:3px; background:var(--acc); }
+  .lemb li b { color:#e8e8ec; }
+  .pergunta { font-size:18px; font-weight:800; color:var(--acc); text-align:center; padding:8px 0 10px; line-height:1.3; }
+  table.estr { width:100%; border-collapse:separate; border-spacing:0; margin:8px 0 0; background:#211c2b; border-radius:12px; overflow:hidden; font-size:14px; }
+  table.estr td { padding:9px 10px; border-bottom:1px solid #2e2839; color:#cfccd8; vertical-align:top; line-height:1.35; }
+  table.estr tr:last-child td { border-bottom:0; }
+  table.estr td:first-child { width:1%; color:#9d9da6; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; }
+  table.estr td:last-child { width:1%; text-align:right; white-space:nowrap; color:#9d9da6; }
+  .guia { font-size:13px; color:#aeaab8; line-height:1.5; padding:10px 12px; margin:8px 0 2px; background:#211c2b; border-radius:12px; }
   .guia b { color:#e8e8ec; }
-  .saida { border:1.5px solid #ff7a45; border-radius:10px; padding:10px 12px; margin-top:8px; }
-  .saida label { color:#ff7a45 !important; font-size:14px !important; }
+  .saida { border:2px solid var(--acc); border-radius:14px; padding:6px 12px 10px; margin-top:10px; }
+  .saida label { color:var(--acc) !important; font-size:14px !important; font-weight:800 !important; }
+  /* «Referência do bloco» = o mesmo componente do «Como fazer» (fechado, chevron à direita) */
+  details.how { margin-top:12px; border-top:1px solid #2e2839; padding-top:2px; }
+  details.how summary {
+    list-style:none; cursor:pointer; font-size:14px; font-weight:700; color:#ffb08a;
+    padding:11px 0 4px; display:flex; align-items:center; gap:8px;
+  }
+  details.how summary::-webkit-details-marker { display:none; }
+  details.how summary::before { content:none; }
+  details.how summary span { flex:1; }
+  details.how .chev { color:#9d9da6; transition:transform .2s; }
+  details.how[open] .chev { transform:rotate(180deg); }
+  details.how .cnota { font-size:14px; line-height:1.55; padding:6px 0 4px; }
+  /* Histórico */
+  .hrow { font-size:14px; color:#cfccd8; padding:9px 0; border-bottom:1px solid #2e2839; line-height:1.45; }
+  .hrow:last-child { border-bottom:0; }
   .hrow b { color:#e8e8ec; }
-  .vazio { font-size:13.5px; color:#8e8e96; padding:6px 0; }
+  .vazio { font-size:14px; color:#9d9da6; padding:8px 0 2px; }
+  /* fim da Pauta: vai pro Registro (a tela só anda pra frente) */
+  .irhoje {
+    display:flex; align-items:center; gap:12px; width:100%; margin:6px 0 0; padding:12px 16px; min-height:62px;
+    background:#1a1622; border:1px solid #2e2839; border-radius:14px; color:#e8e8ec; text-align:left;
+    font-family:inherit; cursor:pointer;
+  }
+  .irhoje span { flex:1; display:flex; flex-direction:column; gap:2px; }
+  .irhoje b { font-size:15.5px; font-weight:700; }
+  .irhoje small { font-size:12.5px; color:#9d9da6; }
+  .irhoje .chev { transform:rotate(-90deg); color:#ff7a45; flex-shrink:0; }
+  /* fim: Nova semana (principal), Exportar, Limpar só no fim do Registro; Notas, versão e links no fim de toda tela */
+  body:not(.t-registro) .foot-btns, body:not(.t-pauta) #irReg { display:none; }
+  .foot { margin-top:24px; }
+  body:not(.t-registro) .foot { margin-top:10px; }
+  .foot-btns { align-items:stretch; }
+  .foot .reset { min-height:52px; border-radius:14px; font-size:16px; background:#ff7a45; border:0; color:#0e0c14; }
+  .foot .copiar { min-height:48px; border-radius:14px; font-size:15px; }
+  .foot-info { margin-top:18px; }
+  .foot-info .ident { margin-bottom:8px; }
+  .resumo-box { font-size:16px; }  /* caixa de reserva do Exportar também sem zoom (≥ 16 px) */
+  /* ===== Rodada 4 do revisor (13/12/2026) ===== */
+  /* sugestão 1: com a tela rolada (linha do título fora), os saltos ficam na ponta direita da barra — sobreposto, nada se mexe */
+  .pbw { position:relative; margin:10px 0 0; }
+  .pbw .pbar { margin:0; }
+  .pmini {
+    position:absolute; right:0; top:50%; transform:translateY(-50%); font-size:12px; line-height:16px; color:#9d9da6;
+    white-space:nowrap; font-variant-numeric:tabular-nums; opacity:0; pointer-events:none; transition:opacity .2s;
+    background:#0e0c14; padding-left:8px;
+  }
+  .pmini b { color:#e8e8ec; font:800 13px var(--rnd); }
+  .pmini.alto b { color:#f87171; }
+  body.rolou .pmini { opacity:1; }
+  body.rolou .pbw .pbar { margin-right:134px; }
+  /* sugestão 3: abas R1…R6 só no Registro; larguras iguais (o ✓ entrando não muda o tamanho de nada) */
+  .chips-nav.abas { display:flex; gap:6px; padding:10px 0 0; margin:0; overflow:visible; }
+  body:not(.t-registro) .chips-nav.abas { display:none; }
+  .abas .chip {
+    flex:1 1 0; min-width:0; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:36px; padding:0 4px;
+    border-radius:18px; font-size:14px; font-weight:600; background:#211c2b; border:1px solid #2e2839; color:#e8e8ec; text-decoration:none;
+  }
+  .abas .chip .dot { width:8px; height:8px; border-radius:4px; background:#ff7a45; flex-shrink:0; }
+  .abas .chip .ck { display:none; color:#34d399; }
+  .abas .chip .ck svg { width:15px; height:15px; display:block; }
+  .abas .chip.feito { color:#9d9da6; }
+  .abas .chip.feito .ck { display:flex; }
+  .abas .chip.feito .dot { display:none; }
+  .abas .chip.on { background:#ff7a45; border-color:#ff7a45; color:#0e0c14; }
+  .abas .chip.on .dot { display:none; }
+  .abas .chip.on .ck { color:#0e0c14; }
+  /* sugestão 2: campo de 2 linhas (altura fixa: digitar não muda o tamanho) */
+  .crow.col textarea.tx2 {
+    width:100%; height:68px; resize:none; background:#241f2f; border:1px solid #2e2839; border-radius:12px; padding:10px 12px;
+    font-size:16px; font-weight:600; line-height:1.35; color:#e8e8ec; font-family:inherit;
+  }
+  .crow.col textarea.tx2::placeholder { color:#5c5c66; }
+  /* sugestão 5: sessão aberta há mais de 6 dias → faixa de aviso */
+  .dia.velha {
+    display:flex; align-items:center; gap:8px; white-space:normal; padding:8px 8px 8px 12px; border-radius:12px;
+    background:#3a2416; color:#ffb08a; font-weight:700;
+  }
+  .dia.velha b { color:#ffb08a; }
+  .dia.velha #sessaoTxt { flex:1; min-width:0; }
+  .dia.velha #sessaoTxt::after { content:none; }
+  #irNova {
+    flex-shrink:0; min-height:36px; padding:0 12px; border-radius:10px; border:1px solid #ffb08a; background:transparent;
+    color:#ffb08a; font-size:13px; font-weight:800; font-family:inherit; cursor:pointer;
+  }
+  /* sugestão 6: «Rever o movimento» apagado sem URL (mesma altura com e sem: nada se mexe) */
+  .btn.vid { flex-direction:column; gap:1px; height:60px; min-height:60px; padding-top:0; padding-bottom:0; }
+  .btn.vid .bvl { display:flex; align-items:center; gap:8px; }
+  .btn.vid small { display:none; font-size:12.5px; font-weight:600; color:#9d9da6; }
+  .btn.vid.semurl { border-color:#2e2839; color:#9d9da6; }
+  .btn.vid.semurl svg { color:#6f6880; }
+  .btn.vid.semurl small { display:block; }
+  /* R4-04: «cestas ajustadas pra 8» embaixo do rótulo (cabe na altura da linha do contador) */
+  .ctr > label .aj { display:block; margin-top:2px; font-size:12.5px; font-weight:700; color:#ffb08a; white-space:nowrap; }
 </style>
 </head>
 <body>
 
 <div class="top">
   <div class="top-row">
-    <h1>🏀 TER · TREINO B <small>— Personal</small></h1>
-    <span class="prog-txt" id="saltosTxt">saltos 0 · ref. 10–15</span>
+    <div class="tit"><h1>Treino B</h1><div class="tsub">terça · personal · pivô sob defesa</div></div>
+    <div class="tcnt"><span class="prog-txt" id="saltosTxt">0</span><small>saltos · ref. 10–15</small></div>
   </div>
-  <div class="top-sub" id="sessaoTxt"></div>
-  <nav class="chips-nav"><span class="seg telas" id="telaSeg"><button type="button" data-v="pauta">PAUTA<small>antes</small></button><button type="button" data-v="registro">REGISTRO<small>depois</small></button><button type="button" data-v="hist">HISTÓRICO<small>sessões</small></button></span></nav>
-  <div class="pbar"><i></i></div>
+  <div class="pbw"><div class="pbar"><i id="pbar"></i></div><span class="pmini" id="saltosMini"><b>0</b> saltos · ref. 10–15</span></div>
+  <div class="telas" id="telaSeg"><button type="button" data-v="pauta">Pauta</button><button type="button" data-v="registro">Registro</button><button type="button" data-v="hist">Histórico</button></div>
+  <nav class="chips-nav abas" id="chipsNav" aria-label="blocos do Registro"></nav>
 </div>
 
-<p class="sub"><strong>Conduzido pelo personal: ele demonstra, corrige e regula a defesa.</strong><br>60 min · 11h00 · sem timer: PAUTA antes de sair de casa, REGISTRO depois do treino</p>
-<p class="sub ref" id="refTxt"></p>
+<div class="dia"><span id="sessaoTxt"></span><span id="refTxt"></span></div>
+
+<section id="tela-pauta"></section>
+<section id="tela-registro" hidden></section>
+<section id="tela-hist" hidden></section>
+
+<button type="button" class="irhoje" id="irReg"><span><b>Registro</b><small>depois do treino · Nova semana · Exportar</small></span><svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+
+<div class="foot">
+  <div class="foot-btns">
+    <button class="reset" id="resetBtn" type="button">Nova semana — arquivar sessão</button>
+    <button class="copiar" id="copiarBtn" type="button">Exportar (copiar resumo)</button>
+    <button class="copiar" id="limparBtn" type="button">Limpar marcações</button>
+    <button class="copiar" id="desfazerBtn" type="button" hidden>Desfazer limpeza</button>
+  </div>
+  <div class="savemsg" id="saveMsg"></div>
+  <textarea class="resumo-box" id="resumoBox" readonly hidden></textarea>
+</div>
 
 <details class="notas">
   <summary>Notas &amp; regras do treino</summary>
@@ -334,22 +517,11 @@
   <p><strong>Registro:</strong> tudo salva a cada toque. O cinza é a última sessão. A sessão do dia começa no primeiro campo do joelho ou do REGISTRO (ênfase, par e vídeo podem ser editados antes sem abrir sessão). <strong>Nova semana</strong> arquiva a sessão no histórico e limpa os campos, mantendo a ênfase e o par pra edição. <strong>Exportar</strong> copia o texto no formato da nota 06.</p>
 </details>
 
-<section id="tela-pauta"></section>
-<section id="tela-registro" hidden></section>
-<section id="tela-hist" hidden></section>
-
-<div class="foot">
-  <div class="foot-btns">
-    <button class="reset" id="resetBtn" type="button">Nova semana — arquivar sessão</button>
-    <button class="copiar" id="copiarBtn" type="button">Exportar (copiar resumo)</button>
-    <button class="copiar" id="limparBtn" type="button">Limpar marcações</button>
-    <button class="copiar" id="desfazerBtn" type="button" hidden>Desfazer limpeza</button>
-  </div>
-  <div class="savemsg" id="saveMsg"></div>
-  <textarea class="resumo-box" id="resumoBox" readonly hidden></textarea>
+<div class="foot foot-info">
+  <div class="ident"><strong>Conduzido pelo personal: ele demonstra, corrige e regula a defesa.</strong><br>60 min · 11h00 · sem timer: PAUTA antes de sair de casa, REGISTRO depois do treino</div>
   <div>TER · Basquete TREINO B v1 — <strong>B v1 = poste sob defesa até o fim do checkpoint de 8 semanas. Finalização contestada como bloco próprio fica pra v2.</strong></div>
-  <div><a href="../">Mobilidade</a> · Basquete: <a href="../basquete-sexta-a/">Treino A (sex)</a> · GYM: <a href="../gym-fb1/">FB1 sex</a></div>
-  <div class="vid-swap">Este app não tem curadoria própria de vídeo: a terça reusa o vídeo do C (campo de URL no card P2 até o app do C existir).</div>
+  <div><a href="../">Mobilidade</a> · Basquete: <a href="../basquete-sexta-a/">Treino A</a> · GYM: <a href="../gym-fb1/">FB1</a> · <a href="../gym-fb2/">FB2</a></div>
+  <div class="vid-swap">Este app não tem curadoria própria de vídeo: a terça reusa o vídeo do C (campo de URL no card P2).</div>
 </div>
 <!-- TODO (fora de escopo, não implementar): bloco próprio de finalização contestada (gathers, inside/outside hand, reverse, ângulos, defensor atrás/ao lado/de frente) — v2, depois do checkpoint de 8 semanas · disputa completa pela posição e passe de entrada no poste — exige terceira pessoa · campo "quarta rodou com saltos? S/N" — pertence ao log semanal (nota 06), não a este app · vídeos próprios — a terça reusa o vídeo do C. -->
 
@@ -360,6 +532,15 @@ var ENFASE_SUGERIDA = 'Identificar o lado disponível no poste e finalizar com e
 var ORIGENS = ['veio do C de segunda', 'par já trabalhado', 'par padrão'];
 // campos que sobrevivem ao "Nova semana" (ficam pra edição) e que não iniciam a sessão
 var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
+// ícones da direção A (SVG: o ▶ e o ⏱ em texto viram emoji no iOS)
+var IC = {
+  play: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.6v12.8a.8.8 0 0 0 1.2.7l10.2-6.4a.8.8 0 0 0 0-1.4L9.2 4.9A.8.8 0 0 0 8 5.6z" fill="currentColor"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  menos: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg>',
+  mais: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  rel: '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 10v3.8l2.4 1.6M9.5 3h5"/></svg>'
+};
 
 // ===================== APP =====================
 (function () {
@@ -450,9 +631,17 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
       return true;
     } catch (e) { msg('NÃO SALVOU — confira Ajustes › Safari › "Bloquear todos os cookies"', true); return false; }
   }
+  // faixa em 1 linha: sessão de hoje · cinza = data da última sessão (a referência cinza dos campos)
   function renderRef() {
-    document.getElementById('refTxt').textContent = ant.d ? 'última sessão: ' + fmtRef(ant.d) : 'sem referência ainda';
-    document.getElementById('sessaoTxt').textContent = state.d ? 'sessão de ' + fmtRef(state.d) : 'sessão ainda não iniciada';
+    var velha = !!state.d && diasDesde(state.d) > 6;  // sugestão 5
+    document.querySelector('.dia').classList.toggle('velha', velha);
+    if (velha) {
+      document.getElementById('sessaoTxt').innerHTML = 'sessão de <b>' + fmtRef(state.d) + '</b> ainda aberta';
+      document.getElementById('refTxt').innerHTML = '<button type="button" id="irNova">Nova semana</button>';
+      return;
+    }
+    document.getElementById('refTxt').innerHTML = ant.d ? 'cinza = <b>' + fmtRef(ant.d) + '</b>' : 'sem referência ainda';
+    document.getElementById('sessaoTxt').innerHTML = state.d ? 'sessão de <b>' + fmtRef(state.d) + '</b>' : 'sessão não iniciada';
   }
   renderRef();
   // aviso: aberto fora do ícone (Safari, link de outro app, Mac) = outra memória, nada fica no app da tela de início
@@ -472,13 +661,21 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
   function valAtual(k) { return state.vals[k] != null ? esc(state.vals[k]) : ''; }
   function v(k) { return temValor(state.vals[k]) ? String(state.vals[k]).trim() : ''; }
   function txt(k, lab, ph) { return '<div class="crow col"><label>' + lab + '</label><input class="tx" id="' + k + '" type="text" placeholder="' + esc(antVal(k, ph || '')) + '" value="' + valAtual(k) + '"></div>'; }
-  function num(k, lab, ph, extra) { return '<div class="crow"><label>' + lab + '</label><input class="ac" id="' + k + '" type="number" inputmode="numeric" min="0" placeholder="' + esc(antVal(k, ph || '–')) + '" value="' + valAtual(k) + '"' + (extra || '') + '></div>'; }
+  function stp(campos) { return '<span class="stp"><button type="button" class="mn" aria-label="menos um">' + IC.menos + '</button>' + campos + '<button type="button" class="pl" aria-label="mais um">' + IC.mais + '</button></span>'; }
+  function num(k, lab, ph, extra) { return '<div class="crow ctr"><label>' + lab.replace(/ \((\d[^)]*)\)$/, ' <span class="nw">($1)</span>') + '</label>' + stp('<span class="sval so"><input class="ac" id="' + k + '" type="number" inputmode="numeric" min="0" placeholder="' + esc(antVal(k, ph || '–')) + '" value="' + valAtual(k) + '"' + (extra || '') + '></span>') + '</div>'; }
+  function campo(k, lab, ph) { return '<div class="crow col"><label>' + lab + '</label><input class="ac solo" id="' + k + '" type="number" inputmode="numeric" min="0" placeholder="' + esc(antVal(k, ph || '–')) + '" value="' + valAtual(k) + '"></div>'; }
+  // acertos com − / +; as tentativas (o número à direita da barra) continuam editáveis ao lado
   function frac(k, lab, den) {
-    return '<div class="crow"><label>' + lab + '</label><span class="cin"><input class="ac" id="' + k + '" type="number" inputmode="numeric" min="0" placeholder="' + esc(antVal(k, '–')) + '" value="' + valAtual(k) + '">' +
-      '<span class="x">/</span><input class="tt" id="' + k + '_t" type="number" inputmode="numeric" min="0" placeholder="' + den + '" value="' + valAtual(k + '_t') + '"></span></div>';
+    return '<div class="crow ctr"><label>' + lab + '</label>' + stp('<span class="sval fr"><input class="ac" id="' + k + '" type="number" inputmode="numeric" min="0" max="' + tent(k, den) + '" placeholder="' + esc(antVal(k, '–')) + '" value="' + valAtual(k) + '">' +
+      '<span class="x">/</span><input class="tt" id="' + k + '_t" type="number" inputmode="numeric" min="0" placeholder="' + den + '" value="' + valAtual(k + '_t') + '" aria-label="tentativas"></span>') + '</div>';
   }
+  function txt2(k, lab, ph) { return '<div class="crow col"><label>' + lab + '</label><textarea class="tx tx2" id="' + k + '" rows="2" placeholder="' + esc(antVal(k, ph || '')) + '">' + valAtual(k) + '</textarea></div>'; }
+  function conv(g) { return '<div class="crow"><label>Conversão <span class="antes">cestas/posses</span></label><span class="stot" id="' + g + '_conv">–</span></div>'; }
   function nota(h) { return '<p class="cnota">' + h + '</p>'; }
-  function card(id, numTxt, name, inner) { return '<article class="ex" id="' + id + '"><div class="ex-head"><span class="num">' + numTxt + '</span><h3>' + name + '</h3></div>' + inner + '</article>'; }
+  function card(id, numTxt, name, inner) {
+    var p = name.split(' <span class="antes">'), sub = p.length > 1 ? p[1].replace(/<\/span>$/, '') : '';
+    return '<article class="ex" id="' + id + '"><div class="ex-head"><span class="num">' + numTxt + '</span><div class="ttl"><h3>' + p[0] + '</h3>' + (sub ? '<div class="hsub">' + sub + '</div>' : '') + '</div></div>' + inner + '</article>';
+  }
   function bh(cor, titulo, sub) { return '<div class="bh" style="--acc:' + cor + '"><h2>' + titulo + (sub ? '<small>' + sub + '</small>' : '') + '</h2></div>'; }
   function tent(k, den) { var t = state.vals[k + '_t']; return temValor(t) && +t > 0 ? +t : den; }
   function pares() {  // pares já trabalhados (do histórico), mais recente primeiro, sem repetir
@@ -500,22 +697,22 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
     var lista = '';
     if (origem === 'par já trabalhado') {
       lista = ps.length
-        ? '<div class="crow"><label>escolhe um par</label><select id="p2_lista"><option value="">—</option>' + ps.map(function (x, i) { return '<option value="' + i + '">' + esc(x.acao) + ' / ' + esc(x.alt) + '</option>'; }).join('') + '</select></div>'
+        ? '<div class="crow col"><label>escolhe um par</label><select id="p2_lista"><option value="">—</option>' + ps.map(function (x, i) { return '<option value="' + i + '">' + esc(x.acao) + ' / ' + esc(x.alt) + '</option>'; }).join('') + '</select></div>'
         : nota('Nenhum par registrado no histórico ainda — usa o par padrão.');
     }
     var acao = v('p2_acao');
     sec.innerHTML =
       bh('#ef4444', 'PAUTA', 'ler antes de sair de casa · 2 minutos') +
       card('p1', 'P1', 'Ênfase da semana',
-        txt('p1_enfase', 'Ênfase <span class="antes">(vem da revisão de domingo)</span>', 'ex.: finalizar com equilíbrio') +
+        txt2('p1_enfase', 'Ênfase <span class="antes">(vem da revisão de domingo)</span>', 'ex.: finalizar com equilíbrio') +
         nota('Escolhe uma dificuldade do último jogo ou uma pendência técnica. Mantém uma ênfase principal durante a sessão inteira.') +
-        (v('p1_enfase') ? '' : '<button class="btn sec" id="btnSugestao" type="button">Sugestão inicial: «' + ENFASE_SUGERIDA + '»</button>')) +
+        '<button class="btn sec" id="btnSugestao" type="button"' + (v('p1_enfase') ? ' hidden' : '') + '>Sugestão inicial: «' + ENFASE_SUGERIDA + '»</button>') +
       card('p2', 'P2', 'Par de movimentos',
         txt('p2_acao', 'Ação principal') + txt('p2_alt', 'Alternativa') +
-        '<div class="crow col"><label>Origem do par</label><span class="seg stack" id="p2_origem">' + ORIGENS.map(function (o) { return '<button type="button" data-v="' + o + '"' + (origem === o ? ' class="on"' : '') + '>' + o + '</button>'; }).join('') + '</span></div>' +
+        '<div class="crow col"><label>Origem do par</label><span class="seg orig" id="p2_origem">' + ORIGENS.map(function (o) { return '<button type="button" data-v="' + o + '"' + (origem === o ? ' class="on"' : '') + '>' + o + '</button>'; }).join('') + '</span></div>' +
         lista +
-        txt('p2_url', 'Vídeo do C <span class="antes">(cola a URL até o app do C existir)</span>', 'https://…') +
-        '<button class="btn" id="btnVideo" type="button">▶ Rever o movimento</button>' +
+        txt('p2_url', 'Vídeo do C <span class="antes">(cola a URL)</span>', 'https://…') +
+        '<button class="btn vid' + (urlOk(v('p2_url')) ? '' : ' semurl') + '" id="btnVideo" type="button"><span class="bvl">' + IC.play + 'Rever o movimento</span><small>cola a URL acima</small></button>' +
         nota('<b>O personal refina e pressiona. Ele não troca o par.</b>')) +
       card('p3', 'P3', 'Frase pro personal',
         '<div class="frase" id="frase">«Hoje quero trabalhar <b>' + (acao ? esc(acao) : '______') + '</b> com defesa de verdade. Vamos ajustar o movimento e depois variar a marcação pra eu precisar decidir.»</div>' +
@@ -531,18 +728,22 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
     var sel = document.getElementById('p2_lista');
     if (sel) sel.addEventListener('change', function () {
       var x = ps[+sel.value]; if (!x) return;
-      state.vals.p2_acao = x.acao; state.vals.p2_alt = x.alt; save(); renderPauta();
+      state.vals.p2_acao = x.acao; state.vals.p2_alt = x.alt; save(); fixo('p2_lista', renderPauta);
     });
     var bs = document.getElementById('btnSugestao');
     if (bs) bs.addEventListener('click', function () { state.vals.p1_enfase = ENFASE_SUGERIDA; save(); renderPauta(); });
     document.getElementById('btnVideo').addEventListener('click', function () {
       var u = v('p2_url');
-      if (!/^https?:\/\//i.test(u)) { alert('Cola a URL do vídeo do C no campo acima.'); return; }
+      if (!urlOk(u)) { var fu = document.getElementById('p2_url'); if (fu) fu.focus(); return; }  // sugestão 6: sem URL, vai pro campo
       window.open(u, '_blank', 'noopener');
     });
     document.getElementById('btnFrase').addEventListener('click', function () {
       var t = 'Hoje quero trabalhar ' + (acao || '______') + ' com defesa de verdade. Vamos ajustar o movimento e depois variar a marcação pra eu precisar decidir.';
-      copiarTexto(t, function (ok) { msg(ok ? 'frase pronta no clipboard — cola pro personal' : 'não consegui copiar — seleciona o texto'); });
+      copiarTexto(t, function (ok) {
+        msg(ok ? 'frase pronta no clipboard — cola pro personal' : 'não consegui copiar — seleciona o texto');
+        var bf = document.getElementById('btnFrase');  // confirma no próprio botão (a mensagem fica no fim da página)
+        if (ok && bf) { bf.textContent = '✓ frase copiada'; setTimeout(function () { bf.textContent = 'Copiar frase'; }, 2000); }
+      });
     });
     avisoJoelho();
   }
@@ -556,20 +757,20 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
     var sec = document.getElementById('tela-registro');
     sec.innerHTML =
       bh('#ff7a45', 'REGISTRO', 'depois do treino, em casa · sem timer, sem checkbox') +
-      card('estr', '⏱', 'Estrutura da sessão <span class="antes">(só referência)</span>',
+      card('estr', IC.rel, 'Estrutura da sessão <span class="antes">(só referência)</span>',
         '<table class="estr"><tr><td>00–10</td><td>Pauta + aquecimento com bola</td><td>10 min</td></tr><tr><td>10–30</td><td>Jogo de pivô sob defesa</td><td>20 min</td></tr><tr><td>30–40</td><td>Arremesso com passe + closeout</td><td>10 min</td></tr><tr><td>40–55</td><td>1x1 com regras</td><td>15 min</td></tr><tr><td>55–60</td><td>Feedback</td><td>5 min</td></tr></table>' +
         nota('Os tempos já incluem explicação, água, reposicionamento e pausa. Correção demorou → diminui repetições daquele bloco, não o tempo dele.')) +
       card('r1', 'R1', 'Aquecimento <span class="antes">bloco 1 · 10 min</span>',
         txt('r1_adapt', 'Adaptação feita <span class="antes">(só se houve)</span>') +
-        '<details class="refb"><summary>Referência do bloco</summary><p class="cnota">2 min de pauta com o personal (qual ação, qual alternativa, como ele vai aumentar a dificuldade) + 8 min de aquecimento conduzido com bola, deslocamento, parada, giro e finalização leve, subindo intensidade gradual.</p></details>') +
+        '<details class="how refb"><summary><span>Referência do bloco</span>' + IC.chev + '</summary><p class="cnota">2 min de pauta com o personal (qual ação, qual alternativa, como ele vai aumentar a dificuldade) + 8 min de aquecimento conduzido com bola, deslocamento, parada, giro e finalização leve, subindo intensidade gradual.</p></details>') +
       card('r2', 'R2', 'Jogo de pivô sob defesa <span class="antes">bloco 2 · 20 min</span>',
         '<div class="aviso">Sem contato no ar. Sem interferir na área de aterrissagem. Combinação com o personal, não carga.</div>' +
         num('r2_posses', 'Posses <span class="antes">(ref. 16–20)</span>') +
         nota('<b>Posse:</b> começa com bola e defensor preparados, termina no primeiro arremesso ou perda. Rebote ofensivo não prolonga a contagem.') +
-        num('r2_cestas', 'Cestas') + num('r2_perdas', 'Perdas de bola / passos') +
+        num('r2_cestas', 'Cestas') + conv('r2') + num('r2_perdas', 'Perdas de bola / passos') +
         num('r2_saltos', 'Finalizações com salto <span class="antes">contado · vai pro log</span>') +
         txt('r2_lado', 'Lado de maior dificuldade') + txt('r2_ajuste', 'Ajuste principal') +
-        '<details class="refb"><summary>Referência do bloco</summary><p class="cnota"><b>Defesa orientada — 8 min:</b> o personal apresenta marcação clara (fecha o meio ou protege a linha de fundo). Trabalha posição inicial equilibrada → proteção da bola → identificação do espaço → execução e finalização. A defesa começa numa intensidade que deixe compreender a situação e sobe conforme a resposta.</p><p class="cnota"><b>Defesa variável — 12 min:</b> o personal varia posição e reação <b>sem anunciar</b> qual caminho vai deixar. Precisa perceber se ataca, muda de direção ou reorganiza. Não entrar em cada posse já decidido a fazer o mesmo movimento.</p><p class="cnota"><b>Organização com duas pessoas:</b> começa <b>com a bola nas mãos e o personal já posicionado como defensor</b>. Se ele passar antes de defender, a marcação só começa depois da recepção — a disputa completa pela posição e pelo passe de entrada exigiria uma terceira pessoa.</p><p class="cnota"><b>Contato:</b> entra progressivamente na disputa por espaço, combinado. Observar proteção da bola, equilíbrio e controle na aterrissagem.</p><p class="cnota"><b>Regressão:</b> defesa mais previsível, menos velocidade, menos contato. <b>Progressão:</b> varia posição, timing e intensidade, mantendo o repertório pequeno.</p><p class="cnota">Volume de referência: <b>16-20 posses</b> no bloco inteiro, distribuídas entre os dois lados.</p></details>') +
+        '<details class="how refb"><summary><span>Referência do bloco</span>' + IC.chev + '</summary><p class="cnota"><b>Defesa orientada — 8 min:</b> o personal apresenta marcação clara (fecha o meio ou protege a linha de fundo). Trabalha posição inicial equilibrada → proteção da bola → identificação do espaço → execução e finalização. A defesa começa numa intensidade que deixe compreender a situação e sobe conforme a resposta.</p><p class="cnota"><b>Defesa variável — 12 min:</b> o personal varia posição e reação <b>sem anunciar</b> qual caminho vai deixar. Precisa perceber se ataca, muda de direção ou reorganiza. Não entrar em cada posse já decidido a fazer o mesmo movimento.</p><p class="cnota"><b>Organização com duas pessoas:</b> começa <b>com a bola nas mãos e o personal já posicionado como defensor</b>. Se ele passar antes de defender, a marcação só começa depois da recepção — a disputa completa pela posição e pelo passe de entrada exigiria uma terceira pessoa.</p><p class="cnota"><b>Contato:</b> entra progressivamente na disputa por espaço, combinado. Observar proteção da bola, equilíbrio e controle na aterrissagem.</p><p class="cnota"><b>Regressão:</b> defesa mais previsível, menos velocidade, menos contato. <b>Progressão:</b> varia posição, timing e intensidade, mantendo o repertório pequeno.</p><p class="cnota">Volume de referência: <b>16-20 posses</b> no bloco inteiro, distribuídas entre os dois lados.</p></details>') +
       card('r3', 'R3', 'Arremesso com passe + closeout <span class="antes">bloco 3 · 10 min</span>',
         frac('r3_ae', 'Ala esquerda', 10) + frac('r3_tp', 'Topo', 10) + frac('r3_ad', 'Ala direita', 10) +
         '<div class="crow"><label>Total</label><span class="stot" id="r3_tot">–/30</span></div>' +
@@ -577,22 +778,21 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
         num('r3_ataques', 'Ataques em vez de arremesso') +
         txt('r3_corr', 'Correção do personal') +
         nota('Se o tempo acabar antes das 30, registra o volume real (muda o número à direita da barra).') +
-        '<details class="refb"><summary>Referência do bloco</summary><p class="cnota">O bloco original era catch-and-shoot sem oposição. Volume de arremesso desoposto o Yan já tem de sobra na sexta (109 bolas). O que só um humano entrega é <b>passe com ângulo e timing variados + closeout</b>. O bloco é uma leitura, não só volume.</p><p class="cnota">Posições: <b>ala esquerda · topo · ala direita.</b> Volume de referência: 2 voltas × 5 tentativas = <b>30 arremessos</b>. O personal passa <b>e faz closeout controlado</b>. O Yan decide: <b>arremessa ou ataca</b>.</p><p class="cnota"><b>Papel do personal:</b> passar e ajudar no rebote · variar moderadamente ângulo e timing · observar a preparação antes da recepção · escolher <b>uma</b> correção técnica principal.</p><p class="cnota"><b>Foco:</b> receber preparado, organizar os pés, conectar recepção e subida. <b>Distância:</b> a mesma marca de trabalho do Treino A. Se estiver longe demais com closeout, aproxima — a decisão arremessar-vs-atacar funciona em qualquer distância.</p><p class="cnota">Closeout em intensidade controlada. O aproveitamento cai, e tudo bem: aqui a métrica que importa não é só o %, é a decisão.</p></details>') +
+        '<details class="how refb"><summary><span>Referência do bloco</span>' + IC.chev + '</summary><p class="cnota">O bloco original era catch-and-shoot sem oposição. Volume de arremesso desoposto o Yan já tem de sobra na sexta (109 bolas). O que só um humano entrega é <b>passe com ângulo e timing variados + closeout</b>. O bloco é uma leitura, não só volume.</p><p class="cnota">Posições: <b>ala esquerda · topo · ala direita.</b> Volume de referência: 2 voltas × 5 tentativas = <b>30 arremessos</b>. O personal passa <b>e faz closeout controlado</b>. O Yan decide: <b>arremessa ou ataca</b>.</p><p class="cnota"><b>Papel do personal:</b> passar e ajudar no rebote · variar moderadamente ângulo e timing · observar a preparação antes da recepção · escolher <b>uma</b> correção técnica principal.</p><p class="cnota"><b>Foco:</b> receber preparado, organizar os pés, conectar recepção e subida. <b>Distância:</b> a mesma marca de trabalho do Treino A. Se estiver longe demais com closeout, aproxima — a decisão arremessar-vs-atacar funciona em qualquer distância.</p><p class="cnota">Closeout em intensidade controlada. O aproveitamento cai, e tudo bem: aqui a métrica que importa não é só o %, é a decisão.</p></details>') +
       card('r4', 'R4', '1x1 com regras <span class="antes">bloco 4 · 15 min</span>',
         txt('r4_regra', 'Regra usada hoje', 'até dois dribles por posse') +
-        num('r4_posses', 'Posses <span class="antes">(ref. 8–12)</span>') + num('r4_cestas', 'Cestas') + num('r4_perdas', 'Perdas de bola / passos') +
+        num('r4_posses', 'Posses <span class="antes">(ref. 8–12)</span>') + num('r4_cestas', 'Cestas') + conv('r4') + num('r4_perdas', 'Perdas de bola / passos') +
         num('r4_saltos', 'Finalizações com salto <span class="antes">contado</span>') +
         txt('r4_aplicou', 'Situação em que consegui aplicar a ênfase') + txt('r4_travei', 'Situação em que travei') +
         nota('<b>Cestas/posses é conversão de posse, não % de arremesso</b> — uma perda encerra a jogada sem chute.') +
-        '<details class="refb"><summary>Referência do bloco</summary><p class="cnota">O Yan ataca nas posses contabilizadas; o personal defende e regula a dificuldade.</p><p class="cnota"><b>1ª metade:</b> começa no poste, alternando os lados. <b>2ª metade:</b> começa de frente pra cesta, no poste médio ou recebendo passe + closeout. O personal escolhe a posição mais útil pra ênfase da semana.</p><p class="cnota"><b>Regra inicial sugerida: até dois dribles por posse.</b> Se isso impedir a execução básica, o personal libera três. <b>Não acumular várias regras ao mesmo tempo.</b></p><p class="cnota"><b>O que buscar:</b> atacar o espaço que a defesa oferece · usar a alternativa quando a primeira ação for fechada · finalizar com controle · reconhecer quando dá pra arremessar. A escolha do movimento continua sendo do Yan. A regra incentiva a habilidade trabalhada sem tirar a leitura do defensor.</p><p class="cnota">Volume de referência: <b>8-12 posses</b>, com pausa e feedback breve entre elas. O bloco termina pelo tempo.</p><p class="cnota"><b>É aqui que gather, mão de dentro/fora e absorção de contato aparecem</b> — como correção pontual, não como drill separado.</p></details>') +
+        '<details class="how refb"><summary><span>Referência do bloco</span>' + IC.chev + '</summary><p class="cnota">O Yan ataca nas posses contabilizadas; o personal defende e regula a dificuldade.</p><p class="cnota"><b>1ª metade:</b> começa no poste, alternando os lados. <b>2ª metade:</b> começa de frente pra cesta, no poste médio ou recebendo passe + closeout. O personal escolhe a posição mais útil pra ênfase da semana.</p><p class="cnota"><b>Regra inicial sugerida: até dois dribles por posse.</b> Se isso impedir a execução básica, o personal libera três. <b>Não acumular várias regras ao mesmo tempo.</b></p><p class="cnota"><b>O que buscar:</b> atacar o espaço que a defesa oferece · usar a alternativa quando a primeira ação for fechada · finalizar com controle · reconhecer quando dá pra arremessar. A escolha do movimento continua sendo do Yan. A regra incentiva a habilidade trabalhada sem tirar a leitura do defensor.</p><p class="cnota">Volume de referência: <b>8-12 posses</b>, com pausa e feedback breve entre elas. O bloco termina pelo tempo.</p><p class="cnota"><b>É aqui que gather, mão de dentro/fora e absorção de contato aparecem</b> — como correção pontual, não como drill separado.</p></details>') +
       card('r5', 'R5', 'Feedback do personal <span class="antes">bloco 5 · 5 min</span>',
         '<div class="pergunta">«O que tu viu que eu não vejo?»</div>' +
-        txt('r5_funcionou', 'Uma coisa que funcionou') + txt('r5_correcao', 'Uma correção prioritária') + txt('r5_tarefa_solo', 'Uma tarefa pro treino solo') +
+        txt('r5_funcionou', 'Uma coisa que funcionou') + txt('r5_correcao', 'Uma correção prioritária') + txt2('r5_tarefa_solo', 'Uma tarefa pro treino solo') +
         '<div class="guia"><b>Encaminhamento:</b> footwork, giro ou movimento de poste → vai pro <b>C</b> (segunda) · controle, criação ou parada após o drible → vai pro <b>D</b> (domingo) · recepção ou mecânica de arremesso → vai pro <b>A</b> (sexta).</div>' +
-        '<div class="saida">' + txt('r5_tarefa_c', 'TAREFA PRO C DE SEGUNDA <span class="antes">— o output do dia</span>') + '</div>') +
+        '<div class="saida">' + txt2('r5_tarefa_c', 'TAREFA PRO C DE SEGUNDA <span class="antes">— o output do dia</span>') + '</div>') +
       card('r6', 'R6', 'Fecho da sessão',
-        num('r6_esforco', 'Esforço percebido (0–10)', '0–10', ' max="10"') + num('r6_duracao', 'Duração real (min)', 'min') +
-        nota('Botões no fim da página: <b>Exportar</b> copia o resumo no formato da nota 06 · <b>Nova semana</b> arquiva a sessão no histórico e limpa os campos, mantendo a ênfase e o par pra edição.'));
+        num('r6_esforco', 'Esforço percebido (0–10)', '0–10', ' max="10"') + campo('r6_duracao', 'Duração real (min)', 'min'));
     ligar(sec);
     totais();
   }
@@ -601,7 +801,16 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
     ['r3_ae', 'r3_tp', 'r3_ad'].forEach(function (k) { if (temValor(state.vals[k])) { var t = tent(k, 10); ac += Math.max(0, Math.min(+state.vals[k] || 0, t)); at += t; n++; } });
     var el = document.getElementById('r3_tot');
     if (el) el.textContent = n ? ac + '/' + at + ' · ' + Math.round(ac / at * 100) + '%' : '–/30';
-    document.getElementById('saltosTxt').textContent = 'saltos ' + saltos(state.vals) + ' · ref. 10–15';
+    var s = saltos(state.vals), pb = document.getElementById('pbar');
+    document.getElementById('saltosTxt').textContent = s;
+    pb.style.width = Math.min(100, s / 15 * 100) + '%';
+    pb.parentNode.classList.toggle('alto', s > 15);
+    var mini = document.getElementById('saltosMini');  // sugestão 1
+    mini.querySelector('b').textContent = s;
+    mini.classList.toggle('alto', s > 15);
+    tetos();
+    convs();  // sugestão 4
+    pintaAbas();  // sugestão 3
   }
 
   // ---------- TELA 3 · HISTÓRICO ----------
@@ -623,13 +832,22 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
 
   // ---------- ligar inputs e seletores ----------
   function iniciaSessao(k) { if (!state.d && KEEP.indexOf(k) < 0) { state.d = hoje(); renderRef(); } }
+  function fixo(id, fn) {
+    var el = document.getElementById(id), y0 = el ? el.getBoundingClientRect().top : null;
+    fn();
+    el = document.getElementById(id);
+    if (y0 != null && el) { var dy = el.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) window.scrollBy(0, dy); }
+  }
   function ligar(sec) {
+    pintaAtual(sec);
     sec.querySelectorAll('input, textarea').forEach(function (inp) {
       inp.addEventListener('input', function () {
         if (inp.value === '') delete state.vals[inp.id]; else state.vals[inp.id] = inp.value;
         iniciaSessao(inp.id);
         save();
         if (inp.id === 'p4_joelho') avisoJoelho();
+        if (inp.id === 'p1_enfase') { var bsg = document.getElementById('btnSugestao'); if (bsg) bsg.hidden = !!inp.value.trim(); }  // R4-05
+        if (inp.id === 'p2_url') pintaVideo();  // sugestão 6
         if (inp.id === 'p2_acao') { var f = document.getElementById('frase'); if (f) f.innerHTML = '«Hoje quero trabalhar <b>' + (inp.value.trim() ? esc(inp.value.trim()) : '______') + '</b> com defesa de verdade. Vamos ajustar o movimento e depois variar a marcação pra eu precisar decidir.»'; }
         totais();
       });
@@ -638,23 +856,41 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
       seg.querySelectorAll('button').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var val = btn.dataset.v;
+          if (seg.id === 'p2_origem' && val === 'par padrão' && (v('p2_acao') || v('p2_alt')) &&
+              (v('p2_acao') !== PAR_PADRAO.acao || v('p2_alt') !== PAR_PADRAO.alt) &&
+              !confirm('Trocar o par escrito («' + (v('p2_acao') || '–') + ' / ' + (v('p2_alt') || '–') + '») pelo par padrão (' + PAR_PADRAO.acao + ' / ' + PAR_PADRAO.alt + ')?')) return;  // R4-02
           state.vals[seg.id] = val;
           if (seg.id === 'p2_origem' && val === 'par padrão') { state.vals.p2_acao = PAR_PADRAO.acao; state.vals.p2_alt = PAR_PADRAO.alt; }
           iniciaSessao(seg.id);
           save();
-          if (seg.id === 'p2_origem') renderPauta();
+          if (seg.id === 'p2_origem') fixo('p2_origem', renderPauta);
           else seg.querySelectorAll('button').forEach(function (b2) { b2.classList.toggle('on', b2 === btn); });
         });
       });
     });
   }
   function mostrarTela() {
-    ['pauta', 'registro', 'hist'].forEach(function (t) { document.getElementById('tela-' + t).hidden = state.tela !== t; });
-    document.querySelectorAll('#telaSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === state.tela); });
+    ['pauta', 'registro', 'hist'].forEach(function (t) {
+      document.getElementById('tela-' + t).hidden = state.tela !== t;
+      document.body.classList.toggle('t-' + t, state.tela === t);
+    });
+    document.querySelectorAll('#telaSeg button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.v === state.tela);
+      b.setAttribute('aria-pressed', b.dataset.v === state.tela ? 'true' : 'false');
+    });
     if (state.tela === 'hist') renderHist();
+    marcaTopo();
+    spy();
+  }
+  var rolY = {};  // onde cada tela estava (trocar de tela e voltar não perde o lugar); tocar na tela aberta = topo
+  function irTela(t) {
+    if (t === state.tela) { window.scrollTo(0, 0); return; }
+    rolY[state.tela] = window.scrollY;
+    state.tela = t; save(); mostrarTela();
+    window.scrollTo(0, rolY[t] || 0);
   }
   document.querySelectorAll('#telaSeg button').forEach(function (b) {
-    b.addEventListener('click', function () { state.tela = b.dataset.v; save(); mostrarTela(); window.scrollTo(0, 0); });
+    b.addEventListener('click', function () { irTela(b.dataset.v); });
   });
 
   // ---------- exportar (formato da nota 06) ----------
@@ -730,7 +966,7 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
   document.getElementById('limparBtn').addEventListener('click', function () {
     var temAlgo = !!state.d || Object.keys(state.vals).some(function (k) { return KEEP.indexOf(k) < 0 && temValor(state.vals[k]); });  // sessão com data mas sem valor também limpa
     if (!temAlgo) { msg('nada pra limpar'); return; }
-    if (!confirm('Limpar as marcações desta sessão?\n\nJoelho, registro (R1–R6) e campos de hoje voltam a vazio. Ênfase, par, origem e URL ficam; histórico e referência cinza também. Dá pra desfazer no botão que aparece no rodapé.')) return;
+    if (!confirm('Limpar as marcações desta sessão?\n\nJoelho, registro (R1–R6) e campos de hoje voltam a vazio. Ênfase, par, origem e URL ficam; histórico e referência cinza também. Dá pra desfazer no botão «Desfazer limpeza», que aparece logo abaixo deste.')) return;
     DESFAZER = { q: Date.now(), vals: Object.assign({}, state.vals), d: state.d };
     state.vals = keepDe(state.vals); state.d = null;
     if (!save()) { alert('NÃO SALVOU — nada foi limpo.'); return; }
@@ -749,9 +985,160 @@ var KEEP = ['p1_enfase', 'p2_acao', 'p2_alt', 'p2_origem', 'p2_url'];
   document.addEventListener('visibilitychange', function () { if (!document.hidden) rehidratar(); });
   window.addEventListener('pageshow', function (ev) { if (ev.persisted) rehidratar(); });
 
+  // ---------- direção A (Etapa 5): contadores − / +, acerto ≤ tentativa, card «atual», topo que encolhe, Pauta → Registro ----------
+  // contadores: mexem no mesmo campo (mesmo id), que salva e recalcula como se fosse digitado. − no vazio = 0; R4-01: o − para
+  // no 0 (apagar = tocar no número e apagar pelo teclado); + no vazio = 1; o + para no máximo do campo (joelho e esforço 10,
+  // cestas = posses, acertos = tentativas)
+  function poe(inp, val) {
+    inp.value = val;
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.stp > button') : null;
+    if (!b) return;
+    var inp = b.parentNode.querySelector('input.ac');
+    if (!inp) return;
+    var cur = state.vals[inp.id], mx = inp.max !== '' ? +inp.max : 999;
+    if (b.classList.contains('mn')) {
+      if (temValor(cur) && +cur <= 0) return;  // R4-01
+      poe(inp, !temValor(cur) ? '0' : String(Math.max(0, Math.min(mx, +cur - 1))));
+    }
+    else poe(inp, String(!temValor(cur) ? Math.min(1, mx) : Math.min(mx, +cur + 1)));
+  });
+  // acerto ≤ tentativa: cestas ≤ posses (cada posse acaba no 1º arremesso ou na perda) · acertos ≤ tentativas no R3.
+  // O teto vale ao digitar e no +; baixar posses/tentativas (valor final, no «change») baixa junto o que passou.
+  function tetos() {
+    [['r2_cestas', 'r2_posses'], ['r4_cestas', 'r4_posses']].forEach(function (p) {
+      var a = document.getElementById(p[0]);
+      if (a) a.max = temValor(state.vals[p[1]]) ? String(Math.max(0, +state.vals[p[1]])) : '';
+    });
+    ['r3_ae', 'r3_tp', 'r3_ad'].forEach(function (k) { var a = document.getElementById(k); if (a) a.max = String(tent(k, 10)); });
+  }
+  document.addEventListener('change', function (ev) {
+    var alvo = { r2_posses: 'r2_cestas', r4_posses: 'r4_cestas', r3_ae_t: 'r3_ae', r3_tp_t: 'r3_tp', r3_ad_t: 'r3_ad' }[ev.target && ev.target.id];
+    if (!alvo) return;
+    tetos();
+    var a = document.getElementById(alvo);
+    if (a && a.max !== '' && temValor(state.vals[alvo]) && +state.vals[alvo] > +a.max) {
+      poe(a, a.max);
+      ajustado(a, (alvo.indexOf('cestas') >= 0 ? 'cestas ajustadas' : 'ajustado') + ' pra ' + a.max);  // R4-04 (no R3 a coluna é estreita: 1 linha)
+    }
+  });
+  // R4-04: o corte avisa na hora, numa linha embaixo do rótulo do campo cortado. A linha cabe na altura da linha do contador
+  // (a dos botões de 44 px): nada se mexe. Some sozinha depois de 6 s.
+  function ajustado(inp, t) {
+    var lab = inp.closest('.crow').querySelector('label'), velho = lab.querySelector('.aj');
+    if (velho) velho.parentNode.removeChild(velho);
+    var sp = document.createElement('span');
+    sp.className = 'aj'; sp.textContent = t; lab.appendChild(sp);
+    msg(t);
+    setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 6000);
+  }
+  // «atual» = o último card tocado na tela (só a cor da borda muda: nada mexe de lugar); não é salvo
+  var ATUAL = {};
+  function pintaAtual(sec) {
+    sec.querySelectorAll('article.ex').forEach(function (a) { a.classList.toggle('atual', a.id === ATUAL[sec.id]); });
+  }
+  function marcaCard(ev) {
+    var a = ev.target.closest ? ev.target.closest('section[id^="tela-"] > article.ex') : null;
+    if (!a || ATUAL[a.parentNode.id] === a.id) return;
+    ATUAL[a.parentNode.id] = a.id;
+    pintaAtual(a.parentNode);
+  }
+  document.addEventListener('pointerdown', marcaCard);
+  document.addEventListener('focusin', marcaCard);
+  // ao rolar, a linha do título sai e ficam fixos a barra e o seletor (.top com top = −linha do título)
+  var ESC = 0;
+  function marcaTopo() {
+    var t = document.querySelector('.top'), tr = t.querySelector('.top-row');
+    ESC = Math.max(0, Math.round(tr.getBoundingClientRect().bottom - t.getBoundingClientRect().top - (parseFloat(getComputedStyle(t).paddingTop) - 12)));
+    document.documentElement.style.setProperty('--esc', ESC + 'px');
+    document.documentElement.style.setProperty('--toph', (t.offsetHeight - ESC) + 'px');
+  }
+  window.addEventListener('resize', marcaTopo);
+  // fim da Pauta → Registro
+  document.getElementById('irReg').addEventListener('click', function () { irTela('registro'); });
+  // sugestão 2: campos de 2 linhas sem quebra de linha (Exportar e histórico continuam com uma linha por campo)
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && ev.target.classList && ev.target.classList.contains('tx2')) { ev.preventDefault(); ev.target.blur(); }
+  });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t.classList && t.classList.contains('tx2') && /\n/.test(t.value)) t.value = t.value.replace(/\s*\n+\s*/g, ' ');
+  }, true);
+  // sugestão 3: abas dos blocos R1…R6 no Registro (✓ = o bloco já tem algo anotado: número; no R1 e no R5, que só têm texto, o
+  // texto); a aba acende com o bloco na tela. Sugestão 1: com a linha do título fora, os saltos aparecem na ponta da barra.
+  var ABAS = ['r1', 'r2', 'r3', 'r4', 'r5', 'r6'];
+  document.getElementById('chipsNav').innerHTML = ABAS.map(function (id) {
+    return '<a class="chip" id="chip-' + id + '" href="#' + id + '"><span class="ck">' + IC.ok + '</span><span class="dot"></span>' + id.toUpperCase() + '</a>';
+  }).join('');
+  function pintaAbas() {
+    ABAS.forEach(function (id) {
+      var c = document.getElementById(id), ch = document.getElementById('chip-' + id);
+      if (!c || !ch) return;
+      ch.classList.toggle('feito', [].some.call(c.querySelectorAll('input, textarea'), function (i) { return temValor(state.vals[i.id]); }));
+    });
+  }
+  document.getElementById('chipsNav').addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a.chip') : null;
+    if (!a) return;
+    ev.preventDefault();
+    var c = document.getElementById(a.getAttribute('href').slice(1));
+    if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  function spy() {
+    var rol = window.scrollY > ESC - 4;
+    if (rol !== document.body.classList.contains('rolou')) document.body.classList.toggle('rolou', rol);
+    if (state.tela !== 'registro') return;
+    var lim = document.querySelector('.top').getBoundingClientRect().bottom + 200, cur = ABAS[0];  // o bloco no 1º terço da tela
+    ABAS.forEach(function (id) { var c = document.getElementById(id); if (c && c.getBoundingClientRect().top <= lim) cur = id; });
+    ABAS.forEach(function (id) { var ch = document.getElementById('chip-' + id); if (ch) ch.classList.toggle('on', id === cur); });
+  }
+  var spyF = 0;
+  window.addEventListener('scroll', function () {
+    if (spyF) return;
+    spyF = requestAnimationFrame(function () { spyF = 0; spy(); });
+  }, { passive: true });
+  // sugestão 4: conversão de posse (cestas/posses) no R2 e no R4, no componente do Total do R3
+  function convs() {
+    ['r2', 'r4'].forEach(function (g) {
+      var el = document.getElementById(g + '_conv');
+      if (!el) return;
+      var p = state.vals[g + '_posses'], c = state.vals[g + '_cestas'];
+      el.textContent = temValor(p) && temValor(c) && +p > 0 ? c + '/' + p + ' · ' + Math.round(+c / +p * 100) + '%' : '–';
+    });
+  }
+  // sugestão 5: dias desde a data da sessão (por partes, sem cair em UTC)
+  function diasDesde(d) {
+    var p = String(d).split('-'), a = new Date(+p[0], +p[1] - 1, +p[2]), n = new Date();
+    return Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - a) / 864e5);
+  }
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest || !ev.target.closest('#irNova')) return;
+    irTela('registro');
+    document.getElementById('resetBtn').scrollIntoView({ block: 'center' });
+  });
+  // sugestão 6: sem URL, «Rever o movimento» fica apagado com «cola a URL acima» (tocar leva pro campo)
+  function urlOk(u) { return /^https?:\/\//i.test(String(u || '').trim()); }
+  function pintaVideo() { var b = document.getElementById('btnVideo'); if (b) b.classList.toggle('semurl', !urlOk(state.vals.p2_url)); }
+
   renderPauta();
   renderRegistro();
   mostrarTela();
+  marcaTopo();
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  var Y0 = null;
+  try { Y0 = JSON.parse(sessionStorage.getItem('treino_b_y') || 'null'); } catch (e) {}
+  function guardaY() { try { sessionStorage.setItem('treino_b_y', JSON.stringify({ t: state.tela, y: Math.round(window.scrollY) })); } catch (e) {} }
+  window.addEventListener('pagehide', guardaY);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) guardaY(); });
+  if (!state.d && DESFAZER && state.tela === 'registro') {  // R4-03: acabou de limpar
+    document.getElementById('desfazerBtn').scrollIntoView({ block: 'center' });
+    msg('marcações limpas — «Desfazer limpeza» devolve tudo');
+  } else if (state.d && Y0 && Y0.t === state.tela) window.scrollTo(0, Y0.y);
+  else window.scrollTo(0, 0);
+  spy();
 })();
 
 // ---- comum a todos os apps (patch_geral 2026-09-14): número dentro de min/max · botão Copiar confirma no lugar ----
