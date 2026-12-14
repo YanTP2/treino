@@ -508,6 +508,7 @@
   .hrow { border-radius:14px; padding:12px 14px; margin:0 0 10px; background:#18181e; border-color:#2a2a33; font-size:13.5px; color:#aeaeb8; line-height:1.55; }
   .hrow b { font-size:15.5px; font-weight:700; margin-right:6px; }
   .hrow.on { border-color:#fbbf24; }
+  .hrow b .sn { color:#fbbf24; }  /* número da semana no começo da linha */
   .hrow .fech { display:inline-flex; align-items:center; gap:3px; color:#4ade80; font-weight:700; font-size:12.5px; vertical-align:1px; }
   .hrow .fech svg { width:14px; height:14px; }
   .hrow .antes { font-size:12.5px; }
@@ -900,8 +901,8 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
     document.getElementById('wkPrev').disabled = false;  // na primeira semana, ‹ cria a anterior
     document.getElementById('wkNext').disabled = i >= ks.length - 1;
     document.getElementById('fecharBtn').textContent = w.fechada ? 'Reabrir esta semana' : rotFechar();
-    var st = state.aberta === semanaAtual ? (w.fechada ? 'semana atual · fechada' : 'semana atual') : (w.fechada ? 'semana fechada' : 'semana aberta');
-    document.getElementById('refTxt').innerHTML = '<b>' + st + '</b> · ' + (i > 0 ? 'cinza = ' + fmtD(ks[i - 1]) : 'sem cinza');
+    var st = state.aberta === semanaAtual ? (w.fechada ? 'atual · fechada' : 'atual') : (w.fechada ? 'fechada' : 'aberta');
+    document.getElementById('refTxt').innerHTML = '<b>' + semN(state.aberta) + '</b> · ' + st + ' · ' + (i > 0 ? 'cinza = ' + semN(ks[i - 1]) : 'sem cinza');
     var kc = kCopiar();  // R6-01 + sugestão 4
     ROT_COPIAR = 'Copiar a semana ' + rotulo(kc) + (state.semanas[kc].fechada ? ' · fechada' : '');
     poeRotCopiar();
@@ -934,7 +935,7 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
   function renderHistorico() {
     var ks = chaves().slice().reverse(), c = ciclo(null);
     var h = '<section class="bloco" style="--acc:#fbbf24"><div class="bh"><h2>HISTÓRICO<small>' + ks.length + ' semana' + (ks.length > 1 ? 's' : '') + ' · toca pra abrir · ' + cicloTxt(c).replace(/<[^>]+>/g, '') + '</small></h2></div>';
-    h += ks.map(function (k) { var w = state.semanas[k], b = linhaSemana(k); return '<button type="button" class="hrow' + (k === state.aberta ? ' on' : '') + '" data-k="' + k + '"><b>' + rotulo(k) + '</b> ' + (w.fechada ? '<span class="fech">' + IC.ok + 'fechada</span>' : '<span class="antes">aberta</span>') + (b.length ? '<br>' + b.join(' · ') : '<br><span class="antes">sem registro</span>') + '</button>'; }).join('');
+    h += ks.map(function (k) { var w = state.semanas[k], b = linhaSemana(k); return '<button type="button" class="hrow' + (k === state.aberta ? ' on' : '') + '" data-k="' + k + '"><b><span class="sn">' + semN(k) + '</span> · ' + rotulo(k) + '</b> ' + (w.fechada ? '<span class="fech">' + IC.ok + 'fechada</span>' : '<span class="antes">aberta</span>') + (b.length ? '<br>' + b.join(' · ') : '<br><span class="antes">sem registro</span>') + '</button>'; }).join('');
     document.getElementById('tela-historico').innerHTML = h + '</section>';
   }
 
@@ -1160,6 +1161,12 @@ var NOME_MODO = { normal: 'normal', pre: 'pré-jogo', pos: 'pós-jogo' };
   if (!Y0 || Y0.d !== HOJE_ISO) { Y0 = null; state.aberta = semanaAtual; state.tela = 'semana'; }
   // R6-01: logo depois de «Fechar semana» (ou da virada da segunda), enquanto a semana nova está vazia, o Copiar leva a semana que
   // acabou de fechar e diz isso no rótulo. Com algum dado na semana nova, volta a copiar a semana aberta.
+  // número da semana no calendário (ISO 8601: começa na segunda; a semana 01 é a que tem a primeira quinta do ano), como no Todoist
+  function semN(k) {
+    var p = k.split('-'), q = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + 3));  // k é a segunda: q = a quinta desta semana
+    var n = Math.floor((q - Date.UTC(q.getUTCFullYear(), 0, 1)) / 864e5 / 7) + 1;
+    return 'sem. ' + (n < 10 ? '0' : '') + n;
+  }
   function kCopiar() {
     var ks = chaves(), k = state.aberta, i = ks.indexOf(k), w = state.semanas[k];
     if (i > 0 && i === ks.length - 1 && !Object.keys(w.v).length && !(w.x || []).length && state.semanas[ks[i - 1]].fechada) return ks[i - 1];
